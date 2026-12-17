@@ -6,13 +6,7 @@
 {%- if section.settings.show_announcement -%}
   <div class="announcement-bar" role="region" aria-label="Announcement">
     <div class="announcement-bar__inner">
-      <div class="announcement-bar__contact">
-        {%- if settings.support_phone != blank and settings.whatsapp_url != blank -%}
-          <a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ settings.support_phone }}</a>
-        {%- elsif settings.support_email != blank -%}
-          <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
-        {%- endif -%}
-      </div>
+      <div class="announcement-bar__contact" aria-hidden="true"></div>
       <p class="announcement-bar__message" style="margin:0">
         {%- if section.settings.announcement_link != blank -%}
           <a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_text | escape }} <span class="arrow" aria-hidden="true">→</span></a>

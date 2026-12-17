@@ -29,7 +29,7 @@
               <summary><h2>{{ block.settings.heading | escape }}</h2></summary>
               <div class="site-footer__contact" style="padding-bottom:1rem">
                 {%- if settings.store_address != blank -%}<address>{{ settings.store_address | newline_to_br }}</address>{%- endif -%}
-                {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp: {{ settings.support_phone }}</a>{%- endif -%}
+                {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {{ settings.support_phone }}">{{ settings.support_phone }}</a>{%- endif -%}
                 {%- if settings.support_email != blank -%}<a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>{%- endif -%}
                 {%- if settings.store_hours != blank -%}<span>{{ settings.store_hours | escape }}</span>{%- endif -%}
                 {%- if settings.maps_url != blank -%}<a href="{{ settings.maps_url }}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>{%- endif -%}

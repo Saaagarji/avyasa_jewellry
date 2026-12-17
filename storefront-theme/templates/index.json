@@ -298,17 +298,6 @@
         "q4"
       ]
     },
-    "visit": {
-      "type": "visit-store",
-      "settings": {
-        "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
-        "image_alt": "Choker set displayed at AVYASA",
-        "eyebrow": "Visit AVYASA",
-        "heading": "In the heart of <em>Bada Sarafa</em>",
-        "text": "<p>See the collection in person and get styling help for your occasion.</p>",
-        "contact_link": "/pages/contact"
-      }
-    },
     "edits": {
       "type": "collection-showcase",
       "blocks": {
@@ -377,7 +366,6 @@
     "edits",
     "new_arrivals",
     "social",
-    "faq",
-    "visit"
+    "faq"
   ]
 }
