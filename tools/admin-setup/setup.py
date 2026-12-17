@@ -181,6 +181,7 @@ PAGES = [
     ("faq", "Frequently Asked Questions", "faq", ""),
     ("jewellery-care", "Jewellery Care", "care", ""),
     ("contact", "Contact", "contact", ""),
+    ("gifting", "Gifting", "gifting", ""),
 ]
 
 
@@ -219,10 +220,11 @@ def menus():
             _item("Ahsaas — The Traditional Collection", "/collections/ahsaas"),
             _item("The Italian Affair", "/collections/italian-affair"),
             _item("The Shaadi Edit", "/collections/shaadi-edit")]),
+        _item("Gifting", "/pages/gifting"),
         _item("About us", "/pages/about"),
         _item("Contact", "/pages/contact"),
     ]
-    help_menu = [_item("Contact", "/pages/contact"), _item("FAQ", "/pages/faq"), _item("Jewellery Care", "/pages/jewellery-care"),
+    help_menu = [_item("Contact", "/pages/contact"), _item("Gifting", "/pages/gifting"), _item("FAQ", "/pages/faq"), _item("Jewellery Care", "/pages/jewellery-care"),
                  _item("Refund & Returns", "/policies/refund-policy"), _item("Terms & Conditions", "/policies/terms-of-service"),
                  _item("Privacy Policy", "/policies/privacy-policy"), _item("Search", "/search")]
     shop_menu = cats + [_item("All collections", "/collections")]

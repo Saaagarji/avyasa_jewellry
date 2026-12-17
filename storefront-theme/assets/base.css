@@ -827,3 +827,26 @@ body.drawer-open { overflow: hidden; }
 .showcase-card:hover .showcase-card__cta .arrow { transform: translateX(4px); }
 .showcase-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { .showcase-card__frame img, .showcase-card__cta .arrow { transition: none; } .showcase-card:hover .showcase-card__frame img { transform: none; } }
+
+/* ---------------------------------------------------------------- Gift directory */
+.gift-directory--sand { background: var(--sand); }
+.gift-directory__intro { color: var(--muted); max-width: 58ch; margin: .6rem 0 0; }
+.gift-group__title { font-family: var(--font-body), sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--muted); margin: clamp(2.2rem, 4vw, 3.4rem) 0 .4rem; }
+.gift-group__title:first-of-type { margin-top: 0; }
+.gift-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: clamp(2rem, 5vw, 5rem); }
+@media (min-width: 750px) { .gift-list { grid-template-columns: 1fr 1fr; } }
+.gift-row { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem;
+  padding: 1.05rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+  transition: border-color .3s var(--ease); }
+.gift-row:hover { border-color: var(--navy); }
+.gift-row__index { font-family: var(--font-body), sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .14em; color: var(--line-strong); }
+.gift-row:hover .gift-row__index { color: var(--navy); }
+.gift-row__title { display: block; font-family: var(--font-heading), Georgia, serif; font-size: clamp(1.3rem, 1.9vw, 1.62rem);
+  line-height: 1.2; color: var(--navy); transition: transform .3s var(--ease); }
+.gift-row:hover .gift-row__title { transform: translateX(4px); }
+.gift-row__note { display: block; font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+.gift-row__arrow { font-size: 1rem; color: var(--line-strong); transition: transform .3s var(--ease), color .3s var(--ease); }
+.gift-row:hover .gift-row__arrow { color: var(--navy); transform: translateX(5px); }
+.gift-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gift-row__title, .gift-row__arrow { transition: none; } .gift-row:hover .gift-row__title, .gift-row:hover .gift-row__arrow { transform: none; } }

@@ -1,0 +1,74 @@
+<section class="gift-directory section-space{% if section.settings.background == 'sand' %} gift-directory--sand{% endif %}" aria-labelledby="GiftDir-{{ section.id }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+      <div class="section-heading">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 id="GiftDir-{{ section.id }}">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.intro != blank -%}<p class="gift-directory__intro">{{ section.settings.intro | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign group_names = ''
+      for block in section.blocks
+        unless group_names contains block.settings.group
+          assign group_names = group_names | append: block.settings.group | append: '~|~'
+        endunless
+      endfor
+      assign groups = group_names | split: '~|~'
+    -%}
+
+    {%- for group in groups -%}
+      {%- assign group_id = 'GiftGroup-' | append: section.id | append: '-' | append: forloop.index -%}
+      {%- if group != blank -%}<h3 class="gift-group__title" id="{{ group_id }}">{{ group | escape }}</h3>{%- endif -%}
+      <ul class="gift-list" role="list" {% if group != blank %}aria-labelledby="{{ group_id }}"{% endif %}>
+        {%- assign counter = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == group -%}
+            {%- assign counter = counter | plus: 1 -%}
+            <li class="gift-list__item" {{ block.shopify_attributes }}>
+              <a class="gift-row" href="{{ block.settings.link | default: routes.collections_url }}">
+                <span class="gift-row__index" aria-hidden="true">{{ counter | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="gift-row__text">
+                  <span class="gift-row__title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.note != blank -%}<span class="gift-row__note">{{ block.settings.note | escape }}</span>{%- endif -%}
+                </span>
+                <span class="gift-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift directory",
+  "tag": "section",
+  "max_blocks": 40,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "intro", "label": "Short intro" },
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "paragraph", "content": "Links are grouped by the Group name on each block. Blocks sharing a group name appear under one heading, so keep them together and in order." }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "group", "label": "Group", "default": "Shop for", "info": "Blocks with the same group name are listed together." },
+        { "type": "text", "id": "title", "label": "Title", "default": "For her" },
+        { "type": "text", "id": "note", "label": "Note (optional)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Gift directory" } ]
+}
+{% endschema %}

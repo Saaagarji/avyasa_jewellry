@@ -1,0 +1,280 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about",
+      "settings": {
+        "eyebrow": "Gifting",
+        "heading": "Chosen with <em>care</em>",
+        "intro": "<p>Jewellery makes a gift that is kept. Start with who it is for, the occasion, or what you would like to spend — or message us and we will help you choose.</p>"
+      }
+    },
+    "directory": {
+      "type": "gift-directory",
+      "blocks": {
+        "r01": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For her",
+            "note": "Everyday pieces and occasion jewellery",
+            "link": "/collections/all"
+          }
+        },
+        "r02": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For him",
+            "note": "Brooches, chains and kadas",
+            "link": "/collections/mens-jewellery"
+          }
+        },
+        "r03": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For couples",
+            "note": "Pair a set with something simpler",
+            "link": "/collections/all"
+          }
+        },
+        "r04": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For mom",
+            "note": "Heritage-inspired designs",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "r05": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For wife",
+            "note": "Bridal and festive sets",
+            "link": "/collections/shaadi-edit"
+          }
+        },
+        "r06": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For sister",
+            "note": "Earrings and bangles",
+            "link": "/collections/earrings"
+          }
+        },
+        "r07": {
+          "type": "link",
+          "settings": {
+            "group": "Shop for",
+            "title": "For a friend",
+            "note": "Clean, contemporary silhouettes",
+            "link": "/collections/italian-affair"
+          }
+        },
+        "r08": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Birthday",
+            "note": "Something she can wear the same evening",
+            "link": "/collections/italian-affair"
+          }
+        },
+        "r09": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Anniversary",
+            "note": "Necklaces and pendants to mark the year",
+            "link": "/collections/necklaces-pendants"
+          }
+        },
+        "r10": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Valentine's Day",
+            "note": "Understated, modern pieces",
+            "link": "/collections/italian-affair"
+          }
+        },
+        "r11": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Raksha Bandhan",
+            "note": "Bracelets and bangles for a sister",
+            "link": "/collections/bracelets-bangles"
+          }
+        },
+        "r12": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Karwa Chauth",
+            "note": "Traditional sets for the evening",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "r13": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Diwali",
+            "note": "Festive jewellery and gifting",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "r14": {
+          "type": "link",
+          "settings": {
+            "group": "Gifting occasions",
+            "title": "Wedding gifts",
+            "note": "Bridal sets, tikkas and haathphools",
+            "link": "/collections/shaadi-edit"
+          }
+        },
+        "r15": {
+          "type": "link",
+          "settings": {
+            "group": "By budget",
+            "title": "Under ₹10,000",
+            "note": "",
+            "link": "/collections/all?filter.v.price.gte=0&filter.v.price.lte=10000"
+          }
+        },
+        "r16": {
+          "type": "link",
+          "settings": {
+            "group": "By budget",
+            "title": "₹10,000 – ₹20,000",
+            "note": "",
+            "link": "/collections/all?filter.v.price.gte=10000&filter.v.price.lte=20000"
+          }
+        },
+        "r17": {
+          "type": "link",
+          "settings": {
+            "group": "By budget",
+            "title": "₹20,000 – ₹35,000",
+            "note": "",
+            "link": "/collections/all?filter.v.price.gte=20000&filter.v.price.lte=35000"
+          }
+        },
+        "r18": {
+          "type": "link",
+          "settings": {
+            "group": "By budget",
+            "title": "₹35,000 & above",
+            "note": "",
+            "link": "/collections/all?filter.v.price.gte=35000"
+          }
+        }
+      },
+      "block_order": [
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "intro": "",
+        "background": "white"
+      }
+    },
+    "edits": {
+      "type": "collection-showcase",
+      "blocks": {
+        "ahsaas": {
+          "type": "collection",
+          "settings": {
+            "collection": "ahsaas",
+            "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+            "image_alt": "Necklace and earring set with green drops",
+            "index": "01",
+            "eyebrow": "The Traditional Collection",
+            "heading": "Ahsaas",
+            "subtitle": "",
+            "text": "",
+            "button_label": "Explore Ahsaas"
+          }
+        },
+        "italian": {
+          "type": "collection",
+          "settings": {
+            "collection": "italian-affair",
+            "image_asset": "av-italian-edit-linear-pendant.jpg",
+            "image_alt": "Linear drop pendant set",
+            "index": "02",
+            "eyebrow": "Contemporary",
+            "heading": "The <em>Italian</em> Affair",
+            "subtitle": "",
+            "text": "",
+            "button_label": "Explore the edit"
+          }
+        },
+        "shaadi": {
+          "type": "collection",
+          "settings": {
+            "collection": "shaadi-edit",
+            "image_asset": "av-shaadi-edit-rani-haar-tall.jpg",
+            "image_alt": "Long gold-tone rani haar necklace",
+            "index": "03",
+            "eyebrow": "Wedding season",
+            "heading": "The <em>Shaadi</em> Edit",
+            "subtitle": "",
+            "text": "",
+            "button_label": "Explore the edit"
+          }
+        }
+      },
+      "block_order": [
+        "ahsaas",
+        "italian",
+        "shaadi"
+      ],
+      "settings": {
+        "eyebrow": "Gift an edit",
+        "heading": "Three ways to wear <em>AVYASA</em>",
+        "subtitle": "",
+        "link_label": "All collections",
+        "link": "/collections",
+        "center": false,
+        "background": "sand"
+      }
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Not sure what to <em>choose?</em>",
+        "copy": "<p>Tell us who it is for and your budget, and we will send options on WhatsApp.</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "directory",
+    "edits",
+    "assist"
+  ]
+}
