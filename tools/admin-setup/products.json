@@ -189,5 +189,113 @@
         "Stone-set kada bangles by AVYASA — view 3"
       ]
     ]
+  },
+  {
+    "handle": "avyasa-chandbali-earrings",
+    "title": "Chandbali Earrings",
+    "productType": "Earrings",
+    "vendor": "AVYASA",
+    "tags": [
+      "edit-ahsaas",
+      "ahsaas",
+      "chandbali",
+      "earrings"
+    ],
+    "descriptionHtml": "<p>Chandbali earrings in a crescent silhouette, set with green and clear stones and finished with a fringe of drops. From Ahsaas — The Traditional Collection.</p>",
+    "seo": {
+      "title": "Chandbali Earrings | AVYASA 925 Silver Jewellery",
+      "description": "Crescent chandbali earrings with green and clear stones and a drop fringe, from AVYASA's traditional collection, Ahsaas."
+    },
+    "images": [
+      [
+        "avyasa-chandbali-earrings-01.jpg",
+        "Chandbali earrings by AVYASA — view 1"
+      ],
+      [
+        "avyasa-chandbali-earrings-02.jpg",
+        "Chandbali earrings by AVYASA — view 2"
+      ],
+      [
+        "avyasa-chandbali-earrings-03.jpg",
+        "Chandbali earrings by AVYASA — view 3"
+      ],
+      [
+        "avyasa-chandbali-earrings-04.jpg",
+        "Chandbali earrings by AVYASA — view 4"
+      ]
+    ],
+    "status": "ACTIVE",
+    "price": "15000.00",
+    "collections": [
+      "new-arrivals"
+    ]
+  },
+  {
+    "handle": "avyasa-layered-rani-haar",
+    "title": "Layered Rani Haar",
+    "productType": "Necklaces & Pendants",
+    "vendor": "AVYASA",
+    "tags": [
+      "edit-shaadi",
+      "shaadi-edit",
+      "occasion-jewellery",
+      "rani-haar"
+    ],
+    "descriptionHtml": "<p>A three-layered rani haar with beaded strands and a large centre pendant worked with coloured stones and a drop fringe. Styled for weddings and festive occasions, from The Shaadi Edit.</p>",
+    "seo": {
+      "title": "Layered Rani Haar | AVYASA 925 Silver Jewellery",
+      "description": "A three-layered rani haar with a statement centre pendant and drop fringe, from AVYASA's Shaadi Edit, Indore."
+    },
+    "images": [
+      [
+        "avyasa-layered-rani-haar-01.jpg",
+        "Layered rani haar necklace by AVYASA — view 1"
+      ],
+      [
+        "avyasa-layered-rani-haar-02.jpg",
+        "Layered rani haar necklace by AVYASA — view 2"
+      ]
+    ],
+    "status": "ACTIVE",
+    "price": "15000.00",
+    "collections": [
+      "new-arrivals"
+    ]
+  },
+  {
+    "handle": "avyasa-green-stone-bangles",
+    "title": "Green-Stone Bangles",
+    "productType": "Bracelets & Bangles",
+    "vendor": "AVYASA",
+    "tags": [
+      "edit-ahsaas",
+      "ahsaas",
+      "bangles",
+      "kada"
+    ],
+    "descriptionHtml": "<p>A pair of bangles with a textured band, set with green and clear stones around the outer face. From Ahsaas — The Traditional Collection.</p>",
+    "seo": {
+      "title": "Green-Stone Bangles | AVYASA 925 Silver Jewellery",
+      "description": "A pair of stone-set bangles with green and clear stones, from AVYASA's traditional collection, Ahsaas."
+    },
+    "images": [
+      [
+        "avyasa-green-stone-bangles-01.jpg",
+        "Green-stone bangles by AVYASA — view 1"
+      ],
+      [
+        "avyasa-green-stone-bangles-02.jpg",
+        "Green-stone bangles by AVYASA — view 2"
+      ],
+      [
+        "avyasa-green-stone-bangles-03.jpg",
+        "Green-stone bangles by AVYASA — view 3"
+      ]
+    ],
+    "status": "ACTIVE",
+    "price": "15000.00",
+    "collections": [
+      "new-arrivals"
+    ]
   }
 ]

@@ -287,12 +287,31 @@ def products():
             url = staged_upload(str(ROOT / "media" / "avyasa" / "Products" / img))
             media.append({"originalSource": url, "mediaContentType": "IMAGE", "alt": alt})
         p = {k: spec[k] for k in ("title", "handle", "descriptionHtml", "productType", "vendor", "tags")}
-        p["status"] = "DRAFT"
+        p["status"] = spec.get("status", "DRAFT")
         p["seo"] = spec["seo"]
         res = gql(m, {"p": p, "media": media}, mutate=True)
         prod = check_user_errors(res, "productCreate")["product"]
         log("products", {"handle": prod["handle"], "id": prod["id"], "status": prod["status"], "images": len(media)})
-        print("created DRAFT", prod["handle"])
+        print("created", prod["status"], prod["handle"])
+
+        # Owner-supplied price only; never invented here.
+        if spec.get("price"):
+            vid = prod["variants"]["nodes"][0]["id"]
+            r = gql("""mutation($pid: ID!, $v: [ProductVariantsBulkInput!]!) { productVariantsBulkUpdate(productId: $pid, variants: $v) { productVariants { id price } userErrors { field message } } }""",
+                    {"pid": prod["id"], "v": [{"id": vid, "price": spec["price"]}]}, mutate=True)
+            check_user_errors(r, "productVariantsBulkUpdate"); print("   price", spec["price"])
+
+        if spec.get("status") == "ACTIVE":
+            pub = online_store_publication()
+            r = gql("""mutation($id: ID!, $p: [PublicationInput!]!) { publishablePublish(id: $id, input: $p) { userErrors { field message } } }""",
+                    {"id": prod["id"], "p": [{"publicationId": pub}]}, mutate=True)
+            check_user_errors(r, "publishablePublish"); print("   published to Online Store")
+
+        for handle in spec.get("collections", []):
+            cid = gql("query($h: String!) { collectionByHandle(handle: $h) { id } }", {"h": handle})["collectionByHandle"]["id"]
+            r = gql("""mutation($id: ID!, $ids: [ID!]!) { collectionAddProducts(id: $id, productIds: $ids) { userErrors { field message } } }""",
+                    {"id": cid, "ids": [prod["id"]]}, mutate=True)
+            check_user_errors(r, "collectionAddProducts"); print("   added to", handle)
 
 
 def readback():
