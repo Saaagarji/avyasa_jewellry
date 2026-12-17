@@ -235,7 +235,8 @@ body.drawer-open { overflow: hidden; }
 
 /* ---------- Category gateway ---------- */
 .category-gateway { background: var(--paper); }
-.category-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 42%); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; scrollbar-width: thin; }
+.category-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 42%); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.category-rail::-webkit-scrollbar { display: none; }
 .category-rail > * { scroll-snap-align: start; }
 @media (min-width: 600px) { .category-rail { grid-auto-columns: minmax(170px, 28%); } }
 @media (min-width: 1000px) { .category-rail { grid-auto-flow: row; grid-template-columns: repeat(var(--cols, 5), 1fr); overflow: visible; } }
@@ -748,3 +749,6 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 749px) { .announcement-bar { font-size: .64rem; letter-spacing: .1em; } .whatsapp-float { right: .8rem; bottom: .8rem; height: 48px; padding: 0 .8rem; } }
 .button svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .contact-card .button { width: auto; }
+
+/* Mobile: hide the homepage highlights strip under the hero (owner request, 17 Dec 2026) */
+@media (max-width: 749px) { .template-index .info-strip { display: none; } }

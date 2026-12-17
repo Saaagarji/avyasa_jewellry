@@ -14,7 +14,7 @@
     {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
     <title>
       {%- if request.page_type == 'index' -%}{{ storefront_brand_name | escape }} — {{ settings.tagline | escape }}
-      {%- else -%}{{ page_title }}{% if current_tags %} — {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} — Page {{ current_page }}{% endif %} — {{ storefront_brand_name | escape }}{%- endif -%}
+      {%- else -%}{{ page_title }}{% if current_tags %} — {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} — Page {{ current_page }}{% endif %}{% unless page_title contains 'AVYASA' %} — {{ storefront_brand_name | escape }}{% endunless %}{%- endif -%}
     </title>
     {%- if page_description != blank -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
     {% render 'meta-tags', brand: storefront_brand_name %}

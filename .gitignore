@@ -30,3 +30,9 @@ database.sqlite
 .react-router/
 # Local scratch output
 /tmp/
+
+# Shopify Admin backups, read-backs and logs (contain store/account data; keep local)
+/docs/shopify/backups/
+/docs/onboarding/admin-readback.json
+/docs/shopify/admin-setup-log.jsonl
+__pycache__/

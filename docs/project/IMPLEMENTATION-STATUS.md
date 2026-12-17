@@ -1,7 +1,35 @@
 # Implementation status
 
-**Snapshot date:** 17 December 2026
-**Current phase:** the new "AVYASA Atelier v2" storefront is built, QA'd and uploaded as an **unpublished** candidate (`195048505643`). Live remains `194917564715`. Publishing is blocked on Shopify Admin write authorisation, which is needed to create the collections, menus, pages, policies and products the new theme links to.
+**Snapshot date:** 17 December 2026 (evening)
+**Current phase:** **LIVE.** "AVYASA Atelier v2" (`195048505643`) was published by the owner on 17 Dec 2026. Rollback: `194917564715` (unpublished) plus the local backup `E:\avyasa\shopify-theme-backups\live-194917564715-2026-12-17\`.
+
+## Admin setup: 17 Dec 2026 (owner-approved, minimum 5 scopes)
+- **Access:** the CLI Connector App was reinstalled with only `write_products`, `write_publications`, `write_online_store_pages`, `write_online_store_navigation` and `write_legal_policies`. The earlier broader grant was removed with `appUninstall`.
+- **Backup first:** the old menus, pages and default Privacy Policy were saved to `docs/shopify/backups/2026-12-17/`. This folder is local only and git-ignored, because it contains store account data.
+- **Created:**
+  - 8 product metafield definitions (no values).
+  - 12 smart collections, all on the Online Store: 9 categories by product type; the 3 edits by tag with template suffixes.
+  - Pages: About, FAQ and Jewellery Care.
+  - Menus: `main-menu` and `footer` replaced; `footer-shop` added.
+  - Policies: Privacy, Terms and Refund, verbatim from the owner's PDF/DOCX and verified equal after upload.
+  - 5 **DRAFT** products with 23 photos, no price/SKU/stock (default variant ₹0.00, untracked).
+- **Verification:** the full read-back is in `docs/onboarding/admin-readback.json` (local only, git-ignored). Shopify auto-added the first product to the legacy `frontpage` collection (left as is).
+- **QA:**
+  - Theme Check: 0 offences.
+  - Preview, 18 URLs × 6 widths: all 200 (404 page as expected), 0 overflow, 0 console errors.
+  - Live browser check: collections and pages 200 on theme 195048505643; Draft product URL 404 as expected.
+  - **Checkout and add-to-cart: still untested.** No Active product exists yet.
+
+### Open items for the owner
+- Rename the store from "My Store" (Settings → General). It still appears in Shopify's internal analytics data.
+- Confirm the contact-form recipient. It is currently the store contact email; the site shows contact@avyasajewels.in.
+- Add price, purity, weight, stones, dimensions and stock to the 5 Drafts, then set them Active. After that, test add-to-cart and checkout.
+- Shipping Policy: still a draft, pending details.
+- Map pin, store hours, consent for footage that shows people, the watch/brooch design-IP check, and re-sharing the fourth Drive folder.
+- Nit: collection page titles repeat the brand, because the SEO title and the theme's title suffix both add "AVYASA". This is a small theme fix and needs approval, since the theme is live.
+- The About page's Admin body text repeats the "Who we are" section and can be cleared.
+
+---
 
 ## Master storefront launch: 17 December 2026
 

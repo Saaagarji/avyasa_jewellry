@@ -37,26 +37,19 @@ def gql(query, variables=None, mutate=False):
         if mutate:
             cmd.append("--allow-mutations")
         out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
-    text = out.stdout + out.stderr
-    lines = [l for l in text.splitlines() if l.strip().startswith("{") and '"type":"progress"' not in l]
-    for l in reversed(lines):
-        try:
-            data = json.loads(l)
-        except json.JSONDecodeError:
-            continue
-        if "error" in data:
-            raise RuntimeError(data["error"].get("tryMessage") or data["error"].get("message"))
-        return data.get("data", data)
-    start = text.find("{")
-    if start >= 0:
-        try:
-            data = json.loads(text[start:])
-            if "error" in data:
-                raise RuntimeError(data["error"].get("tryMessage") or data["error"].get("message"))
-            return data.get("data", data)
-        except json.JSONDecodeError:
-            pass
-    raise RuntimeError("CLI returned no JSON:\n" + text[-2000:])
+    for stream in (out.stdout, out.stderr):
+        for line in stream.splitlines():
+            if line.startswith('{"error"'):
+                err = json.loads(line)["error"]
+                raise RuntimeError(err.get("tryMessage") or err.get("message"))
+    body = out.stdout.strip()
+    start = body.find("{")
+    if start < 0:
+        raise RuntimeError("CLI returned no JSON:\n" + (out.stdout + out.stderr)[-2000:])
+    data, _ = json.JSONDecoder().raw_decode(body[start:])
+    if isinstance(data, dict) and "error" in data:
+        raise RuntimeError(data["error"].get("tryMessage") or data["error"].get("message"))
+    return data.get("data", data) if isinstance(data, dict) else data
 
 
 def log(step, payload):
@@ -78,10 +71,9 @@ def audit():
       products(first: 50) { nodes { id handle title status } }
       collections(first: 50) { nodes { id handle title templateSuffix } }
       menus(first: 20) { nodes { id handle title items { title url items { title url } } } }
-      pages(first: 50) { nodes { id handle title templateSuffix isPublished } }
+      pages(first: 50) { nodes { id handle title templateSuffix isPublished body } }
       shop2: shop { shopPolicies { type title body url } }
-      publications(first: 10) { nodes { id name } }
-      locations(first: 10) { nodes { id name isActive fulfillsOnlineOrders } } }"""
+      publications(first: 10) { nodes { id name } } }"""
     return gql(q)
 
 
@@ -131,7 +123,7 @@ def metafields():
 
 
 # ---------------------------------------------------------------- collections
-CDN = "https://avyasajewels.in/cdn/shop/t/{tid}/assets/{name}"
+# Collection banners come from the theme (banner_map / edit templates); no image is sent here.
 CATEGORIES = [
     ("rings", "Rings", "Rings", None, "Silver rings from AVYASA — everyday bands, cocktail rings and statement pieces from Indore."),
     ("earrings", "Earrings", "Earrings", "av-category-earrings.jpg", "Jhumkas, chandbalis, studs and drops in silver — traditional and contemporary earrings from AVYASA."),
@@ -156,7 +148,7 @@ EDITS = [
 ]
 
 
-def collections(theme_id=None):
+def collections(theme_id=None):  # theme_id kept for CLI compatibility; unused
     pub = online_store_publication()
     have = {n["handle"]: n for n in gql("{ collections(first: 100) { nodes { id handle } } }")["collections"]["nodes"]}
     m = """mutation($input: CollectionInput!) { collectionCreate(input: $input) { collection { id handle } userErrors { field message } } }"""
@@ -175,8 +167,6 @@ def collections(theme_id=None):
         img = s.pop("_img")
         if s["handle"] in have:
             print("exists", s["handle"]); continue
-        if img and theme_id:
-            s["image"] = {"src": CDN.format(tid=theme_id, name=img), "altText": s["title"]}
         res = gql(m, {"input": s}, mutate=True)
         c = check_user_errors(res, "collectionCreate")["collection"]
         pr = gql("""mutation($id: ID!, $p: [PublicationInput!]!) { publishablePublish(id: $id, input: $p) { userErrors { field message } } }""",
@@ -259,7 +249,10 @@ def policies():
         body = (hdir / fname).read_text(encoding="utf-8")
         res = gql("""mutation($p: ShopPolicyInput!) { shopPolicyUpdate(shopPolicy: $p) { shopPolicy { type url } userErrors { field message } } }""",
                   {"p": {"type": typ, "body": body}}, mutate=True)
-        r = check_user_errors(res, "shopPolicyUpdate")
+        errs = (res.get("shopPolicyUpdate") or {}).get("userErrors") or []
+        if errs:
+            log("policies", {"type": typ, "skipped": errs}); print("SKIPPED", typ, "-", errs[0]["message"]); continue
+        r = res["shopPolicyUpdate"]
         log("policies", {"type": typ, "url": r["shopPolicy"]["url"]}); print("updated", typ)
 
 
@@ -306,13 +299,14 @@ def products():
 
 
 def readback():
-    q = """{ products(first: 50) { nodes { id handle title status productType vendor tags totalInventory
+    q = """{ products(first: 50) { nodes { id handle title status productType vendor tags totalInventory descriptionHtml
               media(first: 20) { nodes { alt mediaContentType status } }
               variants(first: 5) { nodes { price sku inventoryItem { tracked } } } } }
-      collections(first: 50) { nodes { handle title templateSuffix productsCount { count } ruleSet { rules { column relation condition } } } }
-      menus(first: 20) { nodes { handle title items { title url items { title url } } } }
-      pages(first: 50) { nodes { handle title templateSuffix isPublished } }
-      shop { shopPolicies { type title url updatedAt } } }"""
+      collections(first: 50) { nodes { id handle title templateSuffix updatedAt productsCount { count } ruleSet { rules { column relation condition } } resourcePublicationsV2(first: 5) { nodes { isPublished publication { name } } } } }
+      metafieldDefinitions(first: 50, ownerType: PRODUCT, namespace: "custom") { nodes { id key name type { name } } }
+      menus(first: 20) { nodes { id handle title items { title url items { title url items { title url } } } } }
+      pages(first: 50) { nodes { id handle title templateSuffix isPublished } }
+      shop { shopPolicies { id type title url updatedAt body } } }"""
     data = gql(q)
     out = ROOT / "docs" / "onboarding" / "admin-readback.json"
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1,7 +1,17 @@
 # Initial product catalogue report
 
 **Prepared:** 17 December 2026
-**Status:** prepared and ready to create. **Not yet created in Shopify**: Admin write access (`write_products`) has not been authorised (§4).
+**Status:** **created in Shopify on 17 Dec 2026 as DRAFT** and verified by read-back:
+
+| Product | ID | Photos |
+|---|---|---|
+| Green Drop Necklace & Earring Set | 15654732824875 | 6 |
+| Pearl-Drop Jhumka Earrings | 15654733742379 | 3 |
+| Ghungroo Choker Set | 15654738723115 | 8 |
+| Linear Drop Pendant Set | 15654741180715 | 3 |
+| Stone-Set Kada Bangles | 15654743605547 | 3 |
+
+All have status DRAFT, default variant ₹0.00, no SKU and untracked stock.
 
 ## 1. Principles
 
