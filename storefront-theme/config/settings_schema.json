@@ -30,13 +30,13 @@
         "type": "text",
         "id": "brand_name",
         "label": "Storefront brand name",
-        "default": "AVYASA | Fine Silver Jewellery"
+        "default": "AVYASA | 925 Silver Jewellery"
       },
       {
         "type": "text",
         "id": "tagline",
         "label": "Tagline",
-        "default": "Fine Silver. Made for Every Story."
+        "default": "925 Silver. Made for Every Story."
       },
       {
         "type": "image_picker",

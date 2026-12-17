@@ -504,6 +504,75 @@
     }, 400));
   };
 
+  // ---------------------------------------------------------------- hero slider
+  const initHeroSlider = (root) => {
+    (root || document).querySelectorAll("[data-hero-slider]").forEach((slider) => {
+      if (slider.dataset.heroReady === "1") return;
+      const slides = Array.from(slider.querySelectorAll("[data-hero-slide]"));
+      if (slides.length < 2) return;
+      slider.dataset.heroReady = "1";
+      const dots = Array.from(slider.querySelectorAll("[data-hero-dot]"));
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      const delay = Math.max(4000, parseInt(slider.dataset.interval, 10) || 6000);
+      let index = slides.findIndex((s) => s.classList.contains("is-active"));
+      if (index < 0) index = 0;
+      let timer = null;
+
+      const show = (next) => {
+        const to = (next + slides.length) % slides.length;
+        if (to === index) return;
+        slides.forEach((slide, i) => {
+          const on = i === to;
+          slide.classList.toggle("is-active", on);
+          if (on) slide.removeAttribute("aria-hidden"); else slide.setAttribute("aria-hidden", "true");
+          slide.querySelectorAll("a").forEach((a) => { if (on) a.removeAttribute("tabindex"); else a.setAttribute("tabindex", "-1"); });
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === to);
+          dot.setAttribute("aria-selected", i === to ? "true" : "false");
+        });
+        index = to;
+      };
+
+      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+      const start = () => {
+        stop();
+        if (slider.dataset.autoplay !== "true" || reduce.matches || document.hidden) return;
+        timer = setInterval(() => show(index + 1), delay);
+      };
+      const restart = () => { stop(); start(); };
+
+      const prev = slider.querySelector("[data-hero-prev]");
+      const next = slider.querySelector("[data-hero-next]");
+      if (prev) prev.addEventListener("click", () => { show(index - 1); restart(); });
+      if (next) next.addEventListener("click", () => { show(index + 1); restart(); });
+      dots.forEach((dot) => dot.addEventListener("click", () => { show(parseInt(dot.dataset.index, 10) || 0); restart(); }));
+
+      slider.addEventListener("mouseenter", stop);
+      slider.addEventListener("mouseleave", start);
+      slider.addEventListener("focusin", stop);
+      slider.addEventListener("focusout", (e) => { if (!slider.contains(e.relatedTarget)) start(); });
+      slider.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { show(index - 1); restart(); }
+        if (e.key === "ArrowRight") { show(index + 1); restart(); }
+      });
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+      if (reduce.addEventListener) reduce.addEventListener("change", restart);
+
+      let startX = null;
+      slider.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; stop(); }, { passive: true });
+      slider.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 45) show(dx < 0 ? index + 1 : index - 1);
+        startX = null;
+        start();
+      }, { passive: true });
+
+      start();
+    });
+  };
+
   const initProduct = (root) => { initGallery(root); initQty(root); initStickyAtc(root); initVariantPicker(root); };
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -512,6 +581,7 @@
     initSearchToggle();
     initPredictive();
     initMarquee();
+    initHeroSlider(document);
     initSort();
     initRecommendations();
     initLightbox();
@@ -522,5 +592,5 @@
   });
 
   // Theme editor: re-run initialisers when sections reload
-  document.addEventListener("shopify:section:load", (e) => { initPredictive(e.target); initProduct(e.target); initLightbox(); });
+  document.addEventListener("shopify:section:load", (e) => { initPredictive(e.target); initProduct(e.target); initLightbox(); initHeroSlider(e.target); });
 })();

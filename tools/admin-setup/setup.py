@@ -139,9 +139,9 @@ EDITS = [
     ("ahsaas", "Ahsaas — The Traditional Collection", "edit-ahsaas", "av-ahsaas-hero-green-drop-set.jpg",
      "<p>Ahsaas means feeling. Heirloom-inspired jewellery rooted in Indian craft traditions — Kundan, Jadau, Moissanite, Polki-style, Fusion, Heritage and South Indian inspired designs.</p>",
      "Ahsaas — Traditional Silver Jewellery | AVYASA", "Kundan, Jadau, Polki-style and temple-inspired silver jewellery from AVYASA's traditional collection, Ahsaas."),
-    ("italian-edit", "The Italian Edit", "edit-italian", "av-italian-edit-linear-pendant.jpg",
+    ("italian-affair", "The Italian Affair", "edit-italian", "av-italian-edit-linear-pendant.jpg",
      "<p>Sleek, contemporary silhouettes with an Italian-inspired design sensibility — mother-of-pearl, cubic zirconia, enamel and pearl.</p>",
-     "The Italian Edit — Contemporary Silver Jewellery | AVYASA", "Contemporary, Italian-inspired silver jewellery in mother-of-pearl, CZ, enamel and pearl from AVYASA."),
+     "The Italian Affair — Contemporary Silver Jewellery | AVYASA", "Contemporary, Italian-inspired 925 silver jewellery in mother-of-pearl, CZ, enamel and pearl from AVYASA."),
     ("shaadi-edit", "The Shaadi Edit", "edit-shaadi", "av-shaadi-edit-rani-haar.jpg",
      "<p>Maang tikkas, haathphools, bajubandhs and complete bridal sets — plus the Sangeet and Cocktail edits and jewellery for every occasion.</p>",
      "The Shaadi Edit — Bridal & Occasion Jewellery | AVYASA", "Bridal sets, maang tikkas, haathphools, bajubandhs and Sangeet and Cocktail jewellery from AVYASA, Indore."),
@@ -212,17 +212,14 @@ def _item(title, url, items=None):
 def menus():
     cats = [_item(t, f"/collections/{h}") for h, t, *_ in CATEGORIES]
     main = [
-        _item("Shop", "/collections", [
-            _item("Shop by Category", "/collections", cats),
-            _item("Featured Edits", "/collections", [
-                _item("Ahsaas — The Traditional Collection", "/collections/ahsaas"),
-                _item("The Italian Edit", "/collections/italian-edit"),
-                _item("The Shaadi Edit", "/collections/shaadi-edit")]),
-        ]),
-        _item("Ahsaas", "/collections/ahsaas", [_item(x, f"/collections/ahsaas/{x.lower().replace(' ', '-')}") for x in ["Kundan", "Jadau", "Moissanite", "Polki", "Fusion", "Heritage", "South Indian Inspired"]]),
-        _item("Italian Edit", "/collections/italian-edit", [_item("Mother of Pearl", "/collections/italian-edit/mop"), _item("CZ", "/collections/italian-edit/cz"), _item("Enamel", "/collections/italian-edit/enamel"), _item("Pearl", "/collections/italian-edit/pearl")]),
-        _item("Shaadi Edit", "/collections/shaadi-edit", [_item(x, f"/collections/shaadi-edit/{x.lower().replace(' ', '-')}") for x in ["Maang Tikka", "Haathphool", "Bajubandh", "Bridal Sets", "Sangeet Edit", "Cocktail Edit", "Occasion Jewellery"]]),
-        _item("About", "/pages/about"),
+        _item("Home", "/"),
+        _item("Shop", "/collections/all"),
+        _item("Category", "/collections", cats),
+        _item("Collection", "/collections", [
+            _item("Ahsaas — The Traditional Collection", "/collections/ahsaas"),
+            _item("The Italian Affair", "/collections/italian-affair"),
+            _item("The Shaadi Edit", "/collections/shaadi-edit")]),
+        _item("About us", "/pages/about"),
         _item("Contact", "/pages/contact"),
     ]
     help_menu = [_item("Contact", "/pages/contact"), _item("FAQ", "/pages/faq"), _item("Jewellery Care", "/pages/jewellery-care"),

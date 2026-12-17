@@ -1,70 +1,177 @@
 {%- liquid
-  assign has_mobile = false
-  if section.settings.image_mobile != blank
-    assign has_mobile = true
-  endif
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign count = slides.size
   assign style_class = ''
   if section.settings.layout == 'center'
     assign style_class = 'hero--center'
   endif
   if section.settings.height == 'compact'
     assign style_class = style_class | append: ' hero--compact'
+  elsif section.settings.height == 'fixed'
+    assign style_class = style_class | append: ' hero--fixed'
   endif
 -%}
-<section class="hero {{ style_class }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --focal: {{ section.settings.image.presentation.focal_point | default: 'center' }}" aria-label="{{ section.settings.heading | strip_html | escape }}">
-  <div class="hero__media{% if has_mobile %} hero__media--has-mobile{% endif %}">
-    {%- if section.settings.video != blank -%}
-      <div class="hero__media--desktop" style="position:absolute;inset:0">
-        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', aria-hidden: 'true' }}
-      </div>
-    {%- elsif section.settings.image != blank or section.settings.image_asset != blank -%}
-      <div class="hero__media--desktop" style="position:absolute;inset:0">
-        {% render 'responsive-image', image: section.settings.image, asset: section.settings.image_asset, loading: 'eager', sizes: '100vw', alt: section.settings.image_alt %}
-      </div>
+
+{%- capture single_slide -%}
+  <article class="hero {{ style_class }} is-active" data-hero-slide style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --focal: {{ section.settings.image.presentation.focal_point | default: 'center' }}" aria-label="{{ section.settings.heading | strip_html | escape }}">
+    <div class="hero__media{% if section.settings.image_mobile != blank %} hero__media--has-mobile{% endif %}">
+      {%- if section.settings.video != blank -%}
+        <div class="hero__media--desktop" style="position:absolute;inset:0">
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', aria-hidden: 'true' }}
+        </div>
+      {%- elsif section.settings.image != blank or section.settings.image_asset != blank -%}
+        <div class="hero__media--desktop" style="position:absolute;inset:0">
+          {% render 'responsive-image', image: section.settings.image, asset: section.settings.image_asset, loading: 'eager', sizes: '100vw', alt: section.settings.image_alt %}
+        </div>
+      {%- else -%}
+        {% render 'placeholder-art', label: 'Hero image' %}
+      {%- endif -%}
+      {%- if section.settings.image_mobile != blank -%}
+        <div class="hero__media--mobile" style="position:absolute;inset:0">
+          {% render 'responsive-image', image: section.settings.image_mobile, loading: 'eager', sizes: '100vw', widths: '375, 550, 750, 1100' %}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="page-width hero__content">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h1>{{ section.settings.heading }}</h1>{%- endif -%}
+      {%- if section.settings.copy != blank -%}<div class="hero__copy">{{ section.settings.copy }}</div>{%- endif -%}
+      {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+        <div class="button-row">
+          {%- if section.settings.button_label != blank -%}<a class="button button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a>{%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}<a class="button button--ghost-light" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">{{ section.settings.button_label_2 | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endcapture -%}
+
+<div class="hero-slider{% if count > 1 %} hero-slider--multi{% endif %}"
+  data-hero-slider
+  data-autoplay="{% if section.settings.autoplay and count > 1 %}true{% else %}false{% endif %}"
+  data-interval="{{ section.settings.autoplay_speed | times: 1000 }}"
+  role="region"
+  aria-roledescription="Carousel"
+  aria-label="{{ section.settings.slider_label | default: 'Featured collections' | escape }}">
+
+  <div class="hero-slider__track" data-hero-track>
+    {%- if count > 0 -%}
+      {%- for block in slides -%}
+        {%- liquid
+          assign slide_class = style_class
+          if block.settings.layout == 'center'
+            assign slide_class = slide_class | append: ' hero--center'
+          endif
+          assign slide_loading = 'lazy'
+          if forloop.first
+            assign slide_loading = 'eager'
+          endif
+        -%}
+        <article class="hero {{ slide_class }}{% if forloop.first %} is-active{% endif %}"
+          data-hero-slide
+          id="HeroSlide-{{ section.id }}-{{ forloop.index }}"
+          style="--overlay: {{ block.settings.overlay | divided_by: 100.0 }}; --focal: {{ block.settings.image.presentation.focal_point | default: 'center' }}"
+          aria-roledescription="Slide"
+          aria-label="{{ forloop.index }} of {{ count }}"
+          {% unless forloop.first %}aria-hidden="true"{% endunless %}
+          {{ block.shopify_attributes }}>
+          <div class="hero__media{% if block.settings.image_mobile != blank %} hero__media--has-mobile{% endif %}">
+            {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+              <div class="hero__media--desktop" style="position:absolute;inset:0">
+                {% render 'responsive-image', image: block.settings.image, asset: block.settings.image_asset, loading: slide_loading, sizes: '100vw', alt: block.settings.image_alt %}
+              </div>
+            {%- else -%}
+              {% render 'placeholder-art', label: 'Hero image' %}
+            {%- endif -%}
+            {%- if block.settings.image_mobile != blank -%}
+              <div class="hero__media--mobile" style="position:absolute;inset:0">
+                {% render 'responsive-image', image: block.settings.image_mobile, loading: 'lazy', sizes: '100vw', widths: '375, 550, 750, 1100' %}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="page-width hero__content">
+            {%- if block.settings.eyebrow != blank -%}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              {%- if forloop.first -%}<h1>{{ block.settings.heading }}</h1>{%- else -%}<p class="hero__heading" role="heading" aria-level="2">{{ block.settings.heading }}</p>{%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.copy != blank -%}<div class="hero__copy">{{ block.settings.copy }}</div>{%- endif -%}
+            {%- if block.settings.button_label != blank or block.settings.button_label_2 != blank -%}
+              <div class="button-row">
+                {%- if block.settings.button_label != blank -%}<a class="button button--light" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>{{ block.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a>{%- endif -%}
+                {%- if block.settings.button_label_2 != blank -%}<a class="button button--ghost-light" href="{{ block.settings.button_link_2 | default: routes.collections_url }}" {% unless forloop.first %}tabindex="-1"{% endunless %}>{{ block.settings.button_label_2 | escape }}</a>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
     {%- else -%}
-      {% render 'placeholder-art', label: 'Hero image' %}
-    {%- endif -%}
-    {%- if has_mobile -%}
-      <div class="hero__media--mobile" style="position:absolute;inset:0">
-        {% render 'responsive-image', image: section.settings.image_mobile, loading: 'eager', sizes: '100vw', widths: '375, 550, 750, 1100' %}
-      </div>
+      {{ single_slide }}
     {%- endif -%}
   </div>
-  <div class="page-width hero__content">
-    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-    {%- if section.settings.heading != blank -%}<h1>{{ section.settings.heading }}</h1>{%- endif -%}
-    {%- if section.settings.copy != blank -%}<div class="hero__copy">{{ section.settings.copy }}</div>{%- endif -%}
-    {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
-      <div class="button-row">
-        {%- if section.settings.button_label != blank -%}<a class="button button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a>{%- endif -%}
-        {%- if section.settings.button_label_2 != blank -%}<a class="button button--ghost-light" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">{{ section.settings.button_label_2 | escape }}</a>{%- endif -%}
-      </div>
-    {%- endif -%}
-  </div>
+
+  {%- if count > 1 -%}
+    <button type="button" class="hero-slider__arrow hero-slider__arrow--prev" data-hero-prev aria-label="Previous slide">{% render 'icon', name: 'chevron-left' %}</button>
+    <button type="button" class="hero-slider__arrow hero-slider__arrow--next" data-hero-next aria-label="Next slide">{% render 'icon', name: 'chevron-right' %}</button>
+    <div class="hero-slider__dots" role="tablist" aria-label="Choose a slide">
+      {%- for block in slides -%}
+        <button type="button" class="hero-slider__dot{% if forloop.first %} is-active{% endif %}" data-hero-dot data-index="{{ forloop.index0 }}" role="tab" aria-controls="HeroSlide-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="Slide {{ forloop.index }}{% if block.settings.eyebrow != blank %}: {{ block.settings.eyebrow | escape }}{% endif %}"><span></span></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
   {%- if section.settings.show_scroll -%}<span class="hero__scroll" aria-hidden="true">Scroll</span>{%- endif -%}
-</section>
+</div>
 
 {% schema %}
 {
   "name": "Hero",
   "tag": "div",
+  "max_blocks": 6,
   "settings": [
+    { "type": "header", "content": "Slider" },
+    { "type": "paragraph", "content": "Add slide blocks below for a rotating banner. With no slides, the single image and text below are used." },
+    { "type": "checkbox", "id": "autoplay", "label": "Rotate slides automatically", "default": true },
+    { "type": "range", "id": "autoplay_speed", "label": "Seconds per slide", "min": 4, "max": 12, "step": 1, "default": 6, "unit": "s" },
+    { "type": "text", "id": "slider_label", "label": "Slider label (for screen readers)", "default": "Featured collections" },
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
+    { "type": "select", "id": "height", "label": "Height", "default": "fixed", "options": [ { "value": "full", "label": "Full screen" }, { "value": "fixed", "label": "720px" }, { "value": "compact", "label": "Compact" } ] },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "checkbox", "id": "show_scroll", "label": "Show scroll cue", "default": true },
+    { "type": "header", "content": "Single banner (used when there are no slides)" },
     { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
     { "type": "text", "id": "image_asset", "label": "Bundled image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
     { "type": "text", "id": "image_alt", "label": "Bundled image alt text" },
     { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)", "info": "Portrait 4:5 recommended." },
     { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Muted, looping. Replaces the desktop image." },
-    { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
-    { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [ { "value": "full", "label": "Full" }, { "value": "compact", "label": "Compact" } ] },
-    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AVYASA · Fine Silver Jewellery" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Fine silver, made for <em>every story.</em>" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AVYASA · 925 Silver Jewellery" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "925 silver, made for <em>every story.</em>" },
     { "type": "richtext", "id": "copy", "label": "Text", "default": "<p>Heritage craft and modern silhouettes — handpicked in Indore for the moments you keep.</p>" },
     { "type": "text", "id": "button_label", "label": "Primary button", "default": "Explore the collection" },
     { "type": "url", "id": "button_link", "label": "Primary link" },
     { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "The Shaadi Edit" },
-    { "type": "url", "id": "button_link_2", "label": "Secondary link" },
-    { "type": "checkbox", "id": "show_scroll", "label": "Show scroll cue", "default": true }
+    { "type": "url", "id": "button_link_2", "label": "Secondary link" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (desktop)", "info": "Landscape 3:2 or wider, at least 2400px." },
+        { "type": "text", "id": "image_asset", "label": "Bundled image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)", "info": "Portrait 4:5 recommended." },
+        { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
+        { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "copy", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Primary button" },
+        { "type": "url", "id": "button_link", "label": "Primary link" },
+        { "type": "text", "id": "button_label_2", "label": "Secondary button" },
+        { "type": "url", "id": "button_link_2", "label": "Secondary link" }
+      ]
+    }
   ],
   "presets": [ { "name": "Hero" } ]
 }

@@ -4,8 +4,8 @@
       "type": "main-about",
       "settings": {
         "eyebrow": "About AVYASA",
-        "heading": "Fine silver. Made for <em>every story.</em>",
-        "intro": "<p>AVYASA is a fine silver jewellery brand operated by Shri Kothari Jewellers, from Indore's Bada Sarafa.</p>"
+        "heading": "925 silver. Made for <em>every story.</em>",
+        "intro": "<p>AVYASA is a 925 silver jewellery brand operated by Shri Kothari Jewellers, from Indore's Bada Sarafa.</p>"
       }
     },
     "story": {
@@ -62,8 +62,8 @@
           "settings": {
             "image_asset": "av-italian-edit-linear-pendant.jpg",
             "kicker": "Contemporary",
-            "title": "The Italian Edit",
-            "link": "/collections/italian-edit"
+            "title": "The Italian Affair",
+            "link": "/collections/italian-affair"
           }
         },
         "t3": {

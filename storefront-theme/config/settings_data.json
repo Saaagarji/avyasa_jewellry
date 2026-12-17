@@ -1,7 +1,7 @@
 {
   "current": {
-    "brand_name": "AVYASA | Fine Silver Jewellery",
-    "tagline": "Fine Silver. Made for Every Story.",
+    "brand_name": "AVYASA | 925 Silver Jewellery",
+    "tagline": "925 Silver. Made for Every Story.",
     "logo_height": 50,
     "heading_font": "cormorant_n4",
     "navy": "#0e1d44",
@@ -31,8 +31,8 @@
   },
   "presets": {
     "AVYASA": {
-      "brand_name": "AVYASA | Fine Silver Jewellery",
-      "tagline": "Fine Silver. Made for Every Story.",
+      "brand_name": "AVYASA | 925 Silver Jewellery",
+      "tagline": "925 Silver. Made for Every Story.",
       "logo_height": 50,
       "heading_font": "cormorant_n4",
       "navy": "#0e1d44",

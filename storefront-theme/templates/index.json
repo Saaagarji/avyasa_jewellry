@@ -6,17 +6,86 @@
         "image_asset": "av-home-hero-bridal-set.jpg",
         "image_alt": "AVYASA gold-tone choker and earring set displayed on a teal bust",
         "layout": "left",
-        "height": "full",
+        "height": "fixed",
         "overlay": 100,
-        "eyebrow": "AVYASA · Fine Silver Jewellery",
-        "heading": "Fine silver, made for <em>every story.</em>",
+        "eyebrow": "AVYASA · 925 Silver Jewellery",
+        "heading": "925 silver, made for <em>every story.</em>",
         "copy": "<p>Heritage craft and modern silhouettes, chosen in the heart of Indore's Bada Sarafa for the moments you keep.</p>",
         "button_label": "Explore the collections",
         "button_link": "/collections",
         "button_label_2": "The Shaadi Edit",
         "button_link_2": "/collections/shaadi-edit",
-        "show_scroll": true
-      }
+        "show_scroll": true,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "slider_label": "Featured collections"
+      },
+      "blocks": {
+        "slide_brand": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "av-home-hero-bridal-set.jpg",
+            "image_alt": "AVYASA bridal necklace and earring set displayed on a teal bust",
+            "layout": "left",
+            "overlay": 100,
+            "eyebrow": "AVYASA · 925 Silver Jewellery",
+            "heading": "925 silver, made for <em>every story.</em>",
+            "copy": "<p>Heritage craft and modern silhouettes, chosen in the heart of Indore's Bada Sarafa for the moments you keep.</p>",
+            "button_label": "Explore the collections",
+            "button_link": "/collections",
+            "button_label_2": "The Shaadi Edit",
+            "button_link_2": "/collections/shaadi-edit"
+          }
+        },
+        "slide_ahsaas": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "av-ahsaas-jhumka-wide.jpg",
+            "image_alt": "Traditional AVYASA jhumka earrings on a deep blue drape",
+            "layout": "left",
+            "overlay": 100,
+            "eyebrow": "The Traditional Collection",
+            "heading": "Ahsaas — <em>a feeling</em>",
+            "copy": "<p>Kundan, Jadau, Polki-style and temple-inspired designs, made to be worn, gifted and kept.</p>",
+            "button_label": "Discover Ahsaas",
+            "button_link": "/collections/ahsaas"
+          }
+        },
+        "slide_italian": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "av-italian-edit-enamel-bangles.jpg",
+            "image_alt": "Contemporary AVYASA enamel bangles from The Italian Affair",
+            "layout": "left",
+            "overlay": 100,
+            "eyebrow": "Contemporary",
+            "heading": "The Italian <em>Affair</em>",
+            "copy": "<p>Mother of pearl, cubic zirconia, enamel and pearl in sleek, modern silhouettes.</p>",
+            "button_label": "Explore the edit",
+            "button_link": "/collections/italian-affair"
+          }
+        },
+        "slide_shaadi": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "av-shaadi-edit-hero-choker.jpg",
+            "image_alt": "AVYASA bridal choker set styled for a wedding",
+            "layout": "left",
+            "overlay": 100,
+            "eyebrow": "Wedding season",
+            "heading": "The Shaadi <em>Edit</em>",
+            "copy": "<p>Maang tikkas, haathphools, bajubandhs and complete bridal sets for every celebration.</p>",
+            "button_label": "See the edit",
+            "button_link": "/collections/shaadi-edit"
+          }
+        }
+      },
+      "block_order": [
+        "slide_brand",
+        "slide_ahsaas",
+        "slide_italian",
+        "slide_shaadi"
+      ]
     },
     "highlights": {
       "type": "info-strip",
@@ -257,7 +326,7 @@
     "italian": {
       "type": "edit-feature",
       "settings": {
-        "link": "/collections/italian-edit",
+        "link": "/collections/italian-affair",
         "image_asset": "av-italian-edit-linear-pendant.jpg",
         "image_alt": "Linear drop pendant set displayed on an AVYASA bust",
         "image_2_asset": "av-italian-edit-enamel-bangles.jpg",
@@ -265,7 +334,7 @@
         "tag": "Featured edit",
         "index": "02",
         "eyebrow": "Contemporary · Italian-inspired",
-        "heading": "The <em>Italian</em> Edit",
+        "heading": "The <em>Italian</em> Affair",
         "subtitle": "Clean lines. Quiet glamour.",
         "text": "<p>Sleek, contemporary silhouettes in mother-of-pearl, cubic zirconia, enamel and pearl — an Italian-inspired design sensibility for workdays, dinners and everything after.</p>",
         "button_label": "Explore the edit",
@@ -279,28 +348,28 @@
           "type": "chip",
           "settings": {
             "label": "Mother of Pearl",
-            "link": "/collections/italian-edit/mop"
+            "link": "/collections/italian-affair/mop"
           }
         },
         "i2": {
           "type": "chip",
           "settings": {
             "label": "CZ",
-            "link": "/collections/italian-edit/cz"
+            "link": "/collections/italian-affair/cz"
           }
         },
         "i3": {
           "type": "chip",
           "settings": {
             "label": "Enamel",
-            "link": "/collections/italian-edit/enamel"
+            "link": "/collections/italian-affair/enamel"
           }
         },
         "i4": {
           "type": "chip",
           "settings": {
             "label": "Pearl",
-            "link": "/collections/italian-edit/pearl"
+            "link": "/collections/italian-affair/pearl"
           }
         }
       },
@@ -502,7 +571,7 @@
         "ratio": "4/5",
         "eyebrow": "Our story",
         "heading": "Rooted in <em>Bada Sarafa</em>",
-        "text": "<p>AVYASA is the fine silver jewellery label of Shri Kothari Jewellers, from Indore's historic jewellers' market. We bring together heritage-inspired designs and modern everyday pieces, so there is something for every story — yours included.</p>",
+        "text": "<p>AVYASA is the 925 silver jewellery label of Shri Kothari Jewellers, from Indore's historic jewellers' market. We bring together heritage-inspired designs and modern everyday pieces, so there is something for every story — yours included.</p>",
         "button_label": "Read our story",
         "button_link": "/pages/about",
         "tone": "white",
@@ -557,7 +626,7 @@
       "settings": {
         "show_mark": true,
         "eyebrow": "The AVYASA promise",
-        "heading": "Fine silver. Made for <em>every story.</em>",
+        "heading": "925 silver. Made for <em>every story.</em>",
         "copy": "<p>Clear policies, real photographs of real pieces, and people you can talk to.</p>",
         "button_label": "Read our policies",
         "button_link": "/policies/refund-policy"
