@@ -185,9 +185,10 @@
     "new_arrivals": {
       "type": "featured-collection",
       "settings": {
+        "collection": "new-arrivals",
         "eyebrow": "New to AVYASA",
         "heading": "Just <em>arrived</em>",
-        "products_to_show": 8,
+        "products_to_show": 12,
         "columns": 4,
         "center": false
       }
@@ -363,8 +364,8 @@
   "order": [
     "hero",
     "categories",
-    "edits",
     "new_arrivals",
+    "edits",
     "social",
     "faq"
   ]
