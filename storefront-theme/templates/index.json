@@ -232,87 +232,6 @@
         "c9"
       ]
     },
-    "ahsaas": {
-      "type": "edit-feature",
-      "settings": {
-        "link": "/collections/ahsaas",
-        "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
-        "image_alt": "Silver-tone necklace and earring set with green drops on a navy bust",
-        "image_2_asset": "av-ahsaas-chandbali-earrings-portrait.jpg",
-        "image_2_alt": "Gold-tone chandbali earrings",
-        "tag": "Featured edit",
-        "index": "01",
-        "eyebrow": "The Traditional Collection",
-        "heading": "Ahsaas",
-        "subtitle": "A feeling, held in silver.",
-        "text": "<p>Heirloom-inspired pieces rooted in Indian craft traditions — Kundan, Jadau, Polki-style settings and South Indian temple motifs, reimagined for today's celebrations.</p>",
-        "button_label": "Explore Ahsaas",
-        "tone": "ice",
-        "reverse": false,
-        "show_products": true,
-        "products_to_show": 4
-      },
-      "blocks": {
-        "a1": {
-          "type": "chip",
-          "settings": {
-            "label": "Kundan",
-            "link": "/collections/ahsaas/kundan"
-          }
-        },
-        "a2": {
-          "type": "chip",
-          "settings": {
-            "label": "Jadau",
-            "link": "/collections/ahsaas/jadau"
-          }
-        },
-        "a3": {
-          "type": "chip",
-          "settings": {
-            "label": "Moissanite",
-            "link": "/collections/ahsaas/moissanite"
-          }
-        },
-        "a4": {
-          "type": "chip",
-          "settings": {
-            "label": "Polki",
-            "link": "/collections/ahsaas/polki"
-          }
-        },
-        "a5": {
-          "type": "chip",
-          "settings": {
-            "label": "Fusion",
-            "link": "/collections/ahsaas/fusion"
-          }
-        },
-        "a6": {
-          "type": "chip",
-          "settings": {
-            "label": "Heritage",
-            "link": "/collections/ahsaas/heritage"
-          }
-        },
-        "a7": {
-          "type": "chip",
-          "settings": {
-            "label": "South Indian Inspired",
-            "link": "/collections/ahsaas/south-indian-inspired"
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3",
-        "a4",
-        "a5",
-        "a6",
-        "a7"
-      ]
-    },
     "new_arrivals": {
       "type": "featured-collection",
       "settings": {
@@ -322,63 +241,6 @@
         "columns": 4,
         "center": false
       }
-    },
-    "italian": {
-      "type": "edit-feature",
-      "settings": {
-        "link": "/collections/italian-affair",
-        "image_asset": "av-italian-edit-linear-pendant.jpg",
-        "image_alt": "Linear drop pendant set displayed on an AVYASA bust",
-        "image_2_asset": "av-italian-edit-enamel-bangles.jpg",
-        "image_2_alt": "Enamel bangles",
-        "tag": "Featured edit",
-        "index": "02",
-        "eyebrow": "Contemporary · Italian-inspired",
-        "heading": "The <em>Italian</em> Affair",
-        "subtitle": "Clean lines. Quiet glamour.",
-        "text": "<p>Sleek, contemporary silhouettes in mother-of-pearl, cubic zirconia, enamel and pearl — an Italian-inspired design sensibility for workdays, dinners and everything after.</p>",
-        "button_label": "Explore the edit",
-        "tone": "dark",
-        "reverse": true,
-        "show_products": true,
-        "products_to_show": 4
-      },
-      "blocks": {
-        "i1": {
-          "type": "chip",
-          "settings": {
-            "label": "Mother of Pearl",
-            "link": "/collections/italian-affair/mop"
-          }
-        },
-        "i2": {
-          "type": "chip",
-          "settings": {
-            "label": "CZ",
-            "link": "/collections/italian-affair/cz"
-          }
-        },
-        "i3": {
-          "type": "chip",
-          "settings": {
-            "label": "Enamel",
-            "link": "/collections/italian-affair/enamel"
-          }
-        },
-        "i4": {
-          "type": "chip",
-          "settings": {
-            "label": "Pearl",
-            "link": "/collections/italian-affair/pearl"
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
-      ]
     },
     "occasions": {
       "type": "image-mosaic",
@@ -442,87 +304,6 @@
         "o3",
         "o4",
         "o5"
-      ]
-    },
-    "shaadi": {
-      "type": "edit-feature",
-      "settings": {
-        "link": "/collections/shaadi-edit",
-        "image_asset": "av-shaadi-edit-hero-choker.jpg",
-        "image_alt": "Gold-tone ghungroo choker set on a teal bust",
-        "image_2_asset": "av-shaadi-edit-rani-haar.jpg",
-        "image_2_alt": "Long rani haar necklace",
-        "tag": "Featured edit",
-        "index": "03",
-        "eyebrow": "Wedding season",
-        "heading": "The <em>Shaadi</em> Edit",
-        "subtitle": "For the bride, and everyone she loves.",
-        "text": "<p>Maang tikkas, haathphools, bajubandhs and complete bridal sets — plus Sangeet and Cocktail edits for every function on the calendar.</p>",
-        "button_label": "Explore the Shaadi Edit",
-        "tone": "sand",
-        "reverse": false,
-        "show_products": true,
-        "products_to_show": 4
-      },
-      "blocks": {
-        "s1": {
-          "type": "chip",
-          "settings": {
-            "label": "Maang Tikka",
-            "link": "/collections/shaadi-edit/maang-tikka"
-          }
-        },
-        "s2": {
-          "type": "chip",
-          "settings": {
-            "label": "Haathphool",
-            "link": "/collections/shaadi-edit/haathphool"
-          }
-        },
-        "s3": {
-          "type": "chip",
-          "settings": {
-            "label": "Bajubandh",
-            "link": "/collections/shaadi-edit/bajubandh"
-          }
-        },
-        "s4": {
-          "type": "chip",
-          "settings": {
-            "label": "Bridal Sets",
-            "link": "/collections/shaadi-edit/bridal-sets"
-          }
-        },
-        "s5": {
-          "type": "chip",
-          "settings": {
-            "label": "Sangeet Edit",
-            "link": "/collections/shaadi-edit/sangeet-edit"
-          }
-        },
-        "s6": {
-          "type": "chip",
-          "settings": {
-            "label": "Cocktail Edit",
-            "link": "/collections/shaadi-edit/cocktail-edit"
-          }
-        },
-        "s7": {
-          "type": "chip",
-          "settings": {
-            "label": "Occasion Jewellery",
-            "link": "/collections/shaadi-edit/occasion-jewellery"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7"
       ]
     },
     "films": {
@@ -849,17 +630,76 @@
         "heading": "Need help <em>choosing?</em>",
         "contact_link": "/pages/contact"
       }
+    },
+    "edits": {
+      "type": "collection-showcase",
+      "blocks": {
+        "ahsaas": {
+          "type": "collection",
+          "settings": {
+            "collection": "ahsaas",
+            "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+            "image_alt": "Silver-tone necklace and earring set with green drops on a navy bust",
+            "index": "01",
+            "eyebrow": "The Traditional Collection",
+            "heading": "Ahsaas",
+            "subtitle": "A feeling, held in silver.",
+            "text": "Kundan, Jadau, Polki-style settings and South Indian temple motifs, reimagined for today’s celebrations.",
+            "button_label": "Explore Ahsaas"
+          }
+        },
+        "italian": {
+          "type": "collection",
+          "settings": {
+            "collection": "italian-affair",
+            "image_asset": "av-italian-edit-linear-pendant.jpg",
+            "image_alt": "Linear drop pendant set displayed on an AVYASA bust",
+            "index": "02",
+            "eyebrow": "Contemporary · Italian-inspired",
+            "heading": "The <em>Italian</em> Affair",
+            "subtitle": "Clean lines. Quiet glamour.",
+            "text": "Mother-of-pearl, cubic zirconia, enamel and pearl in sleek, modern silhouettes.",
+            "button_label": "Explore the edit"
+          }
+        },
+        "shaadi": {
+          "type": "collection",
+          "settings": {
+            "collection": "shaadi-edit",
+            "image_asset": "av-shaadi-edit-rani-haar-tall.jpg",
+            "image_alt": "Long gold-tone rani haar necklace on a navy bust",
+            "index": "03",
+            "eyebrow": "Wedding season",
+            "heading": "The <em>Shaadi</em> Edit",
+            "subtitle": "For the bride, and everyone she loves.",
+            "text": "Maang tikkas, haathphools, bajubandhs and complete bridal sets, plus Sangeet and Cocktail edits.",
+            "button_label": "Explore the edit"
+          }
+        }
+      },
+      "block_order": [
+        "ahsaas",
+        "italian",
+        "shaadi"
+      ],
+      "settings": {
+        "eyebrow": "Shop by collection",
+        "heading": "Three ways to wear <em>AVYASA</em>",
+        "subtitle": "Three signature edits, each with its own mood — traditional, contemporary and bridal.",
+        "link_label": "All collections",
+        "link": "/collections",
+        "center": false,
+        "background": "sand"
+      }
     }
   },
   "order": [
     "hero",
     "highlights",
     "categories",
-    "ahsaas",
+    "edits",
     "new_arrivals",
-    "italian",
     "occasions",
-    "shaadi",
     "films",
     "story",
     "brooches",
