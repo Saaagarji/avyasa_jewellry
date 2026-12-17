@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {}
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Looking for something <em>specific?</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "assist"
+  ]
+}

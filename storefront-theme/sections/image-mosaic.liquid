@@ -1,0 +1,55 @@
+<section class="section-space image-mosaic{% if section.settings.background == 'sand' %} edit-feature--sand{% endif %}" aria-labelledby="MosaicHead-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-heading{% if section.settings.center %} section-heading--center{% endif %}">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="MosaicHead-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lede">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="mosaic">
+      {%- for block in section.blocks -%}
+        <a class="mosaic__item" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+            {%- if forloop.first -%}{%- assign s = '(min-width: 900px) 50vw, 50vw' -%}{%- else -%}{%- assign s = '(min-width: 900px) 25vw, 50vw' -%}{%- endif -%}
+            {% render 'responsive-image', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.title, sizes: s %}
+          {%- else -%}
+            {% render 'placeholder-art', label: block.settings.title %}
+          {%- endif -%}
+          <span class="mosaic__caption">
+            {%- if block.settings.kicker != blank -%}<small>{{ block.settings.kicker | escape }}</small>{%- endif -%}
+            <span>{{ block.settings.title | escape }}</span>
+          </span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image mosaic",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by occasion" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "For every <em>celebration</em>" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "center", "label": "Centre heading", "default": false },
+    { "type": "select", "id": "background", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "sand", "label": "Warm white" } ] }
+  ],
+  "blocks": [
+    {
+      "type": "tile", "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Bundled image", "info": "Filename of an image bundled with the theme." },
+        { "type": "text", "id": "kicker", "label": "Small label" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Bridal" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [ { "name": "Image mosaic", "blocks": [ { "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{%- comment -%} Branded placeholder for genuinely missing photography. Never presented as a product. Param: label {%- endcomment -%}
+<div class="placeholder-art" role="img" aria-label="{{ label | default: 'AVYASA' | escape }} — photography coming soon">
+  <div class="placeholder-art__mark">
+    <img src="{{ 'avyasa-logo-white.png' | asset_img_url: '600x' }}" alt="" width="100" height="40" loading="lazy">
+    {%- if label != blank -%}<span class="placeholder-art__label">{{ label | escape }}</span>{%- endif -%}
+  </div>
+</div>

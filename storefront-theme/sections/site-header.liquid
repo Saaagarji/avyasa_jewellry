@@ -1,81 +1,195 @@
-{% assign header_logo = section.settings.logo | default: settings.logo %}
-{% assign storefront_brand_name = settings.brand_name | default: shop.name %}
-<header class="site-header" data-site-header>
-  {% if section.settings.show_announcement and section.settings.announcement != blank %}
-    <div class="announcement-bar">
-      {% if section.settings.announcement_link != blank %}<a href="{{ section.settings.announcement_link }}">{% endif %}
-      {{ section.settings.announcement | escape }}
-      {% if section.settings.announcement_link != blank %}<span aria-hidden="true">↗</span></a>{% endif %}
+{%- liquid
+  assign main_menu = section.settings.menu | default: 'main-menu'
+  assign menu = linklists[main_menu]
+  assign brand = settings.brand_name | default: shop.name
+-%}
+{%- if section.settings.show_announcement -%}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="announcement-bar__inner">
+      <div class="announcement-bar__contact">
+        {%- if settings.support_phone != blank and settings.whatsapp_url != blank -%}
+          <a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ settings.support_phone }}</a>
+        {%- elsif settings.support_email != blank -%}
+          <a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>
+        {%- endif -%}
+      </div>
+      <p class="announcement-bar__message" style="margin:0">
+        {%- if section.settings.announcement_link != blank -%}
+          <a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement_text | escape }} <span class="arrow" aria-hidden="true">→</span></a>
+        {%- else -%}
+          {{ section.settings.announcement_text | escape }}
+        {%- endif -%}
+      </p>
+      <div class="announcement-bar__social">
+        {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+        {%- if settings.facebook_url != blank -%}<a href="{{ settings.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+        {%- if settings.maps_url != blank -%}<a href="{{ settings.maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="Find us on Google (opens in a new tab)">{% render 'icon', name: 'google' %}</a>{%- endif -%}
+      </div>
     </div>
-  {% endif %}
+  </div>
+{%- endif -%}
 
-  <div class="site-header__inner page-width">
-    <details class="mobile-menu">
-      <summary class="icon-button" aria-label="{{ 'header.open_menu' | t }}"><span class="menu-lines" aria-hidden="true"></span></summary>
-      <nav class="mobile-menu__panel" aria-label="{{ 'header.primary_navigation' | t }}">
-        {% for link in section.settings.menu.links %}
-          {% if link.links != blank %}
-            <details class="mobile-menu__group"><summary class="mobile-menu__link">{{ link.title | escape }}</summary>
-              <div class="mobile-menu__children">{% for child_link in link.links %}<a class="mobile-menu__link" href="{{ child_link.url }}">{{ child_link.title | escape }}</a>{% endfor %}</div>
-            </details>
-          {% else %}<a class="mobile-menu__link" href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
-        {% endfor %}
-      </nav>
-    </details>
-
-    <a class="site-header__brand" href="{{ routes.root_url }}" aria-label="{{ storefront_brand_name | escape }}">
-      {% if header_logo != blank %}
-        {{ header_logo | image_url: width: 720 | image_tag: class: 'site-header__logo', alt: storefront_brand_name, widths: '180, 360, 540, 720', preload: true }}
-      {% else %}
-        <img class="site-header__logo" src="{{ 'avyasa-wordmark.png' | asset_url }}" alt="{{ storefront_brand_name | escape }}" width="720" height="720" fetchpriority="high">
-      {% endif %}
+<header class="site-header" data-site-header>
+  <div class="page-width site-header__inner">
+    <div class="site-header__left">
+      <button type="button" class="icon-button mobile-menu-toggle" data-drawer-open="MobileDrawer" aria-controls="MobileDrawer" aria-expanded="false" aria-label="{{ 'header.open_menu' | t }}">
+        <span class="menu-lines"><span></span></span>
+      </button>
+      <button type="button" class="icon-button mobile-menu-toggle" data-search-toggle aria-controls="SearchDrawer" aria-expanded="false" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</button>
+    </div>
+    <a class="site-header__brand" href="{{ routes.root_url }}" aria-label="{{ brand | escape }} — home">
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: height: 160 | image_tag: class: 'site-header__logo', alt: brand, loading: 'eager', style: 'height: var(--logo-height)' }}
+        {%- else -%}
+          <img class="site-header__logo" src="{{ 'avyasa-logo-navy.png' | asset_img_url: '600x' }}" alt="{{ brand | escape }}" width="250" height="100" style="height: var(--logo-height)" loading="eager">
+        {%- endif -%}
     </a>
 
-    <form class="site-header__search" action="{{ routes.search_url }}" method="get" role="search" data-predictive-search data-predictive-url="{{ routes.predictive_search_url }}" data-empty-message="{{ 'header.predictive_empty' | t | escape }}">
-      <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'header.search' | t }}</label>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-      <input id="HeaderSearch-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="HeaderSearchResults-{{ section.id }}">
-      <input type="hidden" name="type" value="product">
-      <button type="submit" aria-label="{{ 'header.search' | t }}"><span aria-hidden="true">↗</span></button>
-      <div id="HeaderSearchResults-{{ section.id }}" class="predictive-search__results" role="listbox" hidden data-predictive-results></div>
-    </form>
-
     <nav class="desktop-nav" aria-label="{{ 'header.primary_navigation' | t }}">
-      {% for link in section.settings.menu.links %}
-        {% if link.links != blank %}
-          <div class="desktop-nav__group">
-            <a class="desktop-nav__link" href="{{ link.url }}">{{ link.title | escape }}</a>
-            <details class="desktop-nav__dropdown"><summary aria-label="{{ 'header.open_submenu' | t: title: link.title | escape }}"><span aria-hidden="true">⌄</span></summary>
-              <div class="desktop-nav__panel">{% for child_link in link.links %}<a href="{{ child_link.url }}">{{ child_link.title | escape }}</a>{% endfor %}</div>
-            </details>
-          </div>
-        {% else %}<a class="desktop-nav__link" href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
-      {% endfor %}
+      {%- for link in menu.links -%}
+        <div class="desktop-nav__item">
+          {%- if link.links.size > 0 -%}
+            <a class="desktop-nav__link" href="{{ link.url }}" aria-haspopup="true" {% if link.child_active or link.active %}aria-current="page"{% endif %}>{{ link.title | escape }} {% render 'icon', name: 'chevron-down' %}</a>
+            <div class="mega-menu">
+              <div class="page-width mega-menu__inner">
+                {%- assign has_grandchildren = false -%}
+                {%- for child in link.links -%}{%- if child.links.size > 0 -%}{%- assign has_grandchildren = true -%}{%- endif -%}{%- endfor -%}
+                {%- if has_grandchildren -%}
+                  {%- for child in link.links limit: 2 -%}
+                    <div>
+                      <p class="mega-menu__title"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+                      <ul class="mega-menu__list" role="list">
+                        {%- for grandchild in child.links -%}<li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>{%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endfor -%}
+                {%- else -%}
+                  <div style="grid-column: span 2">
+                    <p class="mega-menu__title">{{ link.title | escape }}</p>
+                    <ul class="mega-menu__list" role="list" style="columns: 2; display: block">
+                      {%- for child in link.links -%}<li style="margin-bottom:.55rem"><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+                <div class="mega-menu__feature">
+                  {%- for block in section.blocks -%}
+                    {%- if forloop.index > 2 -%}{%- break -%}{%- endif -%}
+                    <a class="mega-menu__card" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+                      {%- if block.settings.image != blank -%}
+                        {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '300px', widths: '300, 450, 600', alt: block.settings.title }}
+                      {%- else -%}
+                        {% render 'placeholder-art', label: block.settings.title %}
+                      {%- endif -%}
+                      <span>{{ block.settings.title | escape }}</span>
+                    </a>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          {%- else -%}
+            <a class="desktop-nav__link" href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
     </nav>
 
     <div class="site-header__actions">
-      <a class="icon-button site-header__search-shortcut" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <button type="button" class="icon-button" data-search-toggle aria-controls="SearchDrawer" aria-expanded="false" aria-label="{{ 'header.search' | t }}" style="display:none" data-desktop-only>{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-button" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'header.account' | t }}">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a class="icon-button" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'header.cart_with_count' | t: count: cart.item_count }}">
+        {% render 'icon', name: 'bag' %}
+        <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
       </a>
-      {% if shop.customer_accounts_enabled %}<a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="{{ 'header.account' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"></path></svg></a>{% endif %}
-      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart_with_count' | t: count: cart.item_count }}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 12H5.4L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
-        <span class="cart-count" aria-live="polite">{{ cart.item_count }}</span>
-      </a>
+    </div>
+  </div>
+
+  <div class="search-drawer" id="SearchDrawer" hidden>
+    <div class="page-width">
+      <form action="{{ routes.search_url }}" method="get" role="search" data-predictive-search data-predictive-url="{{ routes.predictive_search_url }}" data-empty-message="{{ 'header.predictive_empty' | t | escape }}">
+        <div class="search-field">
+          {% render 'icon', name: 'search' %}
+          <label class="visually-hidden" for="HeaderSearch">{{ 'search.general.label' | t }}</label>
+          <input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search rings, jhumkas, bangles…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="HeaderSearchResults">
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="button" data-search-close aria-label="Close search">{% render 'icon', name: 'close' %}</button>
+        </div>
+        <div class="predictive-search__results" id="HeaderSearchResults" role="listbox" data-predictive-results hidden></div>
+      </form>
+      {%- if section.settings.search_suggestions != blank -%}
+        <div class="search-suggest">
+          <span>Popular:</span>
+          {%- assign suggestions = section.settings.search_suggestions | split: ',' -%}
+          {%- for s in suggestions -%}<a class="chip" href="{{ routes.search_url }}?q={{ s | strip | url_encode }}">{{ s | strip | escape }}</a>{%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </header>
 
+<div class="mobile-drawer" id="MobileDrawer" data-drawer aria-hidden="true">
+  <div class="mobile-drawer__scrim" data-drawer-close></div>
+  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mobile-drawer__head">
+      <img src="{{ 'avyasa-logo-navy.png' | asset_img_url: '600x' }}" alt="{{ brand | escape }}" width="125" height="50" loading="lazy">
+      <button type="button" class="icon-button" data-drawer-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      {%- for link in menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <details>
+            <summary>{{ link.title | escape }}</summary>
+            <div class="mobile-drawer__children">
+              <a href="{{ link.url }}"><strong>View all {{ link.title | escape }}</strong></a>
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                {%- for grandchild in child.links -%}<a href="{{ grandchild.url }}" style="padding-left:1rem">{{ grandchild.title | escape }}</a>{%- endfor -%}
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- else -%}
+          <a class="mobile-drawer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="mobile-drawer__foot">
+      {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">My account</a>{%- endif -%}
+      {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ settings.support_phone }}</a>{%- endif -%}
+      {%- if settings.support_email != blank -%}<a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>{%- endif -%}
+      {% render 'social-links', include_google: true %}
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (min-width: 1100px) { [data-desktop-only] { display: inline-grid !important; } }
+</style>
+
 {% schema %}
 {
-  "name": "Avyasa header",
+  "name": "Header",
+  "class": "site-header-section",
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Light wordmark for navy header", "info": "Use the supplied transparent wordmark or another approved light logo." },
-    { "type": "link_list", "id": "menu", "label": "Main navigation menu", "default": "main-menu" },
-    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search silver jewellery" },
-    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": false },
-    { "type": "text", "id": "announcement", "label": "Announcement text" },
-    { "type": "url", "id": "announcement_link", "label": "Announcement link" }
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "announcement_text", "label": "Announcement", "default": "Handcrafted silver jewellery from Indore" },
+    { "type": "url", "id": "announcement_link", "label": "Announcement link" },
+    { "type": "text", "id": "search_suggestions", "label": "Popular searches (comma separated)", "default": "Jhumka, Choker, Bangles, Brooch, Pendant" },
+    { "type": "header", "content": "Mega menu feature cards" },
+    { "type": "paragraph", "content": "Add up to two cards. They appear inside every dropdown on desktop." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature card",
+      "limit": 2,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The Shaadi Edit" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
   ]
 }
 {% endschema %}

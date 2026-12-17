@@ -1,0 +1,32 @@
+{%- comment -%}
+  Renders a responsive image.
+  Params:
+    image   – image object from an image_picker (preferred)
+    asset   – bundled theme asset filename used when `image` is blank
+    alt, sizes, loading ('lazy'|'eager'), class, widths
+{%- endcomment -%}
+{%- liquid
+  assign img_loading = loading | default: 'lazy'
+  assign img_sizes = sizes | default: '100vw'
+  assign img_widths = widths | default: '375, 550, 750, 1000, 1400, 1800, 2200'
+  if img_loading == 'eager'
+    assign priority = 'high'
+  else
+    assign priority = 'auto'
+  endif
+-%}
+{%- if image != blank -%}
+  {%- assign img_alt = alt | default: image.alt -%}
+  {{ image | image_url: width: 2400 | image_tag: loading: img_loading, sizes: img_sizes, widths: img_widths, alt: img_alt, class: class, fetchpriority: priority }}
+{%- elsif asset != blank -%}
+  <img
+    src="{{ asset | asset_img_url: '1200x' }}"
+    srcset="{{ asset | asset_img_url: '480x' }} 480w, {{ asset | asset_img_url: '800x' }} 800w, {{ asset | asset_img_url: '1200x' }} 1200w, {{ asset | asset_img_url: '1800x' }} 1800w"
+    sizes="{{ img_sizes }}"
+    alt="{{ alt | escape }}"
+    loading="{{ img_loading }}"
+    fetchpriority="{{ priority }}"
+    decoding="async"
+    {% if class != blank %}class="{{ class }}"{% endif %}
+    width="1600" height="2000">
+{%- endif -%}

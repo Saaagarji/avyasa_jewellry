@@ -1,0 +1,89 @@
+{%- liquid
+  assign c = section.settings.collection
+  assign link = section.settings.link | default: c.url
+  assign tone = section.settings.tone
+-%}
+<section class="edit-feature section-space edit-feature--{{ tone }}{% if section.settings.reverse %} edit-feature--reverse{% endif %}" aria-labelledby="EditHead-{{ section.id }}">
+  <div class="page-width">
+    <div class="edit-feature__grid">
+      <div class="edit-feature__media{% if section.settings.image_2 == blank and section.settings.image_2_asset == blank %} edit-feature__media--single{% endif %}">
+        <div class="edit-feature__main">
+          {%- if section.settings.video != blank -%}
+            {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '900x' }}
+          {%- elsif section.settings.image != blank or section.settings.image_asset != blank -%}
+            {% render 'responsive-image', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt, sizes: '(min-width: 900px) 34vw, 62vw' %}
+          {%- else -%}
+            {% render 'placeholder-art', label: section.settings.heading %}
+          {%- endif -%}
+          {%- if section.settings.tag != blank -%}<span class="edit-feature__tag">{{ section.settings.tag | escape }}</span>{%- endif -%}
+        </div>
+        {%- if section.settings.image_2 != blank or section.settings.image_2_asset != blank -%}
+          <div class="edit-feature__aside">
+            {% render 'responsive-image', image: section.settings.image_2, asset: section.settings.image_2_asset, alt: section.settings.image_2_alt, sizes: '(min-width: 900px) 20vw, 36vw', widths: '300, 450, 600, 900' %}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="edit-feature__content">
+        {%- if section.settings.index != blank -%}<p class="edit-feature__index" aria-hidden="true">{{ section.settings.index | escape }}</p>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="EditHead-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="edit-feature__subtitle">{{ section.settings.subtitle | escape }}</p>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="edit-feature__chips">
+            {%- for block in section.blocks -%}
+              <a class="chip" href="{{ block.settings.link | default: link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <div class="button-row">
+            <a class="button{% if tone == 'dark' %} button--light{% endif %}" href="{{ link | default: routes.collections_url }}">{{ section.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.show_products and c.products_count > 0 -%}
+      <div class="edit-feature__products">
+        <div class="product-grid" style="--grid-cols: 4">
+          {%- for product in c.products limit: section.settings.products_to_show -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Edit feature",
+  "tag": "div",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "url", "id": "link", "label": "Link override" },
+    { "type": "image_picker", "id": "image", "label": "Main image" },
+    { "type": "text", "id": "image_asset", "label": "Bundled main image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
+    { "type": "text", "id": "image_alt", "label": "Bundled main image alt text" },
+    { "type": "image_picker", "id": "image_2", "label": "Secondary image" },
+    { "type": "text", "id": "image_2_asset", "label": "Bundled secondary image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
+    { "type": "text", "id": "image_2_alt", "label": "Bundled secondary image alt text" },
+    { "type": "video", "id": "video", "label": "Main video (optional)", "info": "Muted, looping. Replaces the main image." },
+    { "type": "text", "id": "tag", "label": "Image tag", "default": "Featured edit" },
+    { "type": "text", "id": "index", "label": "Large index numeral", "default": "01" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Traditional Collection" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Ahsaas" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore the edit" },
+    { "type": "select", "id": "tone", "label": "Colour scheme", "default": "ice", "options": [ { "value": "ice", "label": "Ice" }, { "value": "dark", "label": "Navy" }, { "value": "sand", "label": "Warm white" } ] },
+    { "type": "checkbox", "id": "reverse", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "show_products", "label": "Show products when the collection has any", "default": true },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Sub-category link", "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "Kundan" }, { "type": "url", "id": "link", "label": "Link" } ] }
+  ],
+  "presets": [ { "name": "Edit feature" } ]
+}
+{% endschema %}

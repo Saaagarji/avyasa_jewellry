@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about",
+      "settings": {
+        "eyebrow": "Jewellery care",
+        "heading": "Caring for your <em>silver</em>",
+        "intro": "<p>Silver jewellery needs a little care to keep its appearance and finish. These recommendations come from our Terms & Conditions.</p>"
+      }
+    },
+    "care": {
+      "type": "care-guide",
+      "settings": {
+        "eyebrow": "Everyday care",
+        "heading": "Four <em>simple habits</em>",
+        "link_label": ""
+      },
+      "blocks": {
+        "t1": {
+          "type": "tip",
+          "settings": {
+            "title": "Avoid chemicals",
+            "text": "Keep jewellery away from harsh chemicals, perfumes and cleaning agents."
+          }
+        },
+        "t2": {
+          "type": "tip",
+          "settings": {
+            "title": "Store it dry",
+            "text": "Store pieces in a dry, preferably airtight jewellery box."
+          }
+        },
+        "t3": {
+          "type": "tip",
+          "settings": {
+            "title": "Limit moisture",
+            "text": "Avoid prolonged exposure to moisture."
+          }
+        },
+        "t4": {
+          "type": "tip",
+          "settings": {
+            "title": "Mind the finish",
+            "text": "Take additional care of gold-polished, rhodium-finished and stone-studded jewellery."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "note": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Wear and <em>tear</em>",
+        "text": "<p>Normal wear and tear may affect the appearance of jewellery over time. Damage arising from normal wear and tear, accidental damage, improper handling or misuse is not covered under our <a href=\"/policies/refund-policy\">Refund & Returns Policy</a>.</p>",
+        "align": "center",
+        "background": "white"
+      }
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Questions? <em>Just ask.</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "care",
+    "note",
+    "assist"
+  ]
+}

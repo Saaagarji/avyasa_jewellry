@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_banner": true,
+        "image_asset": "av-italian-edit-linear-pendant.jpg",
+        "eyebrow": "Contemporary · Italian-inspired",
+        "empty_heading": "This edit is being photographed",
+        "empty_copy": "New pieces are being added to this edit. Message us to see what is available in store right now."
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "label": "Mother of Pearl",
+            "link": "/collections/italian-edit/mop"
+          }
+        },
+        "c1": {
+          "type": "chip",
+          "settings": {
+            "label": "CZ",
+            "link": "/collections/italian-edit/cz"
+          }
+        },
+        "c2": {
+          "type": "chip",
+          "settings": {
+            "label": "Enamel",
+            "link": "/collections/italian-edit/enamel"
+          }
+        },
+        "c3": {
+          "type": "chip",
+          "settings": {
+            "label": "Pearl",
+            "link": "/collections/italian-edit/pearl"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "story": {
+      "type": "editorial-split",
+      "settings": {
+        "image_asset": "av-italian-edit-enamel-bangles.jpg",
+        "image_alt": "Enamel bangles",
+        "eyebrow": "About the edit",
+        "heading": "Clean lines, <em>quiet glamour</em>",
+        "text": "<p>The Italian Edit takes its cue from contemporary European design — sleek forms, polished surfaces and modern colour. Mother-of-pearl, cubic zirconia, enamel and pearl pieces that move easily from day to evening.</p>",
+        "tone": "navy",
+        "reverse": true,
+        "button_label": "Ask about a piece",
+        "button_link": "https://wa.me/918871034273"
+      }
+    },
+    "other": {
+      "type": "image-mosaic",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "heading": "More from <em>AVYASA</em>",
+        "background": "white"
+      },
+      "blocks": {
+        "t0": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+            "kicker": "Featured edit",
+            "title": "Ahsaas",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-shaadi-edit-hero-choker.jpg",
+            "kicker": "Featured edit",
+            "title": "The Shaadi Edit",
+            "link": "/collections/shaadi-edit"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-brooches.jpg",
+            "kicker": "Category",
+            "title": "Brooches",
+            "link": "/collections/brooches"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-necklaces-pendants.jpg",
+            "kicker": "Category",
+            "title": "Necklaces & Pendants",
+            "link": "/collections/necklaces-pendants"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-bracelets-bangles.jpg",
+            "kicker": "Category",
+            "title": "Bracelets & Bangles",
+            "link": "/collections/bracelets-bangles"
+          }
+        }
+      },
+      "block_order": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Looking for something <em>specific?</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "other",
+    "assist"
+  ]
+}

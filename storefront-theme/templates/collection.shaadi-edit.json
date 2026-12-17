@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_banner": true,
+        "image_asset": "av-shaadi-edit-rani-haar.jpg",
+        "eyebrow": "Wedding season",
+        "empty_heading": "This edit is being photographed",
+        "empty_copy": "New pieces are being added to this edit. Message us to see what is available in store right now."
+      },
+      "blocks": {
+        "c0": {
+          "type": "chip",
+          "settings": {
+            "label": "Maang Tikka",
+            "link": "/collections/shaadi-edit/maang-tikka"
+          }
+        },
+        "c1": {
+          "type": "chip",
+          "settings": {
+            "label": "Haathphool",
+            "link": "/collections/shaadi-edit/haathphool"
+          }
+        },
+        "c2": {
+          "type": "chip",
+          "settings": {
+            "label": "Bajubandh",
+            "link": "/collections/shaadi-edit/bajubandh"
+          }
+        },
+        "c3": {
+          "type": "chip",
+          "settings": {
+            "label": "Bridal Sets",
+            "link": "/collections/shaadi-edit/bridal-sets"
+          }
+        },
+        "c4": {
+          "type": "chip",
+          "settings": {
+            "label": "Sangeet Edit",
+            "link": "/collections/shaadi-edit/sangeet-edit"
+          }
+        },
+        "c5": {
+          "type": "chip",
+          "settings": {
+            "label": "Cocktail Edit",
+            "link": "/collections/shaadi-edit/cocktail-edit"
+          }
+        },
+        "c6": {
+          "type": "chip",
+          "settings": {
+            "label": "Occasion Jewellery",
+            "link": "/collections/shaadi-edit/occasion-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    "story": {
+      "type": "editorial-split",
+      "settings": {
+        "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
+        "image_alt": "Gold-tone choker set",
+        "ratio": "3/2",
+        "eyebrow": "About the edit",
+        "heading": "Every function, <em>every look</em>",
+        "text": "<p>From the first haldi to the last dance at the reception. Build a complete bridal look, or find the piece that finishes a Sangeet or Cocktail outfit — and visit us in Indore for a personal styling session.</p>",
+        "tone": "sand",
+        "reverse": false,
+        "button_label": "Plan your bridal look on WhatsApp",
+        "button_link": "https://wa.me/918871034273"
+      }
+    },
+    "other": {
+      "type": "image-mosaic",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "heading": "More from <em>AVYASA</em>",
+        "background": "white"
+      },
+      "blocks": {
+        "t0": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+            "kicker": "Featured edit",
+            "title": "Ahsaas",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-italian-edit-bangle-pair.jpg",
+            "kicker": "Featured edit",
+            "title": "The Italian Edit",
+            "link": "/collections/italian-edit"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-shaadi-edit-kada-pair.jpg",
+            "kicker": "Category",
+            "title": "Bracelets & Bangles",
+            "link": "/collections/bracelets-bangles"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-earrings.jpg",
+            "kicker": "Category",
+            "title": "Earrings",
+            "link": "/collections/earrings"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-editorial-elephant-brooch.jpg",
+            "kicker": "Category",
+            "title": "Brooches",
+            "link": "/collections/brooches"
+          }
+        }
+      },
+      "block_order": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Looking for something <em>specific?</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "other",
+    "assist"
+  ]
+}

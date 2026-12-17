@@ -1,29 +1,71 @@
-<section class="hero{% if section.settings.image == blank %} hero--quiet{% endif %}" aria-labelledby="HeroHeading-{{ section.id }}">
-  {% if section.settings.image != blank %}
-    <div class="hero__media">
-      {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero__image', widths: '900, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt }}
-    </div>
-  {% endif %}
-  <div class="hero__content page-width">
-    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    <h1 id="HeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
-    {% if section.settings.copy != blank %}<div class="hero__copy rte">{{ section.settings.copy }}</div>{% endif %}
-    {% if section.settings.button_label != blank %}<a class="button button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+{%- liquid
+  assign has_mobile = false
+  if section.settings.image_mobile != blank
+    assign has_mobile = true
+  endif
+  assign style_class = ''
+  if section.settings.layout == 'center'
+    assign style_class = 'hero--center'
+  endif
+  if section.settings.height == 'compact'
+    assign style_class = style_class | append: ' hero--compact'
+  endif
+-%}
+<section class="hero {{ style_class }}" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --focal: {{ section.settings.image.presentation.focal_point | default: 'center' }}" aria-label="{{ section.settings.heading | strip_html | escape }}">
+  <div class="hero__media{% if has_mobile %} hero__media--has-mobile{% endif %}">
+    {%- if section.settings.video != blank -%}
+      <div class="hero__media--desktop" style="position:absolute;inset:0">
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', aria-hidden: 'true' }}
+      </div>
+    {%- elsif section.settings.image != blank or section.settings.image_asset != blank -%}
+      <div class="hero__media--desktop" style="position:absolute;inset:0">
+        {% render 'responsive-image', image: section.settings.image, asset: section.settings.image_asset, loading: 'eager', sizes: '100vw', alt: section.settings.image_alt %}
+      </div>
+    {%- else -%}
+      {% render 'placeholder-art', label: 'Hero image' %}
+    {%- endif -%}
+    {%- if has_mobile -%}
+      <div class="hero__media--mobile" style="position:absolute;inset:0">
+        {% render 'responsive-image', image: section.settings.image_mobile, loading: 'eager', sizes: '100vw', widths: '375, 550, 750, 1100' %}
+      </div>
+    {%- endif -%}
   </div>
-  <span class="hero__index" aria-hidden="true">01 / 01</span>
+  <div class="page-width hero__content">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}<h1>{{ section.settings.heading }}</h1>{%- endif -%}
+    {%- if section.settings.copy != blank -%}<div class="hero__copy">{{ section.settings.copy }}</div>{%- endif -%}
+    {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+      <div class="button-row">
+        {%- if section.settings.button_label != blank -%}<a class="button button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a>{%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}<a class="button button--ghost-light" href="{{ section.settings.button_link_2 | default: routes.collections_url }}">{{ section.settings.button_label_2 | escape }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.show_scroll -%}<span class="hero__scroll" aria-hidden="true">Scroll</span>{%- endif -%}
 </section>
 
 {% schema %}
 {
-  "name": "t:sections.hero.name",
+  "name": "Hero",
+  "tag": "div",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "t:sections.hero.settings.image" },
-    { "type": "text", "id": "eyebrow", "label": "t:sections.hero.settings.eyebrow", "default": "AVYASA · FINE SILVER JEWELLERY" },
-    { "type": "text", "id": "heading", "label": "t:sections.hero.settings.heading", "default": "Silver, in a quieter light." },
-    { "type": "richtext", "id": "copy", "label": "t:sections.hero.settings.copy", "default": "<p>Discover a considered edit of jewellery for your everyday and beyond.</p>" },
-    { "type": "text", "id": "button_label", "label": "t:sections.hero.settings.button_label", "default": "Explore the collection" },
-    { "type": "url", "id": "button_link", "label": "t:sections.hero.settings.button_link" }
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "text", "id": "image_asset", "label": "Bundled image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
+    { "type": "text", "id": "image_alt", "label": "Bundled image alt text" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)", "info": "Portrait 4:5 recommended." },
+    { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Muted, looping. Replaces the desktop image." },
+    { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
+    { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [ { "value": "full", "label": "Full" }, { "value": "compact", "label": "Compact" } ] },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AVYASA · Fine Silver Jewellery" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Fine silver, made for <em>every story.</em>" },
+    { "type": "richtext", "id": "copy", "label": "Text", "default": "<p>Heritage craft and modern silhouettes — handpicked in Indore for the moments you keep.</p>" },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "Primary link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button", "default": "The Shaadi Edit" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary link" },
+    { "type": "checkbox", "id": "show_scroll", "label": "Show scroll cue", "default": true }
   ],
-  "presets": [{ "name": "t:sections.hero.name" }]
+  "presets": [ { "name": "Hero" } ]
 }
 {% endschema %}

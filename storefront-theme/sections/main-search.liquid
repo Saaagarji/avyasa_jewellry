@@ -1,23 +1,40 @@
-<section class="page-width section-space search-page">
-  <header class="collection-heading"><p class="eyebrow">{{ 'search.general.eyebrow' | t }}</p><h1>{{ 'search.general.title' | t }}</h1></header>
-  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form" data-predictive-search data-predictive-url="{{ routes.predictive_search_url }}" data-empty-message="{{ section.settings.suggestion_empty | escape }}">
-    <input type="hidden" name="type" value="product">
+<div class="page-header">
+  <p class="eyebrow">{{ 'search.general.eyebrow' | t }}</p>
+  <h1>{% if search.performed %}“{{ search.terms | escape }}”{% else %}{{ 'search.general.title' | t }}{% endif %}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="newsletter-form" style="border-color:var(--navy);max-width:640px" data-predictive-search data-predictive-url="{{ routes.predictive_search_url }}" data-empty-message="{{ 'header.predictive_empty' | t | escape }}">
     <label class="visually-hidden" for="SearchInput">{{ 'search.general.label' | t }}</label>
-    <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.general.placeholder' | t }}" autocomplete="off" aria-autocomplete="list" aria-controls="SearchSuggestions" aria-expanded="false">
-    <button class="button button--navy" type="submit">{{ 'search.general.submit' | t }}</button>
-    <div id="SearchSuggestions" class="predictive-search" data-predictive-results role="listbox" hidden></div>
+    <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.general.placeholder' | t }}" autocomplete="off" style="color:var(--navy)" role="combobox" aria-expanded="false" aria-controls="SearchSuggestions">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" style="color:var(--navy)">{{ 'search.general.submit' | t }}</button>
+    <div id="SearchSuggestions" class="predictive-search" data-predictive-results role="listbox" hidden style="position:absolute;top:100%;left:0;right:0;background:#fff;z-index:5;text-align:left"></div>
   </form>
-  {% if search.performed %}
-    <p class="collection-count">{{ 'search.general.results' | t: count: search.results_count, terms: search.terms }}</p>
-    {% paginate search.results by 16 %}
-      <div class="product-grid product-grid--collection">
-        {% for item in search.results %}{% if item.object_type == 'product' %}{% render 'product-card', product: item %}{% endif %}{% else %}<p class="empty-state">{{ 'search.general.no_results' | t }}</p>{% endfor %}
-      </div>
-      {% if paginate.pages > 1 %}<nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">{{ paginate | default_pagination }}</nav>{% endif %}
-    {% endpaginate %}
-  {% endif %}
+</div>
+<section class="page-width section-space">
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="collection-toolbar__count" style="margin-bottom:1.6rem">{{ 'search.general.results' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- if search.results_count > 0 -%}
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}{% render 'product-card', product: item %}
+              {%- else -%}<article class="product-card"><a class="product-card__media" href="{{ item.url }}">{% render 'placeholder-art', label: item.object_type %}</a><a class="product-card__title" href="{{ item.url }}">{{ item.title | escape }}</a></article>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+      {%- else -%}
+        <div class="empty-state"><h2>Nothing found</h2><p>{{ 'search.general.no_results' | t }}</p><div class="button-row"><a class="button button--outline" href="{{ routes.collections_url }}">Browse collections</a></div></div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="search-suggest" style="justify-content:center">
+      {%- assign suggestions = section.settings.suggestions | split: ',' -%}
+      {%- for s in suggestions -%}<a class="chip" href="{{ routes.search_url }}?q={{ s | strip | url_encode }}">{{ s | strip | escape }}</a>{%- endfor -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
-{ "name": "Search page", "settings": [{ "type": "text", "id": "suggestion_empty", "label": "No suggestion message", "default": "No product suggestions yet." }] }
+{ "name": "Search page", "settings": [ { "type": "text", "id": "suggestions", "label": "Suggested searches (comma separated)", "default": "Jhumka, Choker, Bangles, Brooch, Pendant, Watch" } ] }
 {% endschema %}

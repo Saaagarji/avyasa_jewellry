@@ -3,8 +3,20 @@
     "main": {
       "type": "main-contact",
       "settings": {}
+    },
+    "visit": {
+      "type": "visit-store",
+      "settings": {
+        "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
+        "image_alt": "Choker set displayed at AVYASA",
+        "eyebrow": "Visit AVYASA",
+        "heading": "In the heart of <em>Bada Sarafa</em>",
+        "contact_link": "/pages/contact"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "visit"
+  ]
 }
-

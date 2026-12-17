@@ -1,11 +1,11 @@
-<article class="page-width section-space standard-page">
-  <header class="collection-heading"><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h1>{{ page.title | escape }}</h1></header>
-  <div class="standard-page__content rte">{{ page.content }}</div>
+<div class="page-header">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+  <h1>{{ page.title | escape }}</h1>
+</div>
+<article class="page-width--narrow page-body rte">
+  {{ page.content }}
 </article>
 
 {% schema %}
-{
-  "name": "Standard page",
-  "settings": [{ "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AVYASA JEWELLERY" }]
-}
+{ "name": "Page content", "settings": [ { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "AVYASA" } ] }
 {% endschema %}

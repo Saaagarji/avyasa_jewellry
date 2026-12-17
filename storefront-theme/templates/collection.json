@@ -1,1 +1,23 @@
-{ "sections": { "main": { "type": "main-collection", "settings": {} } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_banner": true,
+        "banner_map": "necklaces-pendants=av-category-necklaces-pendants.jpg\nearrings=av-category-earrings.jpg\nbracelets-bangles=av-category-bracelets-bangles.jpg\nbrooches=av-category-brooches.jpg\nwatches=av-category-watches.jpg\nahsaas=av-ahsaas-hero-green-drop-set.jpg\nitalian-edit=av-italian-edit-linear-pendant.jpg\nshaadi-edit=av-shaadi-edit-rani-haar.jpg"
+      }
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Looking for something <em>specific?</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "assist"
+  ]
+}

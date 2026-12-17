@@ -1,7 +1,69 @@
 {
   "sections": {
-    "main": { "type": "main-product", "settings": {} },
-    "related": { "type": "product-recommendations", "settings": {} }
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "highlights": {
+      "type": "info-strip",
+      "settings": {
+        "label": "Shopping with AVYASA"
+      },
+      "blocks": {
+        "h1": {
+          "type": "item",
+          "settings": {
+            "icon": "store",
+            "title": "From Bada Sarafa, Indore",
+            "text": "Operated by Shri Kothari Jewellers"
+          }
+        },
+        "h2": {
+          "type": "item",
+          "settings": {
+            "icon": "whatsapp",
+            "title": "Personal assistance",
+            "text": "Ask about any piece on WhatsApp",
+            "link": "/pages/contact"
+          }
+        },
+        "h3": {
+          "type": "item",
+          "settings": {
+            "icon": "video",
+            "title": "Damage-claim support",
+            "text": "Report within 24 hours with an unboxing video",
+            "link": "/policies/refund-policy"
+          }
+        },
+        "h4": {
+          "type": "item",
+          "settings": {
+            "icon": "gem",
+            "title": "Care guide",
+            "text": "Keep your silver shining",
+            "link": "/pages/jewellery-care"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "eyebrow": "You may also like",
+        "heading": "Related pieces"
+      }
+    }
   },
-  "order": ["main", "related"]
+  "order": [
+    "main",
+    "highlights",
+    "related"
+  ]
 }

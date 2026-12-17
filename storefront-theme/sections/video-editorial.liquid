@@ -1,0 +1,54 @@
+<section class="video-editorial section-space" aria-labelledby="VidHead-{{ section.id }}">
+  <div class="page-width video-editorial__grid">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="VidHead-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="button-row"><a class="button button--light" href="{{ section.settings.button_link | default: routes.collections_url }}">{{ section.settings.button_label | escape }} <span class="arrow" aria-hidden="true">→</span></a></div>
+      {%- endif -%}
+    </div>
+    <div class="video-editorial__frames" style="--frames: {{ section.blocks.size | at_least: 1 | at_most: 3 }}">
+      {%- for block in section.blocks limit: 3 -%}
+        <figure class="video-frame" style="margin:0" {{ block.shopify_attributes }}>
+          {%- if block.settings.video != blank -%}
+            {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'none', image_size: '720x', data-autoplay-visible: '' }}
+            <button type="button" class="video-toggle" data-video-toggle aria-label="Pause video">{% render 'icon', name: 'pause' %}</button>
+          {%- elsif block.settings.poster != blank or block.settings.poster_asset != blank -%}
+            {% render 'responsive-image', image: block.settings.poster, asset: block.settings.poster_asset, alt: block.settings.caption, sizes: '(min-width: 900px) 25vw, 50vw', widths: '360, 540, 720, 1080' %}
+          {%- else -%}
+            {% render 'placeholder-art', label: 'Film' %}
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}<figcaption class="video-frame__caption">{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video editorial",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "In motion" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "See the <em>shine</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "film", "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Upload to Shopify. Vertical 9:16 clips work best. Muted, looping." },
+        { "type": "image_picker", "id": "poster", "label": "Still image (shown when no video)" },
+        { "type": "text", "id": "poster_asset", "label": "Bundled still image", "info": "Filename of an image bundled with the theme." },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [ { "name": "Video editorial", "blocks": [ { "type": "film" }, { "type": "film" } ] } ]
+}
+{% endschema %}

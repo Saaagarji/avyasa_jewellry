@@ -2,17 +2,86 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "header": { "type": "site-header", "settings": {} },
+    "header": {
+      "type": "site-header",
+      "settings": {
+        "menu": "main-menu",
+        "show_announcement": true,
+        "announcement_text": "Discover The Shaadi Edit",
+        "announcement_link": "/collections/shaadi-edit",
+        "search_suggestions": "Jhumka, Choker, Bangles, Brooch, Pendant, Bridal"
+      },
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "title": "Ahsaas",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "title": "The Shaadi Edit",
+            "link": "/collections/shaadi-edit"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2"
+      ]
+    },
     "marquee": {
       "type": "editorial-marquee",
-      "settings": { "enabled": true, "accessibility_label": "Avyasa highlights", "duration": 36 },
-      "blocks": {
-        "explore": { "type": "message", "settings": { "text": "Explore Avyasa" } },
-        "collection": { "type": "message", "settings": { "text": "Shop the collection" } },
-        "silver": { "type": "message", "settings": { "text": "Discover silver jewellery" } }
+      "settings": {
+        "enabled": true,
+        "accessibility_label": "AVYASA highlights",
+        "duration": 40
       },
-      "block_order": ["explore", "collection", "silver"]
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "text": "Ahsaas — The Traditional Collection"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "The Italian Edit"
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "The Shaadi Edit"
+          }
+        },
+        "m4": {
+          "type": "message",
+          "settings": {
+            "text": "Visit us at Bada Sarafa, Indore"
+          }
+        },
+        "m5": {
+          "type": "message",
+          "settings": {
+            "text": "Fine Silver. Made for Every Story."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ]
     }
   },
-  "order": ["header", "marquee"]
+  "order": [
+    "header",
+    "marquee"
+  ]
 }

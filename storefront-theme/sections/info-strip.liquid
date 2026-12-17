@@ -1,0 +1,41 @@
+<section class="info-strip" aria-label="{{ section.settings.label | escape }}">
+  <div class="page-width info-strip__grid">
+    {%- for block in section.blocks -%}
+      {%- capture inner -%}
+        <span class="info-strip__icon">{% render 'icon', name: block.settings.icon %}</span>
+        <span><span class="info-strip__title">{{ block.settings.title | escape }}</span>{%- if block.settings.text != blank -%}<span class="info-strip__text" style="display:block">{{ block.settings.text | escape }}</span>{%- endif -%}</span>
+      {%- endcapture -%}
+      {%- if block.settings.link != blank -%}
+        <a class="info-strip__item" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ inner }}</a>
+      {%- else -%}
+        <div class="info-strip__item" {{ block.shopify_attributes }}>{{ inner }}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service highlights",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "Shopping with AVYASA" },
+    { "type": "paragraph", "content": "Only state facts the business can stand behind. Avoid unverified claims such as certifications or delivery times." }
+  ],
+  "blocks": [
+    {
+      "type": "item", "name": "Highlight",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "gem", "options": [
+          { "value": "gem", "label": "Gem" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Delivery" },
+          { "value": "video", "label": "Video" }, { "value": "whatsapp", "label": "WhatsApp" }, { "value": "store", "label": "Store" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "mail", "label": "Mail" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Highlight" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Service highlights", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

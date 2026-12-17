@@ -1,30 +1,35 @@
-<section class="newsletter-section section-space" aria-labelledby="NewsletterHeading-{{ section.id }}">
-  <div class="page-width newsletter-section__inner">
-    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    <h2 id="NewsletterHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-    {% if section.settings.copy != blank %}<div class="newsletter-section__copy rte">{{ section.settings.copy }}</div>{% endif %}
-    {% form 'customer', class: 'newsletter-form newsletter-form--light' %}
+<section class="newsletter section-space" aria-labelledby="NewsHead-{{ section.id }}">
+  <div class="page-width--narrow">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h2 id="NewsHead-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<div class="rte" style="position:relative;z-index:1">{{ section.settings.text }}</div>{%- endif -%}
+    {%- form 'customer', id: 'NewsletterForm' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
-      <label class="visually-hidden" for="HomeNewsletter-{{ section.id }}">Email address</label>
-      <input id="HomeNewsletter-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ section.settings.email_placeholder | escape }}" required>
-      <button type="submit">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></button>
-      {% if form.posted_successfully? %}<p class="form-message" role="status">{{ section.settings.success_message | escape }}</p>{% endif %}
-      {% if form.errors %}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
-    {% endform %}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message" role="status" style="position:relative;z-index:1;margin-top:1.4rem">{{ 'footer.newsletter_success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<p class="form-message" style="position:relative;z-index:1">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        <div class="newsletter-form">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'footer.email_label' | t }}</label>
+          <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'footer.email_placeholder' | t }}">
+          <button type="submit">{{ 'footer.subscribe' | t }} →</button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+    {%- if section.settings.fine_print != blank -%}<div class="newsletter__fine">{{ section.settings.fine_print }}</div>{%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Newsletter sign-up",
+  "name": "Newsletter",
+  "tag": "div",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NOTES FROM AVYASA" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "A note, when there is something to share." },
-    { "type": "richtext", "id": "copy", "label": "Text", "default": "<p>Sign up to receive occasional updates from Avyasa.</p>" },
-    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Your email address" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
-    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for signing up." }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Letters from AVYASA" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "First to see <em>new edits</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Occasional notes on new arrivals, styling and silver care.</p>" },
+    { "type": "richtext", "id": "fine_print", "label": "Fine print", "default": "<p>You can unsubscribe at any time. Read our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.</p>" }
   ],
-  "presets": [{ "name": "Newsletter sign-up" }]
+  "presets": [ { "name": "Newsletter" } ]
 }
 {% endschema %}

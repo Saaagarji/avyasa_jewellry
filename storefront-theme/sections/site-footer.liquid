@@ -1,56 +1,97 @@
+{%- assign brand = settings.brand_name | default: shop.name -%}
 <footer class="site-footer">
-  {% assign storefront_brand_name = settings.brand_name | default: shop.name %}
-  <div class="page-width site-footer__main">
+  <div class="page-width site-footer__top">
     <div class="site-footer__brand">
-      <a class="site-footer__wordmark" href="{{ routes.root_url }}">{{ storefront_brand_name | escape }}</a>
-      {% if section.settings.note != blank %}<p>{{ section.settings.note | escape }}</p>{% endif %}
-      {% if settings.support_email != blank or settings.support_phone != blank %}
-        <div class="site-footer__contact">
-          {% if settings.support_email != blank %}<a href="mailto:{{ settings.support_email | escape }}">{{ settings.support_email | escape }}</a>{% endif %}
-          {% if settings.support_phone != blank %}<a href="tel:{{ settings.support_phone | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', '' | escape }}">{{ settings.support_phone | escape }}</a>{% endif %}
-        </div>
-      {% endif %}
-      {% if settings.instagram_url != blank or settings.facebook_url != blank or settings.pinterest_url != blank %}
-        <nav class="site-footer__social" aria-label="{{ 'footer.social_links' | t }}">
-          {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url }}" rel="me">Instagram</a>{% endif %}
-          {% if settings.facebook_url != blank %}<a href="{{ settings.facebook_url }}" rel="me">Facebook</a>{% endif %}
-          {% if settings.pinterest_url != blank %}<a href="{{ settings.pinterest_url }}" rel="me">Pinterest</a>{% endif %}
-        </nav>
-      {% endif %}
+      <img class="site-footer__logo" src="{{ 'avyasa-logo-white.png' | asset_img_url: '600x' }}" alt="{{ brand | escape }}" width="180" height="72" loading="lazy">
+      {%- if settings.tagline != blank -%}<p class="site-footer__tagline">{{ settings.tagline | escape }}</p>{%- endif -%}
+      {%- if section.settings.note != blank -%}<div class="rte" style="margin-bottom:1.2rem">{{ section.settings.note }}</div>{%- endif -%}
+      {% render 'social-links', include_google: true, include_whatsapp: true %}
     </div>
-    <nav class="site-footer__nav" aria-label="{{ 'footer.information' | t }}">
-      {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
-      {% for policy in shop.policies %}{% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}
-    </nav>
-    {% if section.settings.show_newsletter %}
-      <div class="site-footer__newsletter">
-        <h2>{{ section.settings.newsletter_heading | escape }}</h2>
-        {% form 'customer', class: 'newsletter-form' %}
-          <input type="hidden" name="contact[tags]" value="newsletter">
-          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'footer.email_label' | t }}</label>
-          <input id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ 'footer.email_placeholder' | t }}" required>
-          <button type="submit">{{ 'footer.subscribe' | t }}</button>
-          {% if form.posted_successfully? %}<p class="form-message" role="status">{{ 'footer.newsletter_success' | t }}</p>{% endif %}
-          {% if form.errors %}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
-        {% endform %}
-      </div>
-    {% endif %}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          {%- assign footer_menu = linklists[block.settings.menu] -%}
+          <div class="site-footer__col" {{ block.shopify_attributes }}>
+            <details open>
+              <summary><h2>{{ block.settings.heading | default: footer_menu.title | escape }}</h2></summary>
+              <ul class="site-footer__list" role="list">
+                {%- for link in footer_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+                {%- if block.settings.include_policies -%}
+                  {%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}{%- endfor -%}
+                {%- endif -%}
+              </ul>
+            </details>
+          </div>
+        {%- when 'contact' -%}
+          <div class="site-footer__col" {{ block.shopify_attributes }}>
+            <details open>
+              <summary><h2>{{ block.settings.heading | escape }}</h2></summary>
+              <div class="site-footer__contact" style="padding-bottom:1rem">
+                {%- if settings.store_address != blank -%}<address>{{ settings.store_address | newline_to_br }}</address>{%- endif -%}
+                {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp: {{ settings.support_phone }}</a>{%- endif -%}
+                {%- if settings.support_email != blank -%}<a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>{%- endif -%}
+                {%- if settings.store_hours != blank -%}<span>{{ settings.store_hours | escape }}</span>{%- endif -%}
+                {%- if settings.maps_url != blank -%}<a href="{{ settings.maps_url }}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>{%- endif -%}
+              </div>
+            </details>
+          </div>
+        {%- when 'newsletter' -%}
+          <div class="site-footer__col site-footer__news" {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading | escape }}</h2>
+            {%- if block.settings.text != blank -%}<p style="margin-bottom:.4rem">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- form 'customer', id: 'FooterNewsletter' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="form-message" role="status">{{ 'footer.newsletter_success' | t }}</p>
+              {%- else -%}
+                {%- if form.errors -%}<p class="form-message">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+                <div class="newsletter-form">
+                  <label class="visually-hidden" for="FooterNewsletterEmail">{{ 'footer.email_label' | t }}</label>
+                  <input id="FooterNewsletterEmail" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ 'footer.email_placeholder' | t }}">
+                  <button type="submit">{{ 'footer.subscribe' | t }}</button>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
   </div>
+
   <div class="page-width site-footer__bottom">
-    <span>© {{ 'now' | date: '%Y' }} {{ storefront_brand_name | escape }}</span>
-    {% if section.settings.descriptor != blank %}<span>{{ section.settings.descriptor | escape }}</span>{% endif %}
+    <p style="margin:0">© {{ 'now' | date: '%Y' }} {{ brand | escape }}{% if settings.legal_name != blank %} · Operated by {{ settings.legal_name | escape }}{% endif %}</p>
+    <nav aria-label="Legal">
+      {%- for policy in shop.policies -%}{%- if policy != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}{%- endfor -%}
+    </nav>
   </div>
 </footer>
 
 {% schema %}
 {
-  "name": "Avyasa footer",
+  "name": "Footer",
   "settings": [
-    { "type": "textarea", "id": "note", "label": "Brand note", "default": "A considered edit of silver jewellery." },
-    { "type": "link_list", "id": "menu", "label": "Footer navigation menu", "default": "footer" },
-    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
-    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Stay in the loop" },
-    { "type": "text", "id": "descriptor", "label": "Footer descriptor", "default": "Fine Silver Jewellery" }
+    { "type": "richtext", "id": "note", "label": "Brand note", "default": "<p>Fine silver jewellery designed for everyday rituals, celebrations and the stories in between.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "menu", "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+        { "type": "checkbox", "id": "include_policies", "label": "Append store policies", "default": false }
+      ]
+    },
+    {
+      "type": "contact", "name": "Contact column", "limit": 1,
+      "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Visit & contact" } ]
+    },
+    {
+      "type": "newsletter", "name": "Newsletter", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Letters from AVYASA" },
+        { "type": "text", "id": "text", "label": "Text", "default": "New edits and care notes. No spam." }
+      ]
+    }
   ]
 }
 {% endschema %}

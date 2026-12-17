@@ -1,19 +1,20 @@
-<article class="page-width section-space policy-page">
-  <header class="collection-heading">
-    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    <h1>{{ page.title | escape }}</h1>
-  </header>
-  <div class="policy-page__content rte">
-    {% if page.content != blank %}{{ page.content }}{% else %}<p class="empty-state__note">{{ section.settings.empty_note | escape }}</p>{% endif %}
-  </div>
+<div class="page-header">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+  <h1>{{ page.title | escape }}</h1>
+  <nav class="legal-nav" aria-label="Store policies">
+    {%- for policy in shop.policies -%}{%- if policy != blank -%}<a class="chip" href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}{%- endfor -%}
+  </nav>
+</div>
+<article class="page-width--narrow page-body rte">
+  {%- if page.content != blank -%}{{ page.content }}{%- else -%}<p>{{ section.settings.empty_note | escape }}</p>{%- endif -%}
 </article>
 
 {% schema %}
 {
   "name": "Policy page",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "STORE INFORMATION" },
-    { "type": "text", "id": "empty_note", "label": "Empty content note", "default": "Add the owner-approved policy text to this Shopify page before publishing." }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Store information" },
+    { "type": "text", "id": "empty_note", "label": "Empty content note", "default": "This page is being prepared." }
   ]
 }
 {% endschema %}

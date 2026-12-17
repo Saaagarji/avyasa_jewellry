@@ -1,6 +1,159 @@
 {
   "sections": {
-    "main": { "type": "main-faq", "settings": {} }
+    "main": {
+      "type": "main-faq",
+      "settings": {
+        "eyebrow": "Help & information",
+        "heading": "Frequently asked <em>questions</em>"
+      },
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Orders & payment"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which currency are prices shown in?",
+            "answer": "<p>All prices are displayed in Indian Rupees (INR). Applicable taxes and shipping charges are shown during checkout.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When is my order confirmed?",
+            "answer": "<p>An order is confirmed once payment is successfully received and an order confirmation is issued. Orders are subject to successful payment verification.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel my order?",
+            "answer": "<p>Orders cannot be cancelled once they have been shipped. If you need help before dispatch, contact us as soon as possible.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is payment secure?",
+            "answer": "<p>Payments are processed by secure third-party payment gateways. AVYASA does not ordinarily receive or store your complete card details, UPI PINs or banking passwords.</p>"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Shipping & delivery"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>Orders are shipped to the delivery address provided at checkout. Shipping charges, where applicable, are shown at checkout.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How long will delivery take?",
+            "answer": "<p>Estimated delivery timelines are communicated wherever available. Timelines can vary with location, courier operations, weather and other circumstances beyond our control.</p>"
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "title": "Returns, damage & refunds"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Do you accept returns or exchanges?",
+            "answer": "<p>We follow a damage-only policy. We do not accept returns for change of mind or personal preference, and we do not offer exchanges once an order has been delivered.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "My order arrived damaged, defective or incorrect. What should I do?",
+            "answer": "<p>Contact us within 24 hours of delivery at <a href=\"mailto:contact@avyasajewels.in\">contact@avyasajewels.in</a> or on WhatsApp at +91 88710 34273. Share your continuous unboxing video, photographs where applicable, and your order number.</p>"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "What should the unboxing video show?",
+            "answer": "<p>One continuous, uninterrupted video that starts with the sealed parcel and shipping label clearly visible, shows the complete opening, and clearly captures the jewellery and any visible damage — with no cuts or edits.</p>"
+          }
+        },
+        "q10": {
+          "type": "question",
+          "settings": {
+            "question": "How are refunds processed?",
+            "answer": "<p>Approved refunds are initiated within 7–14 business days after claim verification and any required return process, through the original payment method wherever possible. Store credit may be offered as an alternative with your agreement. For verified cases, return shipping is borne by AVYASA.</p>"
+          }
+        },
+        "g4": {
+          "type": "group",
+          "settings": {
+            "title": "Products & care"
+          }
+        },
+        "q11": {
+          "type": "question",
+          "settings": {
+            "question": "Will my piece look exactly like the photos?",
+            "answer": "<p>We make every effort to show accurate images. Colours may vary slightly with lighting and screens, and minor variations in weight, dimensions and finish are natural in handcrafted jewellery.</p>"
+          }
+        },
+        "q12": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for silver jewellery?",
+            "answer": "<p>Keep it away from harsh chemicals, perfumes and cleaning agents, store it in a dry, preferably airtight box, and avoid prolonged moisture. See our <a href=\"/pages/jewellery-care\">care guide</a>.</p>"
+          }
+        },
+        "q13": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see a piece before buying?",
+            "answer": "<p>Yes — visit us at 206, Balaji Complex, 68, Bada Sarafa, Indore, or ask for photos and videos on WhatsApp.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "g2",
+        "q5",
+        "q6",
+        "g3",
+        "q7",
+        "q8",
+        "q9",
+        "q10",
+        "g4",
+        "q11",
+        "q12",
+        "q13"
+      ]
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Questions? <em>Just ask.</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "assist"
+  ]
 }

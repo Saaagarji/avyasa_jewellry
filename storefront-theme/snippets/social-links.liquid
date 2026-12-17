@@ -1,0 +1,9 @@
+{%- comment -%} Social profile icons. Every link opens in a new tab with rel="noopener noreferrer". Optional: include_google (true) {%- endcomment -%}
+<ul class="social-links" role="list" style="list-style:none;padding:0;margin:0">
+  {%- if settings.instagram_url != blank -%}<li><a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="AVYASA on Instagram (opens in a new tab)">{% render 'icon', name: 'instagram' %}</a></li>{%- endif -%}
+  {%- if settings.facebook_url != blank -%}<li><a href="{{ settings.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="AVYASA on Facebook (opens in a new tab)">{% render 'icon', name: 'facebook' %}</a></li>{%- endif -%}
+  {%- if include_google and settings.maps_url != blank -%}<li><a href="{{ settings.maps_url }}" target="_blank" rel="noopener noreferrer" aria-label="AVYASA on Google (opens in a new tab)">{% render 'icon', name: 'google' %}</a></li>{%- endif -%}
+  {%- if settings.pinterest_url != blank -%}<li><a href="{{ settings.pinterest_url }}" target="_blank" rel="noopener noreferrer" aria-label="AVYASA on Pinterest (opens in a new tab)">{% render 'icon', name: 'pinterest' %}</a></li>{%- endif -%}
+  {%- if settings.youtube_url != blank -%}<li><a href="{{ settings.youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="AVYASA on YouTube (opens in a new tab)">{% render 'icon', name: 'youtube' %}</a></li>{%- endif -%}
+  {%- if include_whatsapp and settings.whatsapp_url != blank -%}<li><a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with AVYASA on WhatsApp (opens in a new tab)">{% render 'icon', name: 'whatsapp' %}</a></li>{%- endif -%}
+</ul>

@@ -1,0 +1,35 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Your AVYASA gift card — {{ gift_card.balance | money }}</title>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      @font-face { font-family: Inter; src: url("{{ 'inter-variable.ttf' | asset_url }}") format("truetype"); font-weight: 100 900; font-display: swap; }
+      :root { --navy: #0e1d44; --ice: #d7e7ff; --silver: #bfc3c9; --font-body: Inter; --font-heading: Georgia; }
+    </style>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="gift-card">
+      <img src="{{ 'avyasa-logo-navy.png' | asset_img_url: '600x' }}" alt="AVYASA" width="200" height="80" style="margin:0 auto 1.6rem">
+      <p class="eyebrow eyebrow--plain">Gift card</p>
+      <h1 style="font-size:2.6rem">{{ gift_card.initial_value | money }}</h1>
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <p class="form-message">This gift card is no longer active.</p>
+      {%- else -%}
+        <p>Balance: <strong>{{ gift_card.balance | money }}</strong>{% if gift_card.expires_on %} · Expires {{ gift_card.expires_on | date: '%d %B %Y' }}{% endif %}</p>
+      {%- endif -%}
+      <div class="gift-card__code" aria-label="Gift card code">{{ gift_card.code | format_code }}</div>
+      {%- if gift_card.qr_identifier -%}<div style="display:grid;place-items:center;margin:1rem 0" data-qr="{{ gift_card.qr_identifier }}"></div>{%- endif -%}
+      <div class="button-row" style="justify-content:center">
+        <a class="button" href="{{ shop.url }}" target="_blank" rel="noopener">Start shopping</a>
+        <button class="button button--outline" type="button" onclick="window.print()">Print</button>
+      </div>
+      {%- if gift_card.pass_url -%}<p style="margin-top:1rem"><a class="text-link" href="{{ gift_card.pass_url }}">Add to Apple Wallet</a></p>{%- endif -%}
+    </main>
+  </body>
+</html>

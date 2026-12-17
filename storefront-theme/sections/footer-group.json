@@ -2,7 +2,48 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
-    "footer": { "type": "site-footer", "settings": {} }
+    "footer": {
+      "type": "site-footer",
+      "settings": {},
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer",
+            "include_policies": false
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "heading": "Visit & contact"
+          }
+        },
+        "news": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Letters from AVYASA",
+            "text": "New edits and care notes. No spam."
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "contact",
+        "news"
+      ]
+    }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

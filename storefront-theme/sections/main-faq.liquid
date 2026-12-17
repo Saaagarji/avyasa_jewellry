@@ -1,36 +1,42 @@
-<section class="page-width section-space faq-page">
-  <header class="collection-heading">
-    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-    <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
-    {% if page.content != blank %}<div class="rte faq-page__intro">{{ page.content }}</div>{% elsif section.settings.intro != blank %}<div class="rte faq-page__intro">{{ section.settings.intro }}</div>{% endif %}
-  </header>
-  {% if section.blocks.size > 0 %}
-    <div class="faq-list faq-list--page">
-      {% for block in section.blocks %}
-        <details class="faq-item" {{ block.shopify_attributes }}>
-          <summary>{{ block.settings.question | escape }}<span aria-hidden="true"></span></summary>
-          <div class="faq-item__answer rte">{{ block.settings.answer }}</div>
-        </details>
-      {% endfor %}
-    </div>
-  {% else %}<p class="empty-state__note">{{ section.settings.empty_note | escape }}</p>{% endif %}
+<div class="page-header">
+  {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+  <h1>{{ section.settings.heading | default: page.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte" style="max-width:60ch;margin:1rem auto 0;color:var(--muted)">{{ page.content }}</div>{%- endif -%}
+</div>
+<section class="page-width--narrow section-space">
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'group' -%}
+      <h2 style="font-size:clamp(1.5rem,2.2vw,2rem);margin-top:{% if forloop.first %}0{% else %}3rem{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</h2>
+    {%- else -%}
+      <details class="faq-item" {{ block.shopify_attributes }} {% if forloop.index == 2 %}style="border-top:1px solid var(--line-strong)"{% endif %}>
+        <summary>{{ block.settings.question | escape }}<span aria-hidden="true"></span></summary>
+        <div class="faq-item__answer rte">{{ block.settings.answer }}</div>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
 </section>
+{%- assign questions = section.blocks | where: 'type', 'question' -%}
+{%- if questions.size > 0 -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {%- for block in questions -%}
+  { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+] }
+</script>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "FAQ page",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "HELP AND INFORMATION" },
-    { "type": "text", "id": "heading", "label": "Page heading" },
-    { "type": "richtext", "id": "intro", "label": "Introductory text" },
-    { "type": "text", "id": "empty_note", "label": "Empty content note", "default": "Add owner-approved questions and answers in the Theme Editor." }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help & information" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" }
   ],
   "blocks": [
-    { "type": "question", "name": "Question and answer", "settings": [
-      { "type": "text", "id": "question", "label": "Question" },
-      { "type": "richtext", "id": "answer", "label": "Approved answer" }
-    ] }
+    { "type": "group", "name": "Group heading", "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Orders" } ] },
+    { "type": "question", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question" }, { "type": "richtext", "id": "answer", "label": "Approved answer" } ] }
   ],
-  "max_blocks": 30
+  "max_blocks": 40
 }
 {% endschema %}

@@ -1,25 +1,805 @@
 {
   "sections": {
-    "hero": { "type": "hero-editorial", "settings": {} },
+    "hero": {
+      "type": "hero-editorial",
+      "settings": {
+        "image_asset": "av-home-hero-bridal-set.jpg",
+        "image_alt": "AVYASA gold-tone choker and earring set displayed on a teal bust",
+        "layout": "left",
+        "height": "full",
+        "overlay": 100,
+        "eyebrow": "AVYASA · Fine Silver Jewellery",
+        "heading": "Fine silver, made for <em>every story.</em>",
+        "copy": "<p>Heritage craft and modern silhouettes, chosen in the heart of Indore's Bada Sarafa for the moments you keep.</p>",
+        "button_label": "Explore the collections",
+        "button_link": "/collections",
+        "button_label_2": "The Shaadi Edit",
+        "button_link_2": "/collections/shaadi-edit",
+        "show_scroll": true
+      }
+    },
+    "highlights": {
+      "type": "info-strip",
+      "settings": {
+        "label": "Shopping with AVYASA"
+      },
+      "blocks": {
+        "h1": {
+          "type": "item",
+          "settings": {
+            "icon": "store",
+            "title": "From Bada Sarafa, Indore",
+            "text": "Operated by Shri Kothari Jewellers",
+            "link": "/pages/about"
+          }
+        },
+        "h2": {
+          "type": "item",
+          "settings": {
+            "icon": "whatsapp",
+            "title": "Personal assistance",
+            "text": "Ask about any piece on WhatsApp",
+            "link": "/pages/contact"
+          }
+        },
+        "h3": {
+          "type": "item",
+          "settings": {
+            "icon": "video",
+            "title": "Damage-claim support",
+            "text": "Report within 24 hours with an unboxing video",
+            "link": "/policies/refund-policy"
+          }
+        },
+        "h4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "Encrypted Shopify checkout",
+            "link": "/pages/faq"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
+    },
     "categories": {
       "type": "category-gateway",
-      "settings": {},
-      "blocks": {
-        "rings": { "type": "collection", "settings": { "title": "Rings" } },
-        "earrings": { "type": "collection", "settings": { "title": "Earrings" } },
-        "necklaces": { "type": "collection", "settings": { "title": "Necklaces" } },
-        "bracelets": { "type": "collection", "settings": { "title": "Bracelets" } }
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Find your <em>piece</em>",
+        "link_label": "All collections",
+        "link": "/collections",
+        "columns": 5,
+        "shape": "portrait",
+        "show_count": false,
+        "center": false,
+        "background": "white"
       },
-      "block_order": ["rings", "earrings", "necklaces", "bracelets"]
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces & Pendants",
+            "link": "/collections/necklaces-pendants",
+            "image_asset": "av-category-necklaces-pendants.jpg"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "link": "/collections/earrings",
+            "image_asset": "av-category-earrings.jpg"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets & Bangles",
+            "link": "/collections/bracelets-bangles",
+            "image_asset": "av-category-bracelets-bangles.jpg"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Brooches",
+            "link": "/collections/brooches",
+            "image_asset": "av-category-brooches.jpg"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Watches",
+            "link": "/collections/watches",
+            "image_asset": "av-category-watches.jpg"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Rings",
+            "link": "/collections/rings"
+          }
+        },
+        "c7": {
+          "type": "category",
+          "settings": {
+            "title": "Chains",
+            "link": "/collections/chains"
+          }
+        },
+        "c8": {
+          "type": "category",
+          "settings": {
+            "title": "Anklets",
+            "link": "/collections/anklets"
+          }
+        },
+        "c9": {
+          "type": "category",
+          "settings": {
+            "title": "Men's Jewellery",
+            "link": "/collections/mens-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9"
+      ]
     },
-    "featured": { "type": "featured-collection", "settings": { "eyebrow": "SELECTED FOR YOU", "heading": "The collection" } },
-    "editorial": { "type": "editorial-split", "settings": {} },
-    "brand_note": { "type": "brand-note", "settings": {} },
-    "new_arrivals": { "type": "featured-collection", "settings": { "eyebrow": "NEW TO AVYASA", "heading": "New arrivals" } },
-    "faq": { "type": "faq-preview", "settings": {} },
-    "social": { "type": "social-gallery", "settings": {} },
-    "newsletter": { "type": "newsletter-signup", "settings": {} },
-    "assistance": { "type": "customer-assistance", "settings": {} }
+    "ahsaas": {
+      "type": "edit-feature",
+      "settings": {
+        "link": "/collections/ahsaas",
+        "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+        "image_alt": "Silver-tone necklace and earring set with green drops on a navy bust",
+        "image_2_asset": "av-ahsaas-chandbali-earrings-portrait.jpg",
+        "image_2_alt": "Gold-tone chandbali earrings",
+        "tag": "Featured edit",
+        "index": "01",
+        "eyebrow": "The Traditional Collection",
+        "heading": "Ahsaas",
+        "subtitle": "A feeling, held in silver.",
+        "text": "<p>Heirloom-inspired pieces rooted in Indian craft traditions — Kundan, Jadau, Polki-style settings and South Indian temple motifs, reimagined for today's celebrations.</p>",
+        "button_label": "Explore Ahsaas",
+        "tone": "ice",
+        "reverse": false,
+        "show_products": true,
+        "products_to_show": 4
+      },
+      "blocks": {
+        "a1": {
+          "type": "chip",
+          "settings": {
+            "label": "Kundan",
+            "link": "/collections/ahsaas/kundan"
+          }
+        },
+        "a2": {
+          "type": "chip",
+          "settings": {
+            "label": "Jadau",
+            "link": "/collections/ahsaas/jadau"
+          }
+        },
+        "a3": {
+          "type": "chip",
+          "settings": {
+            "label": "Moissanite",
+            "link": "/collections/ahsaas/moissanite"
+          }
+        },
+        "a4": {
+          "type": "chip",
+          "settings": {
+            "label": "Polki",
+            "link": "/collections/ahsaas/polki"
+          }
+        },
+        "a5": {
+          "type": "chip",
+          "settings": {
+            "label": "Fusion",
+            "link": "/collections/ahsaas/fusion"
+          }
+        },
+        "a6": {
+          "type": "chip",
+          "settings": {
+            "label": "Heritage",
+            "link": "/collections/ahsaas/heritage"
+          }
+        },
+        "a7": {
+          "type": "chip",
+          "settings": {
+            "label": "South Indian Inspired",
+            "link": "/collections/ahsaas/south-indian-inspired"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7"
+      ]
+    },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "New to AVYASA",
+        "heading": "Just <em>arrived</em>",
+        "products_to_show": 8,
+        "columns": 4,
+        "center": false
+      }
+    },
+    "italian": {
+      "type": "edit-feature",
+      "settings": {
+        "link": "/collections/italian-edit",
+        "image_asset": "av-italian-edit-linear-pendant.jpg",
+        "image_alt": "Linear drop pendant set displayed on an AVYASA bust",
+        "image_2_asset": "av-italian-edit-enamel-bangles.jpg",
+        "image_2_alt": "Enamel bangles",
+        "tag": "Featured edit",
+        "index": "02",
+        "eyebrow": "Contemporary · Italian-inspired",
+        "heading": "The <em>Italian</em> Edit",
+        "subtitle": "Clean lines. Quiet glamour.",
+        "text": "<p>Sleek, contemporary silhouettes in mother-of-pearl, cubic zirconia, enamel and pearl — an Italian-inspired design sensibility for workdays, dinners and everything after.</p>",
+        "button_label": "Explore the edit",
+        "tone": "dark",
+        "reverse": true,
+        "show_products": true,
+        "products_to_show": 4
+      },
+      "blocks": {
+        "i1": {
+          "type": "chip",
+          "settings": {
+            "label": "Mother of Pearl",
+            "link": "/collections/italian-edit/mop"
+          }
+        },
+        "i2": {
+          "type": "chip",
+          "settings": {
+            "label": "CZ",
+            "link": "/collections/italian-edit/cz"
+          }
+        },
+        "i3": {
+          "type": "chip",
+          "settings": {
+            "label": "Enamel",
+            "link": "/collections/italian-edit/enamel"
+          }
+        },
+        "i4": {
+          "type": "chip",
+          "settings": {
+            "label": "Pearl",
+            "link": "/collections/italian-edit/pearl"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ]
+    },
+    "occasions": {
+      "type": "image-mosaic",
+      "settings": {
+        "eyebrow": "Shop by occasion",
+        "heading": "For every <em>celebration</em>",
+        "text": "From the haldi to the reception — and every dinner in between.",
+        "center": false,
+        "background": "sand"
+      },
+      "blocks": {
+        "o1": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-shaadi-edit-rani-haar-tall.jpg",
+            "kicker": "The Shaadi Edit",
+            "title": "Bridal Sets",
+            "link": "/collections/shaadi-edit/bridal-sets"
+          }
+        },
+        "o2": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-ahsaas-jhumka-wide.jpg",
+            "kicker": "Mehendi & Sangeet",
+            "title": "Sangeet Edit",
+            "link": "/collections/shaadi-edit/sangeet-edit"
+          }
+        },
+        "o3": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-italian-edit-bangle-pair.jpg",
+            "kicker": "Evening",
+            "title": "Cocktail Edit",
+            "link": "/collections/shaadi-edit/cocktail-edit"
+          }
+        },
+        "o4": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-editorial-elephant-brooch.jpg",
+            "kicker": "Statement",
+            "title": "Brooches",
+            "link": "/collections/brooches"
+          }
+        },
+        "o5": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-shaadi-edit-kada-pair.jpg",
+            "kicker": "Festive",
+            "title": "Occasion Jewellery",
+            "link": "/collections/shaadi-edit/occasion-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    "shaadi": {
+      "type": "edit-feature",
+      "settings": {
+        "link": "/collections/shaadi-edit",
+        "image_asset": "av-shaadi-edit-hero-choker.jpg",
+        "image_alt": "Gold-tone ghungroo choker set on a teal bust",
+        "image_2_asset": "av-shaadi-edit-rani-haar.jpg",
+        "image_2_alt": "Long rani haar necklace",
+        "tag": "Featured edit",
+        "index": "03",
+        "eyebrow": "Wedding season",
+        "heading": "The <em>Shaadi</em> Edit",
+        "subtitle": "For the bride, and everyone she loves.",
+        "text": "<p>Maang tikkas, haathphools, bajubandhs and complete bridal sets — plus Sangeet and Cocktail edits for every function on the calendar.</p>",
+        "button_label": "Explore the Shaadi Edit",
+        "tone": "sand",
+        "reverse": false,
+        "show_products": true,
+        "products_to_show": 4
+      },
+      "blocks": {
+        "s1": {
+          "type": "chip",
+          "settings": {
+            "label": "Maang Tikka",
+            "link": "/collections/shaadi-edit/maang-tikka"
+          }
+        },
+        "s2": {
+          "type": "chip",
+          "settings": {
+            "label": "Haathphool",
+            "link": "/collections/shaadi-edit/haathphool"
+          }
+        },
+        "s3": {
+          "type": "chip",
+          "settings": {
+            "label": "Bajubandh",
+            "link": "/collections/shaadi-edit/bajubandh"
+          }
+        },
+        "s4": {
+          "type": "chip",
+          "settings": {
+            "label": "Bridal Sets",
+            "link": "/collections/shaadi-edit/bridal-sets"
+          }
+        },
+        "s5": {
+          "type": "chip",
+          "settings": {
+            "label": "Sangeet Edit",
+            "link": "/collections/shaadi-edit/sangeet-edit"
+          }
+        },
+        "s6": {
+          "type": "chip",
+          "settings": {
+            "label": "Cocktail Edit",
+            "link": "/collections/shaadi-edit/cocktail-edit"
+          }
+        },
+        "s7": {
+          "type": "chip",
+          "settings": {
+            "label": "Occasion Jewellery",
+            "link": "/collections/shaadi-edit/occasion-jewellery"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    "films": {
+      "type": "video-editorial",
+      "settings": {
+        "eyebrow": "In motion",
+        "heading": "See how it <em>catches the light</em>",
+        "text": "<p>Every AVYASA piece is chosen for how it moves and glows in real light. Visit us in Indore, or ask for a closer look on WhatsApp.</p>",
+        "button_label": "Book a WhatsApp viewing",
+        "button_link": "https://wa.me/918871034273"
+      },
+      "blocks": {
+        "f1": {
+          "type": "film",
+          "settings": {
+            "poster_asset": "av-avyasa-film-choker-vertical-still.jpg",
+            "caption": "Statement choker"
+          }
+        },
+        "f2": {
+          "type": "film",
+          "settings": {
+            "poster_asset": "av-avyasa-film-layered-bridal-vertical-still.jpg",
+            "caption": "Layered bridal set"
+          }
+        },
+        "f3": {
+          "type": "film",
+          "settings": {
+            "poster_asset": "av-avyasa-film-red-stone-pendant-vertical-still.jpg",
+            "caption": "Red-stone pendant"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "story": {
+      "type": "editorial-split",
+      "settings": {
+        "image_asset": "av-home-editorial-green-drop-set.jpg",
+        "image_alt": "Silver-tone necklace set with green drops",
+        "ratio": "4/5",
+        "eyebrow": "Our story",
+        "heading": "Rooted in <em>Bada Sarafa</em>",
+        "text": "<p>AVYASA is the fine silver jewellery label of Shri Kothari Jewellers, from Indore's historic jewellers' market. We bring together heritage-inspired designs and modern everyday pieces, so there is something for every story — yours included.</p>",
+        "button_label": "Read our story",
+        "button_link": "/pages/about",
+        "tone": "white",
+        "reverse": false
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "title": "Indore",
+            "text": "206, Balaji Complex, Bada Sarafa"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "title": "Three edits",
+            "text": "Ahsaas, Italian and Shaadi"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "title": "Nine categories",
+            "text": "From rings to watches"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "brooches": {
+      "type": "editorial-split",
+      "settings": {
+        "image_asset": "av-italian-edit-leopard-brooch.jpg",
+        "image_alt": "Leopard brooch with a green stone",
+        "ratio": "1/1",
+        "eyebrow": "Statement pieces",
+        "heading": "The art of the <em>brooch</em>",
+        "text": "<p>Sculptural brooches — animals, florals and heritage motifs — to pin on a sherwani, a saree pallu or a winter coat.</p>",
+        "button_label": "Shop brooches",
+        "button_link": "/collections/brooches",
+        "tone": "navy",
+        "reverse": true
+      }
+    },
+    "promise": {
+      "type": "brand-note",
+      "settings": {
+        "show_mark": true,
+        "eyebrow": "The AVYASA promise",
+        "heading": "Fine silver. Made for <em>every story.</em>",
+        "copy": "<p>Clear policies, real photographs of real pieces, and people you can talk to.</p>",
+        "button_label": "Read our policies",
+        "button_link": "/policies/refund-policy"
+      },
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "kicker": "01",
+            "title": "Honest pricing",
+            "text": "Prices in INR. Taxes and shipping are shown clearly at checkout."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "kicker": "02",
+            "title": "Real pieces",
+            "text": "Every product image shows the actual piece — never AI-altered."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "kicker": "03",
+            "title": "Protected delivery",
+            "text": "Transit damage reported within 24 hours, with an unboxing video, is reviewed for replacement or refund."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "kicker": "04",
+            "title": "Real people",
+            "text": "Talk to us on WhatsApp or by email, or visit the store in Indore."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "care": {
+      "type": "care-guide",
+      "settings": {
+        "eyebrow": "Jewellery care",
+        "heading": "Keep the <em>shine</em>",
+        "text": "Silver rewards a little care. These habits, from our Terms & Conditions, help every piece keep its finish.",
+        "link_label": "Full care guide",
+        "link": "/pages/jewellery-care"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tip",
+          "settings": {
+            "title": "Avoid chemicals",
+            "text": "Keep jewellery away from harsh chemicals, perfumes and cleaning agents."
+          }
+        },
+        "t2": {
+          "type": "tip",
+          "settings": {
+            "title": "Store it dry",
+            "text": "Store pieces in a dry, preferably airtight jewellery box."
+          }
+        },
+        "t3": {
+          "type": "tip",
+          "settings": {
+            "title": "Limit moisture",
+            "text": "Avoid prolonged exposure to moisture."
+          }
+        },
+        "t4": {
+          "type": "tip",
+          "settings": {
+            "title": "Mind the finish",
+            "text": "Take additional care of gold-polished, rhodium-finished and stone-studded jewellery."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "social": {
+      "type": "social-gallery",
+      "settings": {
+        "eyebrow": "Follow along",
+        "heading": "AVYASA <em>on Instagram</em>"
+      },
+      "blocks": {
+        "g1": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-editorial-chandbali-wide.jpg",
+            "alt": "Chandbali earrings"
+          }
+        },
+        "g2": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-ahsaas-green-stone-bangles.jpg",
+            "alt": "Green stone bangles"
+          }
+        },
+        "g3": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
+            "alt": "Choker set"
+          }
+        },
+        "g4": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-editorial-bangles-stack.jpg",
+            "alt": "Stacked bangles"
+          }
+        },
+        "g5": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-ahsaas-chandbali-earrings.jpg",
+            "alt": "Chandbali earrings on display"
+          }
+        },
+        "g6": {
+          "type": "image",
+          "settings": {
+            "image_asset": "av-category-earrings.jpg",
+            "alt": "Pearl drop jhumkas"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ]
+    },
+    "faq": {
+      "type": "faq-preview",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Good to <em>know</em>",
+        "text": "<p>Quick answers taken from our store policies. Anything else, just ask.</p>",
+        "link_label": "All FAQs",
+        "link": "/pages/faq",
+        "schema": false
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you accept returns or exchanges?",
+            "answer": "<p>We do not accept returns or exchanges. If your order arrives damaged in transit, report it within 24 hours of delivery with a continuous unboxing video and we will review it for a replacement or refund. See our <a href=\"/policies/refund-policy\">Refund & Returns Policy</a>.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Why do I need an unboxing video?",
+            "answer": "<p>A clear, continuous, unedited video from opening the sealed package is mandatory for any transit-damage claim. It helps us verify the issue quickly and fairly.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel my order?",
+            "answer": "<p>Orders cannot be cancelled once they have been dispatched. Contact us as soon as possible if you need help with an order.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact AVYASA?",
+            "answer": "<p>Email <a href=\"mailto:contact@avyasajewels.in\">contact@avyasajewels.in</a>, message us on <a href=\"https://wa.me/918871034273\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a>, or visit us at 206, Balaji Complex, 68, Bada Sarafa, Indore.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "visit": {
+      "type": "visit-store",
+      "settings": {
+        "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
+        "image_alt": "Choker set displayed at AVYASA",
+        "eyebrow": "Visit AVYASA",
+        "heading": "In the heart of <em>Bada Sarafa</em>",
+        "text": "<p>See the collection in person and get styling help for your occasion.</p>",
+        "contact_link": "/pages/contact"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-signup",
+      "settings": {
+        "eyebrow": "Letters from AVYASA",
+        "heading": "First to see <em>new edits</em>"
+      }
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Need help <em>choosing?</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
   },
-  "order": ["hero", "categories", "featured", "editorial", "brand_note", "new_arrivals", "social", "faq", "newsletter", "assistance"]
+  "order": [
+    "hero",
+    "highlights",
+    "categories",
+    "ahsaas",
+    "new_arrivals",
+    "italian",
+    "occasions",
+    "shaadi",
+    "films",
+    "story",
+    "brooches",
+    "promise",
+    "care",
+    "social",
+    "faq",
+    "visit",
+    "newsletter",
+    "assist"
+  ]
 }

@@ -1,0 +1,43 @@
+<section class="visit" aria-labelledby="VisitHead-{{ section.id }}">
+  <div class="visit__media">
+    {%- if section.settings.image != blank or section.settings.image_asset != blank -%}
+      {% render 'responsive-image', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt, sizes: '(min-width: 900px) 50vw, 100vw' %}
+    {%- else -%}
+      {% render 'placeholder-art', label: 'Bada Sarafa, Indore' %}
+    {%- endif -%}
+  </div>
+  <div class="visit__body">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h2 id="VisitHead-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<div class="rte" style="color:rgba(219,227,244,.85)">{{ section.settings.text }}</div>{%- endif -%}
+    {%- if settings.store_address != blank -%}<address>{{ settings.store_address | newline_to_br }}</address>{%- endif -%}
+    <div class="visit__list">
+      {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp · {{ settings.support_phone }}</a>{%- endif -%}
+      {%- if settings.support_email != blank -%}<a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a>{%- endif -%}
+      {%- if settings.store_hours != blank -%}<span>{{ settings.store_hours | escape }}</span>{%- endif -%}
+    </div>
+    <div class="button-row">
+      {%- if settings.maps_url != blank -%}<a class="button button--light" href="{{ settings.maps_url }}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>{%- endif -%}
+      <a class="button button--ghost-light" href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact us</a>
+    </div>
+    <div style="margin-top:1.8rem;color:#dbe3f4">{% render 'social-links', include_google: true %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Visit the store",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Bundled image" },
+    { "type": "text", "id": "image_alt", "label": "Bundled image alt text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Visit AVYASA" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "In the heart of <em>Bada Sarafa</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "url", "id": "contact_link", "label": "Contact link" },
+    { "type": "paragraph", "content": "Address, phone, email, hours and the Google link come from Theme settings → Business & contact." }
+  ],
+  "presets": [ { "name": "Visit the store" } ]
+}
+{% endschema %}

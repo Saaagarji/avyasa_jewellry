@@ -1,6 +1,143 @@
 {
   "sections": {
-    "main": { "type": "main-about", "settings": {} }
+    "main": {
+      "type": "main-about",
+      "settings": {
+        "eyebrow": "About AVYASA",
+        "heading": "Fine silver. Made for <em>every story.</em>",
+        "intro": "<p>AVYASA is a fine silver jewellery brand operated by Shri Kothari Jewellers, from Indore's Bada Sarafa.</p>"
+      }
+    },
+    "story": {
+      "type": "editorial-split",
+      "settings": {
+        "image_asset": "av-home-editorial-green-drop-set.jpg",
+        "image_alt": "Silver-tone necklace set with green drops",
+        "eyebrow": "Who we are",
+        "heading": "Thoughtfully <em>curated</em>",
+        "text": "<p>AVYASA offers thoughtfully curated jewellery and accessories — including 925 sterling silver jewellery, traditional designs and contemporary collections. Every piece is inspected and packed with care before it leaves us.</p><p>We organise our pieces into nine categories and three signature edits, so it is easy to find the right piece for a celebration, a gift or every day.</p>",
+        "tone": "white",
+        "reverse": false
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "title": "Shri Kothari Jewellers",
+            "text": "The business behind AVYASA"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "title": "Bada Sarafa",
+            "text": "Indore, Madhya Pradesh"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2"
+      ]
+    },
+    "edits": {
+      "type": "image-mosaic",
+      "settings": {
+        "eyebrow": "Our edits",
+        "heading": "Three ways to <em>wear AVYASA</em>",
+        "background": "sand"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-ahsaas-hero-green-drop-set.jpg",
+            "kicker": "The Traditional Collection",
+            "title": "Ahsaas",
+            "link": "/collections/ahsaas"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-italian-edit-linear-pendant.jpg",
+            "kicker": "Contemporary",
+            "title": "The Italian Edit",
+            "link": "/collections/italian-edit"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-shaadi-edit-hero-choker.jpg",
+            "kicker": "Wedding season",
+            "title": "The Shaadi Edit",
+            "link": "/collections/shaadi-edit"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-brooches.jpg",
+            "kicker": "Statement",
+            "title": "Brooches",
+            "link": "/collections/brooches"
+          }
+        },
+        "t5": {
+          "type": "tile",
+          "settings": {
+            "image_asset": "av-category-earrings.jpg",
+            "kicker": "Everyday",
+            "title": "Earrings",
+            "link": "/collections/earrings"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    "promise": {
+      "type": "brand-note",
+      "settings": {
+        "show_mark": true,
+        "eyebrow": "Our promise",
+        "heading": "Real pieces. Clear policies. <em>Real people.</em>",
+        "copy": "<p>Product details such as silver purity, stone type, plating and finish are listed wherever applicable. Minor variations in weight, finish and colour are natural in handcrafted jewellery.</p>",
+        "button_label": "Read our Terms",
+        "button_link": "/policies/terms-of-service"
+      }
+    },
+    "visit": {
+      "type": "visit-store",
+      "settings": {
+        "image_asset": "av-shaadi-edit-choker-set-wide.jpg",
+        "image_alt": "Choker set displayed at AVYASA",
+        "eyebrow": "Visit AVYASA",
+        "heading": "In the heart of <em>Bada Sarafa</em>",
+        "contact_link": "/pages/contact"
+      }
+    },
+    "assist": {
+      "type": "customer-assistance",
+      "settings": {
+        "eyebrow": "Here to help",
+        "heading": "Questions? <em>Just ask.</em>",
+        "contact_link": "/pages/contact"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "main",
+    "story",
+    "edits",
+    "promise",
+    "visit",
+    "assist"
+  ]
 }

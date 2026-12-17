@@ -1,25 +1,255 @@
 [
   {
-    "name": "t:settings_schema.brand.name",
+    "name": "theme_info",
+    "theme_name": "Avyasa Atelier",
+    "theme_version": "2.0.0",
+    "theme_author": "AVYASA",
+    "theme_documentation_url": "https://avyasajewels.in",
+    "theme_support_url": "https://avyasajewels.in/pages/contact"
+  },
+  {
+    "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "t:settings_schema.brand.settings.logo" },
-      { "type": "text", "id": "brand_name", "label": "t:settings_schema.brand.settings.brand_name", "default": "Avyasa Jewellery" },
-      { "type": "text", "id": "support_email", "label": "t:settings_schema.brand.settings.support_email" },
-      { "type": "text", "id": "support_phone", "label": "t:settings_schema.brand.settings.support_phone" },
-      { "type": "url", "id": "whatsapp_url", "label": "t:settings_schema.brand.settings.whatsapp_url", "info": "Add only a verified WhatsApp chat URL. Leave blank to hide WhatsApp links." },
-      { "type": "url", "id": "instagram_url", "label": "t:settings_schema.brand.settings.instagram_url" },
-      { "type": "url", "id": "facebook_url", "label": "t:settings_schema.brand.settings.facebook_url" },
-      { "type": "url", "id": "pinterest_url", "label": "t:settings_schema.brand.settings.pinterest_url" },
-      { "type": "image_picker", "id": "favicon", "label": "t:settings_schema.brand.settings.favicon" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (dark, for light backgrounds)",
+        "info": "Leave blank to use the bundled Avyasa wordmark."
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Logo height",
+        "min": 28,
+        "max": 72,
+        "step": 2,
+        "unit": "px",
+        "default": 50
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Storefront brand name",
+        "default": "AVYASA | Fine Silver Jewellery"
+      },
+      {
+        "type": "text",
+        "id": "tagline",
+        "label": "Tagline",
+        "default": "Fine Silver. Made for Every Story."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Default social sharing image",
+        "info": "Used when a page has no image of its own. 1200 × 630 px recommended."
+      }
     ]
   },
   {
-    "name": "t:settings_schema.colors.name",
+    "name": "Typography",
     "settings": [
-      { "type": "color", "id": "navy", "label": "t:settings_schema.colors.settings.navy", "default": "#0e1d44" },
-      { "type": "color", "id": "ice_blue", "label": "t:settings_schema.colors.settings.ice_blue", "default": "#d7e7ff" },
-      { "type": "color", "id": "silver_gray", "label": "t:settings_schema.colors.settings.silver_gray", "default": "#bfc3c9" },
-      { "type": "color", "id": "cloud_white", "label": "t:settings_schema.colors.settings.cloud_white", "default": "#f5f5f5" }
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Headings (display serif)",
+        "default": "cormorant_n4"
+      },
+      {
+        "type": "paragraph",
+        "content": "Body text uses Inter (SIL Open Font License), bundled with the theme."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "navy",
+        "label": "Navy (primary)",
+        "default": "#0e1d44"
+      },
+      {
+        "type": "color",
+        "id": "ice_blue",
+        "label": "Ice blue (accent)",
+        "default": "#d7e7ff"
+      },
+      {
+        "type": "color",
+        "id": "silver_gray",
+        "label": "Silver grey",
+        "default": "#bfc3c9"
+      },
+      {
+        "type": "color",
+        "id": "cloud_white",
+        "label": "Cloud white",
+        "default": "#f5f5f5"
+      }
+    ]
+  },
+  {
+    "name": "Business & contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "legal_name",
+        "label": "Operating business name",
+        "default": "Shri Kothari Jewellers"
+      },
+      {
+        "type": "textarea",
+        "id": "store_address",
+        "label": "Store address",
+        "default": "206, Balaji Complex, 68, Bada Sarafa,\nIndore, Madhya Pradesh, India"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Customer support email",
+        "default": "contact@avyasajewels.in"
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Customer support phone (display)",
+        "default": "+91 88710 34273"
+      },
+      {
+        "type": "url",
+        "id": "whatsapp_url",
+        "label": "WhatsApp chat URL",
+        "info": "Leave blank to hide all WhatsApp links."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "WhatsApp pre-filled greeting",
+        "default": "Hello AVYASA, I would like to know more about"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_whatsapp_float",
+        "label": "Show floating WhatsApp button",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "maps_url",
+        "label": "Google location link",
+        "info": "Opens in a new tab. Verify the pin with the owner."
+      },
+      {
+        "type": "text",
+        "id": "store_hours",
+        "label": "Store hours",
+        "info": "Leave blank until the owner confirms hours. Nothing is shown when blank."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "instagram_handle",
+        "label": "Instagram handle",
+        "default": "@avyasa.jewellery"
+      },
+      {
+        "type": "url",
+        "id": "facebook_url",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "pinterest_url",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "youtube_url",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_type",
+        "label": "Show product type",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Show quick add (single-variant products)",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ]
+      },
+      {
+        "type": "richtext",
+        "id": "cart_note_text",
+        "label": "Cart assurance note",
+        "default": "<p>Taxes and shipping are calculated at checkout. Please record a continuous unboxing video on delivery, as described in our <a href=\"/policies/refund-policy\">Refund & Returns Policy</a>.</p>"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Allow order notes",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "reveal_on_scroll",
+        "label": "Reveal sections on scroll",
+        "default": true
+      }
     ]
   }
 ]

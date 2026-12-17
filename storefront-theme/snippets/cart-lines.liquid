@@ -1,0 +1,29 @@
+{%- comment -%} Cart line items, shared by the cart page and the cart drawer. {%- endcomment -%}
+<div class="cart-lines">
+  {%- for item in cart.items -%}
+    <article class="cart-line" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+      <a class="cart-line__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image != blank -%}{{ item.image | image_url: width: 360 | image_tag: widths: '120, 180, 240, 360', sizes: '120px', loading: 'lazy', alt: '' }}{%- else -%}{% render 'placeholder-art' %}{%- endif -%}
+      </a>
+      <div class="cart-line__details">
+        <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        <p class="cart-line__meta">
+          {%- unless item.product.has_only_default_variant -%}{{ item.variant.title | escape }}<br>{%- endunless -%}
+          {%- for p in item.properties -%}{%- unless p.last == blank or p.first contains '_' -%}{{ p.first | escape }}: {{ p.last | escape }}<br>{%- endunless -%}{%- endfor -%}
+          {%- if item.original_price != item.final_price -%}<s>{{ item.original_price | money }}</s> {%- endif -%}{{ item.final_price | money }}
+        </p>
+        {%- for discount in item.line_level_discount_allocations -%}<p class="cart-line__meta">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>{%- endfor -%}
+        <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-cart-remove="{{ forloop.index }}">{{ 'cart.general.remove' | t }}</a>
+      </div>
+      <div class="cart-line__controls">
+        <div class="quantity">
+          <button type="button" data-cart-qty="{{ forloop.index }}" data-qty-delta="-1" aria-label="Decrease quantity of {{ item.product.title | escape }}">−</button>
+          <label class="visually-hidden" for="CartQty-{{ scope }}-{{ forloop.index }}">{{ 'cart.general.quantity_for' | t: title: item.product.title }}</label>
+          <input id="CartQty-{{ scope }}-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-cart-input="{{ forloop.index }}">
+          <button type="button" data-cart-qty="{{ forloop.index }}" data-qty-delta="1" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+        </div>
+        <span class="cart-line__price">{{ item.final_line_price | money }}</span>
+      </div>
+    </article>
+  {%- endfor -%}
+</div>

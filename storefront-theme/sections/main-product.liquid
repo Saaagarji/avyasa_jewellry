@@ -1,94 +1,195 @@
-{% assign current_variant = product.selected_or_first_available_variant %}
-<section id="product-{{ section.id }}" class="page-width section-space product-page" data-product-section data-product-url="{{ product.url }}" data-section-id="{{ section.id }}">
-  <div class="product-page__media" aria-label="{{ 'products.product.gallery' | t }}">
-    {% if product.media.size > 0 %}
-      {% assign first_product_image = true %}
-      {% for media in product.media limit: 12 %}
-        {% if media.media_type == 'image' %}
-          <figure class="product-page__image{% if media.id == current_variant.featured_media.id %} product-page__image--selected{% endif %}" data-media-id="{{ media.id }}">
-            {% if first_product_image %}
-              {{ media | image_url: width: 1600 | image_tag: widths: '540, 800, 1100, 1400, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: media.alt | default: product.title }}
-              {% assign first_product_image = false %}
-            {% else %}
-              {{ media | image_url: width: 1600 | image_tag: widths: '540, 800, 1100, 1400, 1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: media.alt | default: product.title }}
-            {% endif %}
-          </figure>
-        {% endif %}
-      {% endfor %}
-    {% else %}
-      <div class="product-page__image product-page__image--empty" role="img" aria-label="{{ 'products.product.image_coming_soon' | t }}"><span class="image-placeholder__frame"></span><span class="image-placeholder__orb"></span><span class="image-placeholder__label">{{ 'products.product.image_coming_soon' | t }}</span></div>
-    {% endif %}
-  </div>
-
-  <div class="product-page__info" data-product-info>
-    {% if section.settings.show_vendor and product.vendor != blank %}<p class="eyebrow">{{ product.vendor | escape }}</p>{% else %}<p class="eyebrow">{{ settings.brand_name | default: shop.name | escape }}</p>{% endif %}
-    <h1>{{ product.title | escape }}</h1>
-    <p class="product-price" data-product-price aria-live="polite">{% if current_variant %}{{ current_variant.price | money }}{% else %}{{ product.price | money }}{% endif %}</p>
-    {% if current_variant and current_variant.compare_at_price > current_variant.price %}<p class="product-compare" data-product-compare><s>{{ current_variant.compare_at_price | money }}</s></p>{% endif %}
-
-    {% if product.description != blank %}<div class="rte product-description">{{ product.description }}</div>{% endif %}
-
-    {% assign product_form_id = 'ProductForm-' | append: section.id %}
-    {% form 'product', product, id: product_form_id, class: 'product-form' %}
-      {% unless product.has_only_default_variant %}
-        <div class="option-value-selectors" data-option-value-selectors data-section-id="{{ section.id }}">
-          {% for option in product.options_with_values %}
-            <fieldset class="product-option">
-              <legend>{{ option.name | escape }} <span class="product-option__selected">{{ option.selected_value | escape }}</span></legend>
-              <div class="product-option__values">
-                {% for option_value in option.values %}
-                  {% capture option_input_id %}{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}{% endcapture %}
-                  <input class="visually-hidden product-option__input" type="radio" id="{{ option_input_id }}" name="{{ option.name | escape }}-{{ option.position }}" value="{{ option_value | escape }}" data-option-value-id="{{ option_value.id }}" data-product-url="{{ option_value.product_url | default: product.url }}"{% if option_value.selected %} checked{% endif %}{% unless option_value.available %} data-unavailable="true" disabled{% endunless %}>
-                  <label class="product-option__value{% unless option_value.available %} product-option__value--unavailable{% endunless %}" for="{{ option_input_id }}">{{ option_value | escape }}</label>
-                {% endfor %}
-              </div>
-            </fieldset>
-          {% endfor %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign images = product.media | where: 'media_type', 'image'
+  assign purity = product.metafields.custom.purity
+  assign colour = product.metafields.custom.metal_colour
+  assign weight = product.metafields.custom.net_silver_weight_g
+  assign stone = product.metafields.custom.stone_type
+  assign dims = product.metafields.custom.dimensions
+  assign care = product.metafields.custom.care_instructions
+-%}
+<section id="product-{{ section.id }}" class="section-space" data-product-section data-product-url="{{ product.url }}" data-section-id="{{ section.id }}">
+  <div class="page-width product-page">
+    <div class="product-gallery" data-gallery>
+      <div class="product-gallery__viewport">
+        {%- if product.media.size > 0 -%}
+          <div class="product-gallery__track" data-gallery-track tabindex="0" aria-label="{{ 'products.product.gallery' | t }}">
+            {%- for media in product.media limit: 16 -%}
+              <figure class="product-gallery__slide" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}" {% if media.media_type == 'image' %}data-zoom-src="{{ media | image_url: width: 2400 }}"{% endif %}>
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- if forloop.first -%}{%- assign l = 'eager' -%}{%- else -%}{%- assign l = 'lazy' -%}{%- endif -%}
+                    {{ media | image_url: width: 1800 | image_tag: widths: '540, 750, 1000, 1300, 1600, 1800', sizes: '(min-width: 990px) 50vw, 100vw', loading: l, alt: media.alt | default: product.title }}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: controls: true, playsinline: true, muted: true, loop: true, image_size: '1200x' }}
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag: class: 'media-embed' }}
+                  {%- else -%}
+                    {{ media | media_tag }}
+                {%- endcase -%}
+              </figure>
+            {%- endfor -%}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <button type="button" class="product-gallery__nav product-gallery__nav--prev" data-gallery-prev aria-label="Previous image">{% render 'icon', name: 'chevron-left' %}</button>
+            <button type="button" class="product-gallery__nav product-gallery__nav--next" data-gallery-next aria-label="Next image">{% render 'icon', name: 'chevron-right' %}</button>
+            <span class="product-gallery__counter" aria-hidden="true"><span data-gallery-current>1</span> / {{ product.media.size | at_most: 16 }}</span>
+          {%- endif -%}
+          {%- if images.size > 0 -%}<span class="product-gallery__zoom-hint" aria-hidden="true">{% render 'icon', name: 'zoom' %} Tap to zoom</span>{%- endif -%}
+        {%- else -%}
+          <div class="product-gallery__slide" style="cursor:default">{% render 'placeholder-art', label: 'Image coming soon' %}</div>
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="product-gallery__thumbs" role="list">
+          {%- for media in product.media limit: 16 -%}
+            <button type="button" class="product-gallery__thumb" data-gallery-thumb="{{ forloop.index0 }}" {% if forloop.first %}aria-current="true"{% endif %} aria-label="Show image {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
         </div>
-      {% endunless %}
+      {%- endif -%}
+    </div>
 
-      {% if current_variant %}<input type="hidden" name="id" value="{{ current_variant.id }}" data-current-variant-id>{% endif %}
-      <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
-      <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
-      <button class="button button--navy" type="submit" name="add"{% unless current_variant and current_variant.available %} disabled{% endunless %}>
-        {% if current_variant and current_variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
-      </button>
-      <p class="product-variant-error" data-variant-error role="status" hidden>{{ section.settings.variant_error | escape }}</p>
-      {{ form | payment_button }}
-      {% if form.errors %}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
-    {% endform %}
+    <div class="product-info" data-product-info>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          {%- if collection -%}<li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>{%- elsif product.collections.size > 0 -%}<li><a href="{{ product.collections.first.url }}">{{ product.collections.first.title | escape }}</a></li>{%- endif -%}
+          <li aria-current="page">{{ product.title | escape }}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow" style="margin:0">{% if product.type != blank %}{{ product.type | escape }}{% else %}AVYASA{% endif %}</p>
+      <h1>{{ product.title | escape }}</h1>
+      <p class="product-price" data-product-price aria-live="polite">
+        <span>{{ current_variant.price | default: product.price | money }}</span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}<s>{{ current_variant.compare_at_price | money }}</s>{%- endif -%}
+        <span class="product-price__tax">{% if cart.taxes_included %}Inclusive of taxes.{% else %}Taxes calculated at checkout.{% endif %} Shipping calculated at checkout.</span>
+      </p>
+      {%- if section.settings.show_short_description and product.metafields.custom.short_description != blank -%}<p class="lede" style="margin:0">{{ product.metafields.custom.short_description.value | escape }}</p>{%- endif -%}
 
-    {% assign product_purity = product.metafields.custom.purity %}
-    {% assign product_colour = product.metafields.custom.metal_colour %}
-    {% assign product_weight = product.metafields.custom.net_silver_weight_g %}
-    {% assign product_dimensions = product.metafields.custom.dimensions %}
-    {% assign product_care = product.metafields.custom.care_instructions %}
-    {% assign variant_weight = current_variant.weight | default: 0 %}
-    {% if product_purity != blank or product_colour != blank or product_weight != blank or product_dimensions != blank or product_care != blank or variant_weight > 0 %}
-      <dl class="product-specifications">
-        {% if product_purity != blank %}<div><dt>{{ section.settings.purity_label | escape }}</dt><dd>{{ product_purity.value | escape }}</dd></div>{% endif %}
-        {% if product_colour != blank %}<div><dt>{{ section.settings.colour_label | escape }}</dt><dd>{{ product_colour.value | escape }}</dd></div>{% endif %}
-        {% if product_weight != blank %}<div><dt>{{ section.settings.weight_label | escape }}</dt><dd>{{ product_weight.value | append: ' g' | escape }}</dd></div>{% elsif variant_weight > 0 %}<div><dt>{{ section.settings.shipping_weight_label | escape }}</dt><dd>{{ current_variant.weight | weight_with_unit: current_variant.weight_unit | escape }}</dd></div>{% endif %}
-        {% if product_dimensions != blank %}<div><dt>{{ section.settings.dimensions_label | escape }}</dt><dd>{{ product_dimensions.value | escape }}</dd></div>{% endif %}
-        {% if product_care != blank %}<div><dt>{{ section.settings.care_label | escape }}</dt><dd>{{ product_care.value | escape }}</dd></div>{% endif %}
-      </dl>
-    {% endif %}
+      {%- assign product_form_id = 'ProductForm-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_id, class: 'product-form', data-product-form: '' -%}
+        {%- unless product.has_only_default_variant -%}
+          <div class="option-value-selectors" data-option-value-selectors data-section-id="{{ section.id }}" style="display:grid;gap:1.2rem">
+            {%- for option in product.options_with_values -%}
+              <fieldset class="product-option">
+                <legend>{{ option.name | escape }} <span class="product-option__selected">{{ option.selected_value | escape }}</span></legend>
+                <div class="product-option__values">
+                  {%- for option_value in option.values -%}
+                    {%- capture option_input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index0 }}{%- endcapture -%}
+                    <input class="visually-hidden product-option__input" type="radio" id="{{ option_input_id }}" name="{{ option.name | escape }}-{{ option.position }}" value="{{ option_value | escape }}" data-option-value-id="{{ option_value.id }}" data-product-url="{{ option_value.product_url | default: product.url }}"{% if option_value.selected %} checked{% endif %}>
+                    <label class="product-option__value{% unless option_value.available %} product-option__value--unavailable{% endunless %}" for="{{ option_input_id }}">{{ option_value | escape }}</label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
 
-    {% if shop.policies.shipping_policy != blank %}<a class="text-link product-policy" href="{{ shop.policies.shipping_policy.url }}">{{ 'products.product.shipping_policy' | t }}</a>{% endif %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-current-variant-id>
+        <div class="product-form__row">
+          <div style="display:grid;gap:.4rem">
+            <label class="product-form__label" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+            <div class="quantity">
+              <button type="button" data-qty-minus aria-label="Decrease quantity">−</button>
+              <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+              <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <button class="button button--block" type="submit" name="add" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+        </div>
+        <p class="product-variant-error" data-variant-error role="status" hidden>{{ section.settings.variant_error | escape }}</p>
+        <div class="form-message" data-cart-error role="alert" hidden></div>
+        {%- if section.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+        {%- if form.errors -%}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      {%- endform -%}
+
+      {%- if current_variant.available -%}<span class="product-availability">In stock</span>{%- else -%}<span class="product-availability product-availability--out">Currently unavailable — ask us about it</span>{%- endif -%}
+
+      {%- if settings.whatsapp_url != blank -%}
+        {%- capture wa -%}{{ settings.whatsapp_message }} {{ product.title }}{% unless product.has_only_default_variant %} ({{ current_variant.title }}){% endunless %} — {{ shop.url }}{{ product.url }}{%- endcapture -%}
+        <a class="product-enquire" href="{{ settings.whatsapp_url }}?text={{ wa | url_encode }}" target="_blank" rel="noopener noreferrer">{% render 'icon', name: 'whatsapp' %} Ask about this piece on WhatsApp</a>
+      {%- endif -%}
+
+      <div class="product-assurance">
+        <div>{% render 'icon', name: 'video' %}<span>Record one continuous unboxing video when you open your parcel, and report any transit damage within 24 hours of delivery — see our <a href="/policies/refund-policy">Refund & Returns Policy</a>.</span></div>
+        <div>{% render 'icon', name: 'store' %}<span>Visit us at Bada Sarafa, Indore, or {% if settings.whatsapp_url != blank %}<a href="{{ settings.whatsapp_url }}" target="_blank" rel="noopener noreferrer">message us</a>{% else %}<a href="/pages/contact">contact us</a>{% endif %} for styling help.</span></div>
+      </div>
+
+      <div class="accordion">
+        {%- if product.description != blank -%}
+          <details {% if section.settings.open_description %}open{% endif %}>
+            <summary>Description</summary>
+            <div class="accordion__body rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- if purity != blank or colour != blank or weight != blank or stone != blank or dims != blank or product.selected_or_first_available_variant.sku != blank -%}
+          <details open>
+            <summary>Specifications</summary>
+            <div class="accordion__body">
+              <dl class="spec-list">
+                {%- if purity != blank -%}<div><dt>Purity</dt><dd>{{ purity.value | escape }}</dd></div>{%- endif -%}
+                {%- if colour != blank -%}<div><dt>Metal colour</dt><dd>{{ colour.value | escape }}</dd></div>{%- endif -%}
+                {%- if weight != blank -%}<div><dt>Net silver weight</dt><dd>{{ weight.value }} g</dd></div>{%- endif -%}
+                {%- if stone != blank -%}<div><dt>Stones / materials</dt><dd>{{ stone.value | escape }}</dd></div>{%- endif -%}
+                {%- if dims != blank -%}<div><dt>Dimensions</dt><dd>{{ dims.value | escape }}</dd></div>{%- endif -%}
+                {%- if current_variant.sku != blank -%}<div><dt>SKU</dt><dd>{{ current_variant.sku | escape }}</dd></div>{%- endif -%}
+              </dl>
+              <p class="spec-note">Handcrafted pieces may vary slightly in finish and weight.</p>
+            </div>
+          </details>
+        {%- endif -%}
+        <details>
+          <summary>Jewellery care</summary>
+          <div class="accordion__body rte">
+            {%- if care != blank -%}<p>{{ care.value | escape }}</p>{%- else -%}{{ section.settings.care_text }}{%- endif -%}
+            <p><a href="/pages/jewellery-care">Read the full care guide</a></p>
+          </div>
+        </details>
+        <details>
+          <summary>Shipping & returns</summary>
+          <div class="accordion__body rte">
+            {{ section.settings.shipping_text }}
+            <p>
+              {%- if shop.policies.shipping_policy != blank -%}<a href="{{ shop.policies.shipping_policy.url }}">Shipping Policy</a> · {% endif -%}
+              <a href="/policies/refund-policy">Refund & Returns Policy</a>
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
   </div>
+
+  {%- if product.available -%}
+  <div class="sticky-atc" data-sticky-atc aria-hidden="true">
+    <div class="sticky-atc__info">
+      <span class="sticky-atc__title">{{ product.title | escape }}</span>
+      <span class="sticky-atc__price">{{ current_variant.price | money }}</span>
+    </div>
+    <button type="submit" form="{{ product_form_id }}" class="button" name="add" tabindex="-1">{{ 'products.product.add_to_cart' | t }}</button>
+  </div>
+  {%- endif -%}
 </section>
+
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Zoomed product image">
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close zoom">{% render 'icon', name: 'close' %}</button>
+  <button type="button" class="lightbox__prev" data-lightbox-prev aria-label="Previous image">{% render 'icon', name: 'chevron-left' %}</button>
+  <div class="lightbox__stage" data-lightbox-stage><img alt="" width="1600" height="2000" data-lightbox-img></div>
+  <button type="button" class="lightbox__next" data-lightbox-next aria-label="Next image">{% render 'icon', name: 'chevron-right' %}</button>
+</div>
 
 {% schema %}
 {
   "name": "Product details",
   "settings": [
-    { "type": "checkbox", "id": "show_vendor", "label": "Show product vendor", "default": false },
-    { "type": "text", "id": "purity_label", "label": "Purity field label", "default": "Purity" },
-    { "type": "text", "id": "colour_label", "label": "Metal colour field label", "default": "Metal colour" },
-    { "type": "text", "id": "weight_label", "label": "Net silver weight field label", "default": "Net silver weight" },
-    { "type": "text", "id": "shipping_weight_label", "label": "Shipping weight field label", "default": "Shipping weight" },
-    { "type": "text", "id": "dimensions_label", "label": "Dimensions field label", "default": "Dimensions" },
-    { "type": "text", "id": "care_label", "label": "Care field label", "default": "Care" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true },
+    { "type": "checkbox", "id": "show_short_description", "label": "Show short description metafield", "default": true },
+    { "type": "checkbox", "id": "open_description", "label": "Open description by default", "default": true },
+    { "type": "richtext", "id": "care_text", "label": "Default care text", "default": "<p>Keep jewellery away from harsh chemicals, perfumes and cleaning agents. Store it in a dry, preferably airtight jewellery box and avoid prolonged exposure to moisture. Gold-polished, rhodium-finished and stone-studded pieces need additional care.</p>" },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns summary", "default": "<p>Shipping charges and taxes are shown at checkout. We do not accept returns or exchanges; transit damage reported within 24 hours of delivery with a continuous unboxing video is reviewed for replacement or refund.</p>" },
     { "type": "text", "id": "variant_error", "label": "Variant update error", "default": "This option could not be updated. Please refresh the page and try again." }
   ]
 }
