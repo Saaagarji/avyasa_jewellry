@@ -10,27 +10,7 @@
         "announcement_text": "Discover The Shaadi Edit",
         "announcement_link": "/collections/shaadi-edit",
         "search_suggestions": "Jhumka, Choker, Bangles, Brooch, Pendant, Bridal"
-      },
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "title": "Ahsaas",
-            "link": "/collections/ahsaas"
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "title": "The Shaadi Edit",
-            "link": "/collections/shaadi-edit"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2"
-      ]
+      }
     },
     "marquee": {
       "type": "editorial-marquee",
