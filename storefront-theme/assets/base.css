@@ -786,8 +786,6 @@ body.drawer-open { overflow: hidden; }
 .button svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .contact-card .button { width: auto; }
 
-/* Mobile: hide the homepage highlights strip under the hero (owner request, 17 Dec 2026) */
-@media (max-width: 749px) { .template-index .info-strip { display: none; } }
 
 /* ---------------------------------------------------------------- Shop by collection */
 .collection-showcase--sand { background: var(--sand); }
