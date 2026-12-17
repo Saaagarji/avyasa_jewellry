@@ -1,0 +1,30 @@
+<section class="newsletter-section section-space" aria-labelledby="NewsletterHeading-{{ section.id }}">
+  <div class="page-width newsletter-section__inner">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h2 id="NewsletterHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.copy != blank %}<div class="newsletter-section__copy rte">{{ section.settings.copy }}</div>{% endif %}
+    {% form 'customer', class: 'newsletter-form newsletter-form--light' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="HomeNewsletter-{{ section.id }}">Email address</label>
+      <input id="HomeNewsletter-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ section.settings.email_placeholder | escape }}" required>
+      <button type="submit">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></button>
+      {% if form.posted_successfully? %}<p class="form-message" role="status">{{ section.settings.success_message | escape }}</p>{% endif %}
+      {% if form.errors %}<div class="form-message" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter sign-up",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "NOTES FROM AVYASA" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A note, when there is something to share." },
+    { "type": "richtext", "id": "copy", "label": "Text", "default": "<p>Sign up to receive occasional updates from Avyasa.</p>" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for signing up." }
+  ],
+  "presets": [{ "name": "Newsletter sign-up" }]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "t:settings_schema.brand.name",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "t:settings_schema.brand.settings.logo" },
+      { "type": "text", "id": "brand_name", "label": "t:settings_schema.brand.settings.brand_name", "default": "Avyasa Jewellery" },
+      { "type": "text", "id": "support_email", "label": "t:settings_schema.brand.settings.support_email" },
+      { "type": "text", "id": "support_phone", "label": "t:settings_schema.brand.settings.support_phone" },
+      { "type": "url", "id": "whatsapp_url", "label": "t:settings_schema.brand.settings.whatsapp_url", "info": "Add only a verified WhatsApp chat URL. Leave blank to hide WhatsApp links." },
+      { "type": "url", "id": "instagram_url", "label": "t:settings_schema.brand.settings.instagram_url" },
+      { "type": "url", "id": "facebook_url", "label": "t:settings_schema.brand.settings.facebook_url" },
+      { "type": "url", "id": "pinterest_url", "label": "t:settings_schema.brand.settings.pinterest_url" },
+      { "type": "image_picker", "id": "favicon", "label": "t:settings_schema.brand.settings.favicon" }
+    ]
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      { "type": "color", "id": "navy", "label": "t:settings_schema.colors.settings.navy", "default": "#0e1d44" },
+      { "type": "color", "id": "ice_blue", "label": "t:settings_schema.colors.settings.ice_blue", "default": "#d7e7ff" },
+      { "type": "color", "id": "silver_gray", "label": "t:settings_schema.colors.settings.silver_gray", "default": "#bfc3c9" },
+      { "type": "color", "id": "cloud_white", "label": "t:settings_schema.colors.settings.cloud_white", "default": "#f5f5f5" }
+    ]
+  }
+]

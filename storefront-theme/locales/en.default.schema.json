@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "header": { "name": "Header", "settings": { "logo": "Light logo for the navy header", "logo_info": "Use the supplied white wordmark or another approved light logo.", "menu": "Menu" } },
+    "footer": { "name": "Footer", "settings": { "note": "Brand note", "menu": "Menu" } },
+    "hero": { "name": "Editorial hero", "settings": { "image": "Image", "eyebrow": "Eyebrow", "heading": "Heading", "copy": "Text", "button_label": "Button label", "button_link": "Button link" } },
+    "categories": { "name": "Collection gateway", "settings": { "eyebrow": "Eyebrow", "heading": "Heading", "link_label": "Link label", "link": "Link" }, "blocks": { "collection": "Collection", "collection_setting": "Collection", "image": "Image override", "title": "Label override" } },
+    "featured_collection": { "name": "Featured collection", "settings": { "collection": "Collection", "eyebrow": "Eyebrow", "heading": "Heading override", "products_to_show": "Products to show" } },
+    "brand_note": { "name": "Brand note", "settings": { "eyebrow": "Eyebrow", "heading": "Heading", "copy": "Text", "button_label": "Button label", "button_link": "Button link" } },
+    "main_collection": { "name": "Collection page" },
+    "main_product": { "name": "Product page" },
+    "main_cart": { "name": "Cart page" },
+    "main_search": { "name": "Search page" },
+    "main_404": { "name": "404 page" },
+    "contact_page": { "name": "Contact page", "settings": { "heading": "Heading", "intro": "Introduction" } }
+  },
+  "settings_schema": {
+    "brand": { "name": "Storefront brand and contact", "settings": { "logo": "Logo", "brand_name": "Storefront brand name", "support_email": "Customer support email", "support_phone": "Customer support phone", "whatsapp_url": "Verified WhatsApp chat URL", "instagram_url": "Instagram profile URL", "facebook_url": "Facebook profile URL", "pinterest_url": "Pinterest profile URL", "favicon": "Favicon" } },
+    "colors": { "name": "Avyasa colors", "settings": { "navy": "Navy", "ice_blue": "Ice blue", "silver_gray": "Silver gray", "cloud_white": "Cloud white" } }
+  }
+}

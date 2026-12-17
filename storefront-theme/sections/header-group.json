@@ -1,0 +1,18 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": { "type": "site-header", "settings": {} },
+    "marquee": {
+      "type": "editorial-marquee",
+      "settings": { "enabled": true, "accessibility_label": "Avyasa highlights", "duration": 36 },
+      "blocks": {
+        "explore": { "type": "message", "settings": { "text": "Explore Avyasa" } },
+        "collection": { "type": "message", "settings": { "text": "Shop the collection" } },
+        "silver": { "type": "message", "settings": { "text": "Discover silver jewellery" } }
+      },
+      "block_order": ["explore", "collection", "silver"]
+    }
+  },
+  "order": ["header", "marquee"]
+}

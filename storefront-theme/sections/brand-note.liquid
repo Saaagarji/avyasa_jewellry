@@ -1,0 +1,22 @@
+<section class="brand-note section-space" aria-labelledby="BrandNoteHeading-{{ section.id }}">
+  <div class="brand-note__inner page-width">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h2 id="BrandNoteHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {% if section.settings.copy != blank %}<div class="brand-note__copy rte">{{ section.settings.copy }}</div>{% endif %}
+    {% if section.settings.button_label != blank %}<a class="button button--outline" href="{{ section.settings.button_link | default: routes.root_url }}">{{ section.settings.button_label | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brand_note.name",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.brand_note.settings.eyebrow", "default": "A NOTE FROM AVYASA" },
+    { "type": "text", "id": "heading", "label": "t:sections.brand_note.settings.heading", "default": "Made to feel like you." },
+    { "type": "richtext", "id": "copy", "label": "t:sections.brand_note.settings.copy", "default": "<p>Explore silver jewellery with a point of view, chosen to become part of your own.</p>" },
+    { "type": "text", "id": "button_label", "label": "t:sections.brand_note.settings.button_label", "default": "Discover Avyasa" },
+    { "type": "url", "id": "button_link", "label": "t:sections.brand_note.settings.button_link" }
+  ],
+  "presets": [{ "name": "t:sections.brand_note.name" }]
+}
+{% endschema %}

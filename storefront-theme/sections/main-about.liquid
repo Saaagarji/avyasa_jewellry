@@ -1,0 +1,30 @@
+<article class="about-page">
+  <header class="about-page__hero page-width section-space">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
+    {% if section.settings.intro != blank %}<div class="rte about-page__intro">{{ section.settings.intro }}</div>{% endif %}
+  </header>
+  <div class="about-page__media page-width">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 900px) 82vw, 100vw', loading: 'lazy', alt: section.settings.image.alt | default: section.settings.image_alt | default: page.title }}
+    {% else %}<div class="image-placeholder image-placeholder--wide" role="img" aria-label="{{ section.settings.placeholder_label | escape }}"><span class="image-placeholder__frame"></span><span class="image-placeholder__orb"></span><span class="image-placeholder__label">{{ section.settings.placeholder_label | escape }}</span></div>{% endif %}
+  </div>
+  <div class="page-width about-page__body rte">
+    {% if page.content != blank %}{{ page.content }}{% else %}<p class="empty-state__note">{{ section.settings.empty_note | escape }}</p>{% endif %}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "About page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ABOUT AVYASA" },
+    { "type": "text", "id": "heading", "label": "Page heading" },
+    { "type": "richtext", "id": "intro", "label": "Introductory text" },
+    { "type": "image_picker", "id": "image", "label": "Approved brand image", "info": "Suggested crop: landscape 3:2, 2000 × 1333 px. Do not use unlicensed photography." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder label", "default": "Avyasa brand image" },
+    { "type": "text", "id": "empty_note", "label": "Empty content note", "default": "Add the owner-approved Avyasa story to the Shopify page content." }
+  ]
+}
+{% endschema %}

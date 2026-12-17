@@ -1,0 +1,11 @@
+<div class="page-width section-space custom-liquid rte">
+  {{ section.settings.custom_liquid }}
+</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "Liquid code" }],
+  "presets": [{ "name": "Custom Liquid" }]
+}
+{% endschema %}

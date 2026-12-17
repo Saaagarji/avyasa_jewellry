@@ -1,0 +1,47 @@
+{% if section.settings.enabled and section.blocks.size > 0 %}
+  <section class="editorial-marquee" data-marquee aria-label="{{ section.settings.accessibility_label | escape }}" style="--marquee-duration: {{ section.settings.duration }}s;">
+    <div class="editorial-marquee__viewport">
+      <div class="editorial-marquee__track">
+        {% for copy in (1..2) %}
+          <div class="editorial-marquee__group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+            {% for block in section.blocks %}
+              {% if block.settings.text != blank %}
+                <span class="editorial-marquee__message"{% if forloop.parentloop.first %} {{ block.shopify_attributes }}{% endif %}>
+                  {{ block.settings.text | escape }}
+                  <span class="editorial-marquee__spark" aria-hidden="true">✦</span>
+                </span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="editorial-marquee__toggle" type="button" data-marquee-toggle aria-label="{{ 'header.pause_marquee' | t }}" data-pause-label="{{ 'header.pause_marquee' | t }}" data-play-label="{{ 'header.play_marquee' | t }}" aria-pressed="false">
+      <span class="editorial-marquee__toggle-icon" aria-hidden="true"></span>
+    </button>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Editorial marquee",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show scrolling messages", "default": true },
+    { "type": "text", "id": "accessibility_label", "label": "Accessibility label", "default": "Avyasa highlights" },
+    { "type": "range", "id": "duration", "label": "Scroll duration", "min": 24, "max": 60, "step": 2, "unit": "s", "default": 36 }
+  ],
+  "blocks": [
+    { "type": "message", "name": "Message", "settings": [
+      { "type": "text", "id": "text", "label": "Message" }
+    ] }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    { "name": "Editorial marquee", "blocks": [
+      { "type": "message", "settings": { "text": "Explore Avyasa" } },
+      { "type": "message", "settings": { "text": "Shop the collection" } },
+      { "type": "message", "settings": { "text": "Discover silver jewellery" } }
+    ] }
+  ]
+}
+{% endschema %}

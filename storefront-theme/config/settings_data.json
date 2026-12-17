@@ -1,0 +1,15 @@
+{
+  "current": {
+    "brand_name": "Avyasa Jewellery",
+    "support_email": "",
+    "support_phone": "",
+    "instagram_url": "",
+    "facebook_url": "",
+    "pinterest_url": "",
+    "navy": "#0e1d44",
+    "ice_blue": "#d7e7ff",
+    "silver_gray": "#bfc3c9",
+    "cloud_white": "#f5f5f5"
+  },
+  "presets": { "Avyasa": { "brand_name": "Avyasa Jewellery", "support_email": "", "support_phone": "", "instagram_url": "", "facebook_url": "", "pinterest_url": "", "navy": "#0e1d44", "ice_blue": "#d7e7ff", "silver_gray": "#bfc3c9", "cloud_white": "#f5f5f5" } }
+}

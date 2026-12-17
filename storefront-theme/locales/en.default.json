@@ -1,0 +1,109 @@
+{
+  "accessibility": { "skip_to_content": "Skip to content" },
+  "header": {
+    "open_menu": "Open menu",
+    "open_submenu": "Open {{ title }} submenu",
+    "primary_navigation": "Primary navigation",
+    "search": "Search",
+    "predictive_empty": "No matching products found.",
+    "pause_marquee": "Pause scrolling messages",
+    "play_marquee": "Play scrolling messages",
+    "account": "Account",
+    "cart_with_count": "Cart, {{ count }} items"
+  },
+  "footer": {
+    "information": "Information",
+    "social_links": "Follow Avyasa",
+    "support_email": "Email support",
+    "support_phone": "Call support",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "newsletter_heading": "A note from Avyasa",
+    "email_label": "Email address",
+    "email_placeholder": "Your email address",
+    "subscribe": "Subscribe",
+    "newsletter_success": "Thank you for subscribing.",
+    "descriptor": "Fine Silver Jewellery"
+  },
+  "contact": {
+    "page": {
+      "eyebrow": "Contact",
+      "success": "Your message has been sent.",
+      "name": "Name",
+      "email": "Email address",
+      "phone": "Phone number (optional)",
+      "message": "Message",
+      "submit": "Send message"
+    }
+  },
+  "sections": {
+    "header": { "name": "Header", "settings": { "logo": "Logo", "menu": "Menu" } },
+    "footer": { "name": "Footer", "settings": { "note": "Brand note", "menu": "Menu" } },
+    "hero": { "name": "Editorial hero", "settings": { "image": "Image", "eyebrow": "Eyebrow", "heading": "Heading", "copy": "Text", "button_label": "Button label", "button_link": "Button link" } },
+    "categories": { "name": "Collection gateway", "settings": { "eyebrow": "Eyebrow", "heading": "Heading", "link_label": "Link label", "link": "Link" }, "blocks": { "collection": "Collection", "collection_setting": "Collection", "image": "Image override", "title": "Label override" } },
+    "featured_collection": { "name": "Featured collection", "settings": { "collection": "Collection", "eyebrow": "Eyebrow", "heading": "Heading override", "products_to_show": "Products to show" }, "view_collection": "View collection" },
+    "brand_note": { "name": "Brand note", "settings": { "eyebrow": "Eyebrow", "heading": "Heading", "copy": "Text", "button_label": "Button label", "button_link": "Button link" } },
+    "main_collection": { "name": "Collection page" },
+    "main_product": { "name": "Product page" },
+    "main_cart": { "name": "Cart page" },
+    "main_search": { "name": "Search page" },
+    "main_404": { "name": "404 page" },
+    "contact_page": { "name": "Contact page", "settings": { "heading": "Heading", "intro": "Introduction" } }
+  },
+  "settings_schema": {
+    "brand": { "name": "Storefront brand and contact", "settings": { "logo": "Logo", "brand_name": "Storefront brand name", "support_email": "Customer support email", "support_phone": "Customer support phone", "instagram_url": "Instagram profile URL", "facebook_url": "Facebook profile URL", "pinterest_url": "Pinterest profile URL", "favicon": "Favicon" } },
+    "colors": { "name": "Avyasa colors", "settings": { "navy": "Navy", "ice_blue": "Ice blue", "silver_gray": "Silver gray", "cloud_white": "Cloud white" } }
+  },
+  "products": {
+    "product": {
+      "image_coming_soon": "Product image coming soon",
+      "gallery": "Product images",
+      "sold_out": "Sold out",
+      "from_price": "From {{ price }}",
+      "variant": "Choose an option",
+      "quantity": "Quantity",
+      "add_to_cart": "Add to cart",
+      "shipping_policy": "Shipping policy"
+    }
+  },
+  "collections": {
+    "general": {
+      "collection": "Collection",
+      "product_count": "{{ count }} products",
+      "empty": "There are no products in this collection yet.",
+      "empty_eyebrow": "A new collection is on its way",
+      "no_filtered_results": "No products match these filters. Clear the filters to see the collection."
+    },
+    "sorting": { "label": "Sort by" },
+    "filters": { "label": "Filter products", "price_hint": "Prices in {{ currency }}", "from": "From", "to": "To", "apply": "Apply", "clear": "Clear filters" }
+  },
+  "cart": {
+    "general": {
+      "your_selection": "Your selection",
+      "title": "Your bag",
+      "empty": "Your bag is currently empty.",
+      "continue_shopping": "Continue exploring",
+      "remove": "Remove",
+      "quantity_for": "Quantity for {{ title }}",
+      "subtotal": "Subtotal",
+      "update": "Update bag",
+      "checkout": "Continue to checkout"
+    }
+  },
+  "search": {
+    "general": {
+      "eyebrow": "Discover",
+      "title": "Search Avyasa",
+      "label": "Search products",
+      "placeholder": "What are you looking for?",
+      "submit": "Search",
+      "results": "{{ count }} results for “{{ terms }}”",
+      "no_results": "No matching products were found. Try another search."
+    }
+  },
+  "general": {
+    "pagination": { "label": "Pagination" },
+    "404": { "eyebrow": "404", "title": "This page could not be found.", "copy": "The page may have moved. You can continue exploring from the home page.", "home": "Go to home" }
+  }
+}

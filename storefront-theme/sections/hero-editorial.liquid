@@ -1,0 +1,29 @@
+<section class="hero{% if section.settings.image == blank %} hero--quiet{% endif %}" aria-labelledby="HeroHeading-{{ section.id }}">
+  {% if section.settings.image != blank %}
+    <div class="hero__media">
+      {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero__image', widths: '900, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt }}
+    </div>
+  {% endif %}
+  <div class="hero__content page-width">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1 id="HeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.copy != blank %}<div class="hero__copy rte">{{ section.settings.copy }}</div>{% endif %}
+    {% if section.settings.button_label != blank %}<a class="button button--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+  <span class="hero__index" aria-hidden="true">01 / 01</span>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.hero.settings.image" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.hero.settings.eyebrow", "default": "AVYASA · FINE SILVER JEWELLERY" },
+    { "type": "text", "id": "heading", "label": "t:sections.hero.settings.heading", "default": "Silver, in a quieter light." },
+    { "type": "richtext", "id": "copy", "label": "t:sections.hero.settings.copy", "default": "<p>Discover a considered edit of jewellery for your everyday and beyond.</p>" },
+    { "type": "text", "id": "button_label", "label": "t:sections.hero.settings.button_label", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "t:sections.hero.settings.button_link" }
+  ],
+  "presets": [{ "name": "t:sections.hero.name" }]
+}
+{% endschema %}

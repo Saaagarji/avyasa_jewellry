@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "hero": { "type": "hero-editorial", "settings": {} },
+    "categories": {
+      "type": "category-gateway",
+      "settings": {},
+      "blocks": {
+        "rings": { "type": "collection", "settings": { "title": "Rings" } },
+        "earrings": { "type": "collection", "settings": { "title": "Earrings" } },
+        "necklaces": { "type": "collection", "settings": { "title": "Necklaces" } },
+        "bracelets": { "type": "collection", "settings": { "title": "Bracelets" } }
+      },
+      "block_order": ["rings", "earrings", "necklaces", "bracelets"]
+    },
+    "featured": { "type": "featured-collection", "settings": { "eyebrow": "SELECTED FOR YOU", "heading": "The collection" } },
+    "editorial": { "type": "editorial-split", "settings": {} },
+    "brand_note": { "type": "brand-note", "settings": {} },
+    "new_arrivals": { "type": "featured-collection", "settings": { "eyebrow": "NEW TO AVYASA", "heading": "New arrivals" } },
+    "faq": { "type": "faq-preview", "settings": {} },
+    "social": { "type": "social-gallery", "settings": {} },
+    "newsletter": { "type": "newsletter-signup", "settings": {} },
+    "assistance": { "type": "customer-assistance", "settings": {} }
+  },
+  "order": ["hero", "categories", "featured", "editorial", "brand_note", "new_arrivals", "social", "faq", "newsletter", "assistance"]
+}

@@ -1,0 +1,81 @@
+{% assign header_logo = section.settings.logo | default: settings.logo %}
+{% assign storefront_brand_name = settings.brand_name | default: shop.name %}
+<header class="site-header" data-site-header>
+  {% if section.settings.show_announcement and section.settings.announcement != blank %}
+    <div class="announcement-bar">
+      {% if section.settings.announcement_link != blank %}<a href="{{ section.settings.announcement_link }}">{% endif %}
+      {{ section.settings.announcement | escape }}
+      {% if section.settings.announcement_link != blank %}<span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  {% endif %}
+
+  <div class="site-header__inner page-width">
+    <details class="mobile-menu">
+      <summary class="icon-button" aria-label="{{ 'header.open_menu' | t }}"><span class="menu-lines" aria-hidden="true"></span></summary>
+      <nav class="mobile-menu__panel" aria-label="{{ 'header.primary_navigation' | t }}">
+        {% for link in section.settings.menu.links %}
+          {% if link.links != blank %}
+            <details class="mobile-menu__group"><summary class="mobile-menu__link">{{ link.title | escape }}</summary>
+              <div class="mobile-menu__children">{% for child_link in link.links %}<a class="mobile-menu__link" href="{{ child_link.url }}">{{ child_link.title | escape }}</a>{% endfor %}</div>
+            </details>
+          {% else %}<a class="mobile-menu__link" href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+    </details>
+
+    <a class="site-header__brand" href="{{ routes.root_url }}" aria-label="{{ storefront_brand_name | escape }}">
+      {% if header_logo != blank %}
+        {{ header_logo | image_url: width: 720 | image_tag: class: 'site-header__logo', alt: storefront_brand_name, widths: '180, 360, 540, 720', preload: true }}
+      {% else %}
+        <img class="site-header__logo" src="{{ 'avyasa-wordmark.png' | asset_url }}" alt="{{ storefront_brand_name | escape }}" width="720" height="720" fetchpriority="high">
+      {% endif %}
+    </a>
+
+    <form class="site-header__search" action="{{ routes.search_url }}" method="get" role="search" data-predictive-search data-predictive-url="{{ routes.predictive_search_url }}" data-empty-message="{{ 'header.predictive_empty' | t | escape }}">
+      <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'header.search' | t }}</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input id="HeaderSearch-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="HeaderSearchResults-{{ section.id }}">
+      <input type="hidden" name="type" value="product">
+      <button type="submit" aria-label="{{ 'header.search' | t }}"><span aria-hidden="true">↗</span></button>
+      <div id="HeaderSearchResults-{{ section.id }}" class="predictive-search__results" role="listbox" hidden data-predictive-results></div>
+    </form>
+
+    <nav class="desktop-nav" aria-label="{{ 'header.primary_navigation' | t }}">
+      {% for link in section.settings.menu.links %}
+        {% if link.links != blank %}
+          <div class="desktop-nav__group">
+            <a class="desktop-nav__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+            <details class="desktop-nav__dropdown"><summary aria-label="{{ 'header.open_submenu' | t: title: link.title | escape }}"><span aria-hidden="true">⌄</span></summary>
+              <div class="desktop-nav__panel">{% for child_link in link.links %}<a href="{{ child_link.url }}">{{ child_link.title | escape }}</a>{% endfor %}</div>
+            </details>
+          </div>
+        {% else %}<a class="desktop-nav__link" href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-button site-header__search-shortcut" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      </a>
+      {% if shop.customer_accounts_enabled %}<a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="{{ 'header.account' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 20c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"></path></svg></a>{% endif %}
+      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart_with_count' | t: count: cart.item_count }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.4 12H5.4L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <span class="cart-count" aria-live="polite">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Avyasa header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Light wordmark for navy header", "info": "Use the supplied transparent wordmark or another approved light logo." },
+    { "type": "link_list", "id": "menu", "label": "Main navigation menu", "default": "main-menu" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search silver jewellery" },
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": false },
+    { "type": "text", "id": "announcement", "label": "Announcement text" },
+    { "type": "url", "id": "announcement_link", "label": "Announcement link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+<section class="category-gateway section-space" aria-labelledby="CategoryHeading-{{ section.id }}">
+  <div class="category-gateway__layout page-width">
+    <div class="category-gateway__intro">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="CategoryHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.copy != blank %}<p class="category-gateway__copy">{{ section.settings.copy | escape }}</p>{% endif %}
+      {% if section.settings.link_label != blank %}
+        <a class="category-gateway__all text-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+
+    <div class="category-grid" aria-label="{{ section.settings.grid_label | escape }}">
+      {% for block in section.blocks %}
+        {% assign category_collection = block.settings.collection %}
+        {% assign category_title = block.settings.title | default: category_collection.title %}
+        {% assign category_image = block.settings.image | default: category_collection.featured_image %}
+        {% assign category_url = block.settings.link | default: category_collection.url | default: routes.all_products_collection_url %}
+        {% if category_title != blank %}
+          <a class="category-tile" href="{{ category_url }}" {{ block.shopify_attributes }}>
+            <span class="category-tile__image">
+              {% if category_image != blank %}
+                {{ category_image | image_url: width: 1000 | image_tag: class: 'category-tile__photo', widths: '360, 540, 720, 1000', sizes: '(min-width: 1100px) 28vw, (min-width: 601px) 40vw, 46vw', loading: 'lazy', alt: category_image.alt | default: category_title }}
+              {% else %}
+                <span class="category-tile__abstract category-tile__abstract--{{ forloop.index }}" aria-hidden="true"><span></span><span></span></span>
+              {% endif %}
+              <span class="category-tile__shade" aria-hidden="true"></span>
+            </span>
+            <span class="category-tile__caption">
+              <span class="category-tile__title">{{ category_title | escape }}</span>
+              <span class="category-tile__arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection gateway",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SHOP THE EDIT" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your kind of silver." },
+    { "type": "textarea", "id": "copy", "label": "Supporting text", "default": "Choose a collection to begin exploring." },
+    { "type": "text", "id": "grid_label", "label": "Category list accessibility label", "default": "Browse jewellery collections" },
+    { "type": "text", "id": "link_label", "label": "All collections link label", "default": "View all jewellery" },
+    { "type": "url", "id": "link", "label": "All collections link" }
+  ],
+  "blocks": [
+    { "type": "collection", "name": "Collection", "settings": [
+      { "type": "collection", "id": "collection", "label": "Shopify collection" },
+      { "type": "image_picker", "id": "image", "label": "Image override", "info": "Use approved collection photography. Suggested crop: 1200 x 1000 px." },
+      { "type": "text", "id": "title", "label": "Category label", "info": "Example placeholder only. Confirm the category and connect its real Shopify collection before launch." },
+      { "type": "url", "id": "link", "label": "Link override", "info": "Until a collection is assigned, cards link to All products." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "Collection gateway", "blocks": [
+      { "type": "collection", "settings": { "title": "Rings" } },
+      { "type": "collection", "settings": { "title": "Earrings" } },
+      { "type": "collection", "settings": { "title": "Necklaces" } },
+      { "type": "collection", "settings": { "title": "Bracelets" } }
+    ] }
+  ]
+}
+{% endschema %}

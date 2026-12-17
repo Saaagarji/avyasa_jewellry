@@ -1,0 +1,24 @@
+{% doc %}
+Renders a Shopify product card with the product's actual media and price.
+@param {product} product - The product to render
+@example
+{% render 'product-card', product: product %}
+{% enddoc %}
+
+<article class="product-card">
+  <a class="product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw', loading: 'lazy', alt: product.featured_image.alt }}
+    {% else %}
+      <span class="product-card__empty" aria-hidden="true">{{ 'products.product.image_coming_soon' | t }}</span>
+    {% endif %}
+    {% unless product.available %}<span class="product-card__badge">{{ 'products.product.sold_out' | t }}</span>{% endunless %}
+  </a>
+  <div class="product-card__details">
+    <a class="product-card__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+    <div class="product-card__price">
+      {% if product.price_varies %}<span>{{ 'products.product.from_price' | t: price: product.price_min | money }}</span>{% else %}<span>{{ product.price | money }}</span>{% endif %}
+      {% if product.compare_at_price > product.price %}<s>{{ product.compare_at_price | money }}</s>{% endif %}
+    </div>
+  </div>
+</article>

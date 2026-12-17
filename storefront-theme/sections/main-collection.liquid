@@ -1,0 +1,95 @@
+{% assign collection_banner = section.settings.image | default: collection.featured_image %}
+<section class="collection-page">
+  <header class="collection-banner{% if collection_banner == blank %} collection-banner--empty{% endif %}"{% if collection_banner != blank %} style="--collection-image: url('{{ collection_banner | image_url: width: 2200 }}');"{% endif %}>
+    <div class="collection-banner__content page-width">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1>{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}<div class="rte collection-description">{{ collection.description }}</div>{% endif %}
+      <p class="collection-count">{{ 'collections.general.product_count' | t: count: collection.products_count }}</p>
+    </div>
+  </header>
+
+  <div class="page-width section-space collection-page__body">
+    {% if collection.products_count > 0 %}
+      <form class="collection-controls" method="get" action="{{ collection.url }}">
+        {% if collection.filters.size > 0 %}
+          <div class="collection-filters" aria-label="{{ 'collections.filters.label' | t }}">
+            {% for filter in collection.filters %}
+              <details class="filter-control">
+                <summary>{{ filter.label | escape }}</summary>
+                <div class="filter-control__panel">
+                  {% case filter.type %}
+                    {% when 'price_range' %}
+                      <p class="filter-control__hint">{{ 'collections.filters.price_hint' | t: currency: cart.currency.iso_code }}</p>
+                      <label>{{ 'collections.filters.from' | t }}<input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | escape }}" min="0" step="0.01" placeholder="0" inputmode="decimal"></label>
+                      <label>{{ 'collections.filters.to' | t }}<input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | escape }}" min="0" step="0.01" placeholder="{{ filter.range_max | money_without_currency | escape }}" inputmode="decimal"></label>
+                    {% when 'boolean' %}
+                      {% if filter.true_value != blank %}
+                        <label class="filter-choice" for="Filter-{{ filter.param_name | escape }}">
+                          <input id="Filter-{{ filter.param_name | escape }}" type="checkbox" name="{{ filter.param_name }}" value="{{ filter.true_value.value }}"{% if filter.true_value.active %} checked{% endif %}{% if filter.true_value.count == 0 and filter.true_value.active == false %} disabled{% endif %}>
+                          <span>{{ filter.label | escape }} ({{ filter.true_value.count }})</span>
+                        </label>
+                      {% endif %}
+                    {% else %}
+                      {% for filter_value in filter.values %}
+                        <label class="filter-choice" for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}">
+                          <input id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}" type="checkbox" name="{{ filter_value.param_name }}" value="{{ filter_value.value | escape }}"{% if filter_value.active %} checked{% endif %}{% if filter_value.count == 0 and filter_value.active == false %} disabled{% endif %}>
+                          <span>{{ filter_value.label | escape }} ({{ filter_value.count }})</span>
+                        </label>
+                      {% endfor %}
+                  {% endcase %}
+                  <button class="filter-control__apply" type="submit">{{ 'collections.filters.apply' | t }}</button>
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="collection-sort">
+          <label for="SortBy-{{ section.id }}">{{ 'collections.sorting.label' | t }}</label>
+          <select id="SortBy-{{ section.id }}" name="sort_by" data-sort-by>
+            {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+            {% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}
+          </select>
+        </div>
+        {% assign active_filter_count = 0 %}
+        {% for filter in collection.filters %}
+          {% assign active_filter_count = active_filter_count | plus: filter.active_values.size %}
+          {% if filter.type == 'price_range' %}
+            {% if filter.min_value.value != blank or filter.max_value.value != blank %}{% assign active_filter_count = active_filter_count | plus: 1 %}{% endif %}
+          {% endif %}
+        {% endfor %}
+        {% if active_filter_count > 0 %}<a class="text-link collection-clear" href="{{ collection.url }}">{{ 'collections.filters.clear' | t }}</a>{% endif %}
+      </form>
+    {% endif %}
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% if collection.products_count > 0 %}
+        <div class="product-grid product-grid--collection">
+          {% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<div class="empty-state collection-empty"><p>{{ 'collections.general.no_filtered_results' | t }}</p><a class="button button--outline" href="{{ collection.url }}">{{ 'collections.filters.clear' | t }}</a></div>{% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}<nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">{{ paginate | default_pagination }}</nav>{% endif %}
+      {% else %}
+        <div class="empty-state collection-empty">
+          <p class="eyebrow">{{ 'collections.general.empty_eyebrow' | t }}</p>
+          <h2>{{ 'collections.general.empty' | t }}</h2>
+          {% if section.settings.empty_copy != blank %}<p>{{ section.settings.empty_copy | escape }}</p>{% endif %}
+          {% if section.settings.empty_link_label != blank %}<a class="button button--outline" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_link_label | escape }}</a>{% endif %}
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Collection banner image", "info": "Optional; use approved collection photography. Suggested crop: 2200 × 900 px." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE COLLECTION" },
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 32, "step": 4, "default": 16, "label": "Products per page" },
+    { "type": "textarea", "id": "empty_copy", "label": "Empty collection message", "default": "This collection does not have products available yet." },
+    { "type": "text", "id": "empty_link_label", "label": "Empty state link label", "default": "Continue exploring" },
+    { "type": "url", "id": "empty_link", "label": "Empty state link" }
+  ]
+}
+{% endschema %}
