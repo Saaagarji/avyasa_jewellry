@@ -1,7 +1,53 @@
 # Implementation status
 
-**Snapshot date:** 14 December 2026  
-**Current phase:** Full storefront implementation and the header/category refresh are live in theme `194917564715` (published 14 December 2026 after the user's explicit request). The previous live theme `194915565867` remains in Shopify as an unpublished theme. The older local backup at `E:\avyasa\shopify-theme-backups\published-194914091307-2026-12-14` is for theme `194914091307`, not `194915565867`.
+**Snapshot date:** 17 December 2026
+**Current phase:** the new "AVYASA Atelier v2" storefront is built, QA'd and uploaded as an **unpublished** candidate (`195048505643`). Live remains `194917564715`. Publishing is blocked on Shopify Admin write authorisation, which is needed to create the collections, menus, pages, policies and products the new theme links to.
+
+## Master storefront launch: 17 December 2026
+
+### Done
+- **Backups:** the live theme `194917564715` was pulled to `E:\avyasa\shopify-theme-backups\live-194917564715-2026-12-17\` (48 files). The existing Privacy Policy text was saved before any change.
+- **Theme rebuild:** design system, header/mega menu/search, 18-section homepage, 3 edit landing templates, PDP, cart drawer, About/FAQ/Contact/Care pages, 404 and gift card. See `storefront-theme/README.md`.
+- **Drive assets:** originals are preserved outside the repo. Conservative derivatives and 3 short web videos were made, and 5 product groups identified. See `docs/assets/DRIVE-ASSET-INVENTORY.md`. No AI imagery is used.
+- **Policies:** the owner's PDF is stored in `docs/policies/source/`. It was converted word-for-word to `docs/policies/html/` (Privacy, Terms, Refund). Shipping exists only as a flagged draft (`docs/policies/SHIPPING-POLICY-DRAFT.md`).
+- **Admin automation:** `tools/admin-setup/setup.py` is idempotent and uses the Shopify CLI store auth, so no tokens are stored. It covers metafield definitions (no values), 12 collections, pages, menus, policies, and 5 Draft products (`tools/admin-setup/products.json`).
+- **Silver pricing:** documented only (`docs/pricing/SILVER-PRICING-ARCHITECTURE.md`). **Not active.**
+
+### QA on candidate `195048505643`, preview `https://avyasajewels.in/?preview_theme_id=195048505643`
+- Theme Check: 65 files, 0 offences. `node --check theme.js` passes. All JSON parses.
+- Playwright (Edge) ran at 360, 390, 430, 768, 1024 and 1440 px on `/`, `/collections`, `/collections/all`, `/cart`, `/search?q=necklace`, `/pages/contact` and `/policies/privacy-policy`. Every page returned 200 with 0 horizontal overflow and 0 console errors. `/no-such-page` returned 404 with the branded page.
+- Sticky header verified: static at the top, fixed on scroll, restored on return. Visual review was done at 1440 and 390.
+- **Not tested:** product page, variant picker, add-to-cart, cart drawer with items, and **checkout**. The store has 0 products. Checkout has **not** been tested.
+- **Known gaps until Admin setup runs:** `/collections/<category|edit>` links return 404. The main menu still shows Home/Catalog/Contact. The Privacy Policy still says "My Store".
+
+### Blocked: needs the owner or user
+1. **Approve Shopify CLI store authorisation** with write scopes. Two attempts timed out with no approval.
+2. **Owner inputs:**
+   - Prices and specifications for the 5 Drafts.
+   - Confirm the policy effective date (16 Dec 2026).
+   - Shipping details.
+   - Change the store name from "My Store" (*Settings → General*).
+   - Verify the map pin.
+   - Store hours.
+   - Consent for footage that shows people.
+   - Design-IP check on the watch and brooch designs.
+   - Contact-form recipient.
+   - Approve the navy logo variant.
+   - Re-share the fourth Drive folder.
+
+### Release plan
+Steps after authorisation:
+1. `setup.py backup metafields collections pages menus policies products readback`
+2. Re-run QA, including a product page with a Draft product through the admin preview.
+3. `shopify theme publish --theme 195048505643`
+4. Verify the live site.
+
+Rollback is `shopify theme publish --theme 194917564715`.
+
+---
+
+**Previous snapshot:** 14 December 2026  
+**Phase at that time:** Full storefront implementation and the header/category refresh are live in theme `194917564715` (published 14 December 2026 after the user's explicit request). The previous live theme `194915565867` remains in Shopify as an unpublished theme. The older local backup at `E:\avyasa\shopify-theme-backups\published-194914091307-2026-12-14` is for theme `194914091307`, not `194915565867`.
 
 ## Full storefront implementation — 14 December 2026
 
