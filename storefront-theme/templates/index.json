@@ -195,6 +195,7 @@
     },
     "social": {
       "type": "social-gallery",
+      "disabled": true,
       "settings": {
         "eyebrow": "Follow along",
         "heading": "AVYASA <em>on Instagram</em>"
