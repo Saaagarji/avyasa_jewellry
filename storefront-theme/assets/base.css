@@ -850,3 +850,9 @@ body.drawer-open { overflow: hidden; }
 .gift-row:hover .gift-row__arrow { color: var(--navy); transform: translateX(5px); }
 .gift-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .gift-row__title, .gift-row__arrow { transition: none; } .gift-row:hover .gift-row__title, .gift-row:hover .gift-row__arrow { transform: none; } }
+
+/* Banner slides: show the artwork whole, with its own aspect ratio */
+.hero--banner { --hero-h: auto; min-height: 0; aspect-ratio: 1600 / 600; }
+@media (max-width: 749px) { .hero--banner { aspect-ratio: 1080 / 1350; } }
+.hero__link { position: absolute; inset: 0; z-index: 2; display: block; }
+.hero__link:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }

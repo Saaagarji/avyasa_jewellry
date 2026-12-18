@@ -6,8 +6,8 @@
         "image_asset": "av-home-hero-bridal-set.jpg",
         "image_alt": "AVYASA gold-tone choker and earring set displayed on a teal bust",
         "layout": "left",
-        "height": "fixed",
-        "overlay": 100,
+        "height": "banner",
+        "overlay": 0,
         "eyebrow": "AVYASA · 925 Silver Jewellery",
         "heading": "925 silver, made for <em>every story.</em>",
         "copy": "<p>Heritage craft and modern silhouettes, chosen in the heart of Indore's Bada Sarafa for the moments you keep.</p>",
@@ -15,76 +15,38 @@
         "button_link": "/collections",
         "button_label_2": "The Shaadi Edit",
         "button_link_2": "/collections/shaadi-edit",
-        "show_scroll": true,
+        "show_scroll": false,
         "autoplay": true,
         "autoplay_speed": 6,
         "slider_label": "Featured collections"
       },
       "blocks": {
-        "slide_brand": {
+        "banner_standout": {
           "type": "slide",
           "settings": {
-            "image_asset": "av-home-hero-bridal-set.jpg",
-            "image_alt": "AVYASA bridal necklace and earring set displayed on a teal bust",
-            "layout": "left",
-            "overlay": 100,
-            "eyebrow": "AVYASA · 925 Silver Jewellery",
-            "heading": "925 silver, made for <em>every story.</em>",
-            "copy": "<p>Heritage craft and modern silhouettes, chosen in the heart of Indore's Bada Sarafa for the moments you keep.</p>",
-            "button_label": "Explore the collections",
-            "button_link": "/collections",
-            "button_label_2": "The Shaadi Edit",
-            "button_link_2": "/collections/shaadi-edit"
+            "image_asset": "av-banner-stand-out.jpg",
+            "image_alt": "AVYASA 925 silver jewellery — Made to stand out",
+            "image_mobile_asset": "av-banner-stand-out-mobile.jpg",
+            "overlay": 0,
+            "link": "/collections/all",
+            "link_label": "Discover 925 silver jewellery"
           }
         },
-        "slide_ahsaas": {
+        "banner_shaadi": {
           "type": "slide",
           "settings": {
-            "image_asset": "av-ahsaas-jhumka-wide.jpg",
-            "image_alt": "Traditional AVYASA jhumka earrings on a deep blue drape",
-            "layout": "left",
-            "overlay": 100,
-            "eyebrow": "The Traditional Collection",
-            "heading": "Ahsaas — <em>a feeling</em>",
-            "copy": "<p>Kundan, Jadau, Polki-style and temple-inspired designs, made to be worn, gifted and kept.</p>",
-            "button_label": "Discover Ahsaas",
-            "button_link": "/collections/ahsaas"
-          }
-        },
-        "slide_italian": {
-          "type": "slide",
-          "settings": {
-            "image_asset": "av-italian-edit-enamel-bangles.jpg",
-            "image_alt": "Contemporary AVYASA enamel bangles from The Italian Affair",
-            "layout": "left",
-            "overlay": 100,
-            "eyebrow": "Contemporary",
-            "heading": "The Italian <em>Affair</em>",
-            "copy": "<p>Mother of pearl, cubic zirconia, enamel and pearl in sleek, modern silhouettes.</p>",
-            "button_label": "Explore the edit",
-            "button_link": "/collections/italian-affair"
-          }
-        },
-        "slide_shaadi": {
-          "type": "slide",
-          "settings": {
-            "image_asset": "av-shaadi-edit-hero-choker.jpg",
-            "image_alt": "AVYASA bridal choker set styled for a wedding",
-            "layout": "left",
-            "overlay": 100,
-            "eyebrow": "Wedding season",
-            "heading": "The Shaadi <em>Edit</em>",
-            "copy": "<p>Maang tikkas, haathphools, bajubandhs and complete bridal sets for every celebration.</p>",
-            "button_label": "See the edit",
-            "button_link": "/collections/shaadi-edit"
+            "image_asset": "av-banner-shaadi.jpg",
+            "image_alt": "The Shaadi Edit — jewels for every wedding moment",
+            "image_mobile_asset": "av-banner-shaadi-mobile.jpg",
+            "overlay": 0,
+            "link": "/collections/shaadi-edit",
+            "link_label": "Shop The Shaadi Edit"
           }
         }
       },
       "block_order": [
-        "slide_brand",
-        "slide_ahsaas",
-        "slide_italian",
-        "slide_shaadi"
+        "banner_standout",
+        "banner_shaadi"
       ]
     },
     "categories": {

@@ -9,6 +9,8 @@
     assign style_class = style_class | append: ' hero--compact'
   elsif section.settings.height == 'fixed'
     assign style_class = style_class | append: ' hero--fixed'
+  elsif section.settings.height == 'banner'
+    assign style_class = style_class | append: ' hero--banner'
   endif
 -%}
 
@@ -75,7 +77,9 @@
           aria-label="{{ forloop.index }} of {{ count }}"
           {% unless forloop.first %}aria-hidden="true"{% endunless %}
           {{ block.shopify_attributes }}>
-          <div class="hero__media{% if block.settings.image_mobile != blank %} hero__media--has-mobile{% endif %}">
+          {%- assign has_mobile_img = false -%}
+          {%- if block.settings.image_mobile != blank or block.settings.image_mobile_asset != blank -%}{%- assign has_mobile_img = true -%}{%- endif -%}
+          <div class="hero__media{% if has_mobile_img %} hero__media--has-mobile{% endif %}">
             {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
               <div class="hero__media--desktop" style="position:absolute;inset:0">
                 {% render 'responsive-image', image: block.settings.image, asset: block.settings.image_asset, loading: slide_loading, sizes: '100vw', alt: block.settings.image_alt %}
@@ -83,12 +87,18 @@
             {%- else -%}
               {% render 'placeholder-art', label: 'Hero image' %}
             {%- endif -%}
-            {%- if block.settings.image_mobile != blank -%}
+            {%- if has_mobile_img -%}
               <div class="hero__media--mobile" style="position:absolute;inset:0">
-                {% render 'responsive-image', image: block.settings.image_mobile, loading: 'lazy', sizes: '100vw', widths: '375, 550, 750, 1100' %}
+                {% render 'responsive-image', image: block.settings.image_mobile, asset: block.settings.image_mobile_asset, loading: slide_loading, sizes: '100vw', widths: '375, 550, 750, 1100', alt: block.settings.image_alt %}
               </div>
             {%- endif -%}
           </div>
+          {%- if block.settings.link != blank -%}
+            <a class="hero__link" href="{{ block.settings.link }}" aria-label="{{ block.settings.link_label | default: block.settings.image_alt | default: 'View' | escape }}"{% unless forloop.first %} tabindex="-1"{% endunless %}></a>
+          {%- endif -%}
+          {%- assign has_copy = false -%}
+          {%- if block.settings.eyebrow != blank or block.settings.heading != blank or block.settings.copy != blank or block.settings.button_label != blank or block.settings.button_label_2 != blank -%}{%- assign has_copy = true -%}{%- endif -%}
+          {%- if has_copy -%}
           <div class="page-width hero__content">
             {%- if block.settings.eyebrow != blank -%}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
             {%- if block.settings.heading != blank -%}
@@ -102,6 +112,7 @@
               </div>
             {%- endif -%}
           </div>
+          {%- endif -%}
         </article>
       {%- endfor -%}
     {%- else -%}
@@ -135,7 +146,7 @@
     { "type": "text", "id": "slider_label", "label": "Slider label (for screen readers)", "default": "Featured collections" },
     { "type": "header", "content": "Layout" },
     { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
-    { "type": "select", "id": "height", "label": "Height", "default": "fixed", "options": [ { "value": "full", "label": "Full screen" }, { "value": "fixed", "label": "720px" }, { "value": "compact", "label": "Compact" } ] },
+    { "type": "select", "id": "height", "label": "Height", "default": "fixed", "options": [ { "value": "full", "label": "Full screen" }, { "value": "fixed", "label": "720px" }, { "value": "banner", "label": "Banner (keeps the image\u2019s shape)" }, { "value": "compact", "label": "Compact" } ] },
     { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
     { "type": "checkbox", "id": "show_scroll", "label": "Show scroll cue", "default": true },
     { "type": "header", "content": "Single banner (used when there are no slides)" },
@@ -161,6 +172,7 @@
         { "type": "text", "id": "image_asset", "label": "Bundled image", "info": "Filename of an image bundled with the theme. Used only when no image is picked above." },
         { "type": "text", "id": "image_alt", "label": "Image alt text" },
         { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile, optional)", "info": "Portrait 4:5 recommended." },
+        { "type": "text", "id": "image_mobile_asset", "label": "Bundled mobile image", "info": "Filename of a mobile image bundled with the theme. Used only when no mobile image is picked above." },
         { "type": "select", "id": "layout", "label": "Text position", "default": "left", "options": [ { "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Centre" } ] },
         { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
         { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
@@ -169,7 +181,10 @@
         { "type": "text", "id": "button_label", "label": "Primary button" },
         { "type": "url", "id": "button_link", "label": "Primary link" },
         { "type": "text", "id": "button_label_2", "label": "Secondary button" },
-        { "type": "url", "id": "button_link_2", "label": "Secondary link" }
+        { "type": "url", "id": "button_link_2", "label": "Secondary link" },
+        { "type": "header", "content": "Whole-slide link" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Makes the whole slide clickable. Use this for a banner image that already has its own text and button." },
+        { "type": "text", "id": "link_label", "label": "Link description", "info": "Read by screen readers, for example \u201cShop The Shaadi Edit\u201d." }
       ]
     }
   ],
